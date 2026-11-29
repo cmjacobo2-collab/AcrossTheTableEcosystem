@@ -1,0 +1,2423 @@
+{
+ "id": "hr-software",
+ "version": "1.0.0",
+ "title": "HR Software Assessment",
+ "lastReviewed": "2026-11-29",
+ "reviewEveryDays": 90,
+ "currency": "USD",
+ "ownedProductId": "juntoshr",
+ "statuses": {
+  "inc": {
+   "label": "Included",
+   "short": "Included",
+   "help": "Available in the plan the assessment selected for you."
+  },
+  "tier": {
+   "label": "Higher tier",
+   "short": "Higher tier",
+   "help": "Available, but only on a more expensive plan."
+  },
+  "addon": {
+   "label": "Add-on",
+   "short": "Add-on",
+   "help": "Needs an extra paid module."
+  },
+  "int": {
+   "label": "Integration",
+   "short": "Integration",
+   "help": "Needs a separate application or service connected to it."
+  },
+  "na": {
+   "label": "Not available",
+   "short": "Not available",
+   "help": "Official documentation or a direct product review confirms it is not offered."
+  },
+  "nv": {
+   "label": "Not verified",
+   "short": "Not verified",
+   "help": "We could not find enough evidence either way. This is not the same as Not available."
+  },
+  "planned": {
+   "label": "Planned",
+   "short": "Planned",
+   "help": "Announced or being built, but not available today. Never counted as a live feature."
+  }
+ },
+ "categories": [
+  {
+   "id": "cost",
+   "label": "Affordability and pricing transparency",
+   "weight": 20,
+   "type": "cost"
+  },
+  {
+   "id": "hiring",
+   "label": "Hiring and onboarding",
+   "weight": 20
+  },
+  {
+   "id": "workforce",
+   "label": "Workforce management",
+   "weight": 15
+  },
+  {
+   "id": "payroll",
+   "label": "Payroll and benefits",
+   "weight": 15
+  },
+  {
+   "id": "compliance",
+   "label": "Compliance capabilities",
+   "weight": 10
+  },
+  {
+   "id": "reporting",
+   "label": "Reporting and analytics",
+   "weight": 10
+  },
+  {
+   "id": "scale",
+   "label": "Integrations and scalability",
+   "weight": 5
+  },
+  {
+   "id": "usability",
+   "label": "Usability and implementation",
+   "weight": 5,
+   "type": "notEvaluated",
+   "why": "Needs hands-on testing. We have not tested every product side by side, so no product gets a number here."
+  }
+ ],
+ "capabilities": [
+  {
+   "id": "ats",
+   "label": "Applicant tracking",
+   "cat": "hiring",
+   "help": "Keeps every applicant for a job in one list so you can move them from applied to hired."
+  },
+  {
+   "id": "job_posting",
+   "label": "Job posting",
+   "cat": "hiring",
+   "help": "Writes or publishes job ads. Some tools post directly to job boards; others give you text to paste."
+  },
+  {
+   "id": "interviews",
+   "label": "Interview management",
+   "cat": "hiring",
+   "help": "Structured questions, scorecards, and interview notes so every candidate is judged the same way."
+  },
+  {
+   "id": "onboarding",
+   "label": "Employee onboarding",
+   "cat": "hiring",
+   "help": "New-hire paperwork, checklists and signatures before day one."
+  },
+  {
+   "id": "records",
+   "label": "Employee records",
+   "cat": "workforce",
+   "help": "One place for each person's details, job, pay rate and history."
+  },
+  {
+   "id": "self_service",
+   "label": "Employee self-service",
+   "cat": "workforce",
+   "help": "Employees see their own schedules, pay stubs or documents without asking you."
+  },
+  {
+   "id": "communication",
+   "label": "Employee communication",
+   "cat": "workforce",
+   "help": "Messages or announcements to your team inside the app."
+  },
+  {
+   "id": "scheduling",
+   "label": "Scheduling",
+   "cat": "workforce",
+   "help": "Build and publish shifts."
+  },
+  {
+   "id": "time_tracking",
+   "label": "Time tracking",
+   "cat": "workforce",
+   "help": "Clock in and out, timesheets, overtime."
+  },
+  {
+   "id": "pto",
+   "label": "PTO management",
+   "cat": "workforce",
+   "help": "Requests, approvals and balances for vacation or paid time off."
+  },
+  {
+   "id": "sick_leave",
+   "label": "Sick leave tracking",
+   "cat": "workforce",
+   "help": "Tracks paid sick time earned and used."
+  },
+  {
+   "id": "holidays",
+   "label": "Holiday calendars",
+   "cat": "workforce",
+   "help": "Company holiday lists and holiday pay rules."
+  },
+  {
+   "id": "locations",
+   "label": "Location-based staffing",
+   "cat": "workforce",
+   "help": "Schedules, clock-ins or staff organized by work location."
+  },
+  {
+   "id": "training",
+   "label": "Employee training",
+   "cat": "workforce",
+   "help": "Training records or online courses."
+  },
+  {
+   "id": "certifications",
+   "label": "Certification tracking",
+   "cat": "workforce",
+   "help": "Licenses and certifications with expiration reminders."
+  },
+  {
+   "id": "performance",
+   "label": "Performance evaluations",
+   "cat": "workforce",
+   "help": "Reviews, goals and feedback."
+  },
+  {
+   "id": "documents",
+   "label": "Document management",
+   "cat": "workforce",
+   "help": "Store, sign and organize employee documents."
+  },
+  {
+   "id": "payroll_prep",
+   "label": "Payroll preparation",
+   "cat": "payroll",
+   "help": "Calculates hours, gross pay and withholding so you or your provider can pay people. It does not move money."
+  },
+  {
+   "id": "payroll_full",
+   "label": "Full-service payroll processing",
+   "cat": "payroll",
+   "help": "The software pays employees for you (direct deposit) and handles the payroll run."
+  },
+  {
+   "id": "payroll_tax",
+   "label": "Payroll tax filing",
+   "cat": "payroll",
+   "help": "The provider deposits payroll taxes and files the forms for you."
+  },
+  {
+   "id": "benefits",
+   "label": "Benefits administration",
+   "cat": "payroll",
+   "help": "Health insurance and other benefits enrollment, deductions and carrier connections."
+  },
+  {
+   "id": "compliance_rep",
+   "label": "Compliance support and reporting",
+   "cat": "compliance",
+   "help": "Tools that help you track legal requirements. This is administrative support, not a legal guarantee."
+  },
+  {
+   "id": "permissions",
+   "label": "Role-based permissions",
+   "cat": "compliance",
+   "help": "Different access for owners, managers and employees."
+  },
+  {
+   "id": "analytics",
+   "label": "Workforce reporting and analytics",
+   "cat": "reporting",
+   "help": "Reports on headcount, hours, pay or turnover."
+  },
+  {
+   "id": "data_export",
+   "label": "Data export",
+   "cat": "reporting",
+   "help": "Download your records so you are never locked in."
+  },
+  {
+   "id": "integrations",
+   "label": "Third-party integrations",
+   "cat": "scale",
+   "help": "Connects to accounting, POS, job boards or other software."
+  },
+  {
+   "id": "mobile",
+   "label": "Mobile accessibility",
+   "cat": "scale",
+   "help": "Works on a phone for owners and employees."
+  }
+ ],
+ "problems": [
+  {
+   "id": "p_hiring",
+   "label": "Difficulty finding qualified employees",
+   "caps": [
+    "ats",
+    "job_posting",
+    "interviews"
+   ]
+  },
+  {
+   "id": "p_turnover",
+   "label": "High employee turnover",
+   "caps": [
+    "onboarding",
+    "performance",
+    "communication"
+   ]
+  },
+  {
+   "id": "p_onboarding",
+   "label": "Inconsistent onboarding",
+   "caps": [
+    "onboarding",
+    "documents"
+   ]
+  },
+  {
+   "id": "p_docs",
+   "label": "Missing employee documentation",
+   "caps": [
+    "records",
+    "documents"
+   ]
+  },
+  {
+   "id": "p_schedule",
+   "label": "Scheduling conflicts",
+   "caps": [
+    "scheduling",
+    "self_service"
+   ]
+  },
+  {
+   "id": "p_overtime",
+   "label": "Excessive overtime",
+   "caps": [
+    "time_tracking",
+    "scheduling",
+    "analytics"
+   ]
+  },
+  {
+   "id": "p_timecards",
+   "label": "Inaccurate timecards",
+   "caps": [
+    "time_tracking"
+   ]
+  },
+  {
+   "id": "p_locations",
+   "label": "Difficulty managing multiple locations",
+   "caps": [
+    "locations",
+    "permissions"
+   ]
+  },
+  {
+   "id": "p_pto",
+   "label": "PTO and sick leave tracking",
+   "caps": [
+    "pto",
+    "sick_leave"
+   ]
+  },
+  {
+   "id": "p_payprep",
+   "label": "Payroll preparation",
+   "caps": [
+    "payroll_prep",
+    "time_tracking"
+   ]
+  },
+  {
+   "id": "p_payproc",
+   "label": "Payroll processing",
+   "caps": [
+    "payroll_full",
+    "payroll_tax"
+   ]
+  },
+  {
+   "id": "p_benefits",
+   "label": "Benefits administration",
+   "caps": [
+    "benefits"
+   ]
+  },
+  {
+   "id": "p_training",
+   "label": "Employee training",
+   "caps": [
+    "training",
+    "certifications"
+   ]
+  },
+  {
+   "id": "p_performance",
+   "label": "Performance management",
+   "caps": [
+    "performance"
+   ]
+  },
+  {
+   "id": "p_compliance",
+   "label": "Compliance documentation",
+   "caps": [
+    "compliance_rep",
+    "documents"
+   ]
+  },
+  {
+   "id": "p_comms",
+   "label": "Employee communication",
+   "caps": [
+    "communication",
+    "self_service"
+   ]
+  },
+  {
+   "id": "p_reporting",
+   "label": "Lack of workforce reporting",
+   "caps": [
+    "analytics",
+    "data_export"
+   ]
+  },
+  {
+   "id": "p_disconnected",
+   "label": "Disconnected business systems",
+   "caps": [
+    "integrations",
+    "data_export"
+   ]
+  },
+  {
+   "id": "p_admincost",
+   "label": "Excessive administrative costs",
+   "caps": [
+    "self_service",
+    "time_tracking"
+   ]
+  }
+ ],
+ "priorities": [
+  {
+   "id": "affordability",
+   "label": "Affordability",
+   "boost": {
+    "cost": 10
+   }
+  },
+  {
+   "id": "ease",
+   "label": "Ease of implementation",
+   "boost": {
+    "usability": 10
+   }
+  },
+  {
+   "id": "comprehensive",
+   "label": "Comprehensive HR functionality",
+   "boost": {
+    "hiring": 5,
+    "workforce": 5
+   }
+  },
+  {
+   "id": "payroll",
+   "label": "Payroll and benefits",
+   "boost": {
+    "payroll": 10
+   }
+  },
+  {
+   "id": "experience",
+   "label": "Employee experience",
+   "boost": {
+    "workforce": 10
+   }
+  },
+  {
+   "id": "compliance",
+   "label": "Compliance support",
+   "boost": {
+    "compliance": 10
+   }
+  },
+  {
+   "id": "scheduling",
+   "label": "Scheduling",
+   "boost": {
+    "workforce": 10
+   }
+  },
+  {
+   "id": "visibility",
+   "label": "Workforce visibility",
+   "boost": {
+    "reporting": 10
+   }
+  },
+  {
+   "id": "reports",
+   "label": "Reporting and analytics",
+   "boost": {
+    "reporting": 10
+   }
+  },
+  {
+   "id": "integrations",
+   "label": "Integrations",
+   "boost": {
+    "scale": 10
+   }
+  },
+  {
+   "id": "scalability",
+   "label": "Scalability",
+   "boost": {
+    "scale": 10
+   }
+  }
+ ],
+ "sources": {
+  "jhr-review": {
+   "title": "JuntosHR application review — source code (MyHR repository, commit cd87e26, Oct 15 2026) and release notes",
+   "url": "https://acrossthetable-juntoshr.netlify.app/demo",
+   "type": "Direct product review",
+   "quality": "High — the actual application",
+   "reviewed": "2026-11-29"
+  },
+  "jhr-stan": {
+   "title": "Stan Store — JuntosHR Subscription checkout page",
+   "url": "https://stan.store/AcrossTheTable/p/juntoshr-subscription",
+   "type": "Official pricing (checkout)",
+   "quality": "High",
+   "reviewed": "2026-11-29"
+  },
+  "jhr-site": {
+   "title": "acrossthetable.biz — JuntosHR product page and prices file",
+   "url": "https://acrossthetable.biz/juntoshr/",
+   "type": "Official product page",
+   "quality": "Medium — prices listed without a checkout link",
+   "reviewed": "2026-11-29"
+  },
+  "gusto-pricing": {
+   "title": "Gusto — Pricing",
+   "url": "https://gusto.com/pricing",
+   "type": "Official pricing page",
+   "quality": "High",
+   "reviewed": "2026-11-29"
+  },
+  "gusto-ats": {
+   "title": "Gusto — Applicant tracking system",
+   "url": "https://gusto.com/product/hr/applicant-tracking-system",
+   "type": "Official product page",
+   "quality": "High (feature); plan level not stated",
+   "reviewed": "2026-11-29"
+  },
+  "gusto-hire": {
+   "title": "Gusto — Hiring and onboarding",
+   "url": "https://gusto.com/product/hr/hiring-onboarding",
+   "type": "Official product page",
+   "quality": "High (feature); plan level not stated",
+   "reviewed": "2026-11-29"
+  },
+  "gusto-choose": {
+   "title": "Gusto — Why choose Gusto (time tracking, PTO, integrations)",
+   "url": "https://gusto.com/choose-gusto",
+   "type": "Official product page",
+   "quality": "Medium",
+   "reviewed": "2026-11-29"
+  },
+  "gusto-oct": {
+   "title": "Gusto Help Center — What's new with Gusto plans starting October 2026",
+   "url": "https://support.gusto.com/article/178940181843255/whats-new-with-gusto-plans-starting-october",
+   "type": "Official documentation",
+   "quality": "High",
+   "reviewed": "2026-11-29"
+  },
+  "bamboo-pricing": {
+   "title": "BambooHR — Pricing",
+   "url": "https://www.bamboohr.com/pricing/",
+   "type": "Official pricing page",
+   "quality": "High (published starting prices)",
+   "reviewed": "2026-11-29"
+  },
+  "bamboo-addons": {
+   "title": "BambooHR — Add-ons (payroll, time tracking, benefits)",
+   "url": "https://bamboohr.com/pricing/expansion-addons",
+   "type": "Official pricing page",
+   "quality": "High",
+   "reviewed": "2026-11-29"
+  },
+  "bamboo-sched": {
+   "title": "BambooHR — Shift scheduling (part of the Time Tracking add-on)",
+   "url": "https://www.bamboohr.com/platform/time-and-attendance/scheduling",
+   "type": "Official product page",
+   "quality": "High",
+   "reviewed": "2026-11-29"
+  },
+  "zoho-pricing": {
+   "title": "Zoho People — Pricing",
+   "url": "https://www.zoho.com/people/pricing.html",
+   "type": "Official pricing page",
+   "quality": "Medium — US prices did not display to our review tool",
+   "reviewed": "2026-11-29"
+  },
+  "zoho-compare": {
+   "title": "Zoho People — Plan comparison",
+   "url": "https://www.zoho.com/people/pricing-comparison.html",
+   "type": "Official feature comparison",
+   "quality": "High (features)",
+   "reviewed": "2026-11-29"
+  },
+  "zoho-capterra": {
+   "title": "Capterra — Zoho People pricing listing",
+   "url": "https://www.capterra.com/p/110931/Zoho-People/pricing/",
+   "type": "Independent listing",
+   "quality": "Low–medium — third-party; confirm with Zoho",
+   "reviewed": "2026-11-29"
+  },
+  "homebase-pricing": {
+   "title": "Homebase — Pricing",
+   "url": "https://joinhomebase.com/pricing",
+   "type": "Official pricing page",
+   "quality": "High",
+   "reviewed": "2026-11-29"
+  }
+ },
+ "products": [
+  {
+   "id": "bamboohr",
+   "name": "BambooHR",
+   "vendor": "BambooHR LLC",
+   "website": "https://www.bamboohr.com/",
+   "ownership": "No ownership or affiliate relationship with Across the Table.",
+   "description": "A full HR information system with applicant tracking, onboarding, time off, reporting and (on higher plans) performance management. Payroll, benefits administration and time tracking are separate add-ons.",
+   "target": "Growing organizations that want structured HR, reporting and employee development.",
+   "industries": "General — most industries",
+   "testing": "Public documentation only — not hands-on tested by Across the Table.",
+   "evidence": "Official pricing and product pages.",
+   "profile": {
+    "support": "Standard support on all plans; Elite adds premium services and a dedicated support contact.",
+    "implementation": "Moderate. Plans and add-ons are set up with BambooHR sales.",
+    "pricingStructure": "Flat monthly rate for 25 or fewer employees, then per employee per month. Add-ons are quoted.",
+    "capacity": "No published employee limit. Job postings limited by plan: 5 (Core), 25 (Pro), 50 (Elite) open jobs."
+   },
+   "limitations": [
+    "Time tracking and scheduling are a paid add-on, not part of any base plan.",
+    "Payroll and benefits administration are quoted add-ons for US employees.",
+    "The pricing page shows two slightly different per-employee figures ($10 and $10.25 for Core). Treat published rates as starting prices."
+   ],
+   "planned": [],
+   "countsContractors": false,
+   "plans": [
+    {
+     "id": "core",
+     "name": "Core",
+     "priceStatus": "starting",
+     "src": "bamboo-pricing",
+     "monthly": {
+      "tiers": [
+       {
+        "upTo": 25,
+        "flat": 250
+       },
+       {
+        "upTo": null,
+        "perEmployee": 10
+       }
+      ]
+     },
+     "annual": null,
+     "limits": {}
+    },
+    {
+     "id": "pro",
+     "name": "Pro",
+     "priceStatus": "starting",
+     "src": "bamboo-pricing",
+     "monthly": {
+      "tiers": [
+       {
+        "upTo": 25,
+        "flat": 425
+       },
+       {
+        "upTo": null,
+        "perEmployee": 17
+       }
+      ]
+     },
+     "annual": null,
+     "limits": {}
+    },
+    {
+     "id": "elite",
+     "name": "Elite",
+     "priceStatus": "starting",
+     "src": "bamboo-pricing",
+     "monthly": {
+      "tiers": [
+       {
+        "upTo": 25,
+        "flat": 650
+       },
+       {
+        "upTo": null,
+        "perEmployee": 25
+       }
+      ]
+     },
+     "annual": null,
+     "limits": {}
+    }
+   ],
+   "addons": {
+    "time": {
+     "name": "Time Tracking add-on (includes shift scheduling)",
+     "quote": true,
+     "src": "bamboo-sched"
+    },
+    "payroll": {
+     "name": "Payroll add-on (US employees, includes tax filing)",
+     "quote": true,
+     "src": "bamboo-addons"
+    },
+    "benefits": {
+     "name": "Benefits Administration add-on (US employees)",
+     "quote": true,
+     "src": "bamboo-addons"
+    }
+   },
+   "caps": {
+    "ats": {
+     "s": "inc",
+     "note": "Applicant tracking on every plan; open job limits 5 / 25 / 50 by plan.",
+     "src": "bamboo-pricing"
+    },
+    "job_posting": {
+     "s": "inc",
+     "src": "bamboo-pricing"
+    },
+    "interviews": {
+     "s": "nv",
+     "note": "Candidate records and email templates are listed; interview scheduling or scorecards were not confirmed.",
+     "src": "bamboo-pricing"
+    },
+    "onboarding": {
+     "s": "inc",
+     "note": "New hire packet, onboarding checklist and e-signatures are listed.",
+     "confirm": "BambooHR's comparison table does not clearly show which plan includes onboarding — confirm with BambooHR.",
+     "src": "bamboo-pricing"
+    },
+    "records": {
+     "s": "inc",
+     "src": "bamboo-pricing"
+    },
+    "self_service": {
+     "s": "inc",
+     "note": "Employees request time off and update their information.",
+     "src": "bamboo-addons"
+    },
+    "communication": {
+     "s": "tier",
+     "plan": "pro",
+     "note": "Employee community is listed on Pro and Elite.",
+     "src": "bamboo-pricing"
+    },
+    "scheduling": {
+     "s": "addon",
+     "addon": "time",
+     "src": "bamboo-sched"
+    },
+    "time_tracking": {
+     "s": "addon",
+     "addon": "time",
+     "note": "Time-off management in Core covers leave, not hours worked.",
+     "src": "bamboo-pricing"
+    },
+    "pto": {
+     "s": "inc",
+     "note": "Time-off management and calendar on Core.",
+     "src": "bamboo-pricing"
+    },
+    "sick_leave": {
+     "s": "inc",
+     "note": "Handled through unlimited custom time-off policies.",
+     "src": "bamboo-pricing"
+    },
+    "holidays": {
+     "s": "nv",
+     "src": "bamboo-pricing"
+    },
+    "locations": {
+     "s": "addon",
+     "addon": "time",
+     "note": "Scheduling add-on lists multi-schedule, location and team support.",
+     "src": "bamboo-sched"
+    },
+    "training": {
+     "s": "inc",
+     "note": "Compliance training courses: 1 (Core), 15 (Pro), 300+ (Elite).",
+     "src": "bamboo-pricing"
+    },
+    "certifications": {
+     "s": "nv",
+     "src": "bamboo-pricing"
+    },
+    "performance": {
+     "s": "tier",
+     "plan": "pro",
+     "note": "360° reviews, 1:1s and performance reporting on Pro and Elite.",
+     "src": "bamboo-pricing"
+    },
+    "documents": {
+     "s": "inc",
+     "src": "bamboo-pricing"
+    },
+    "payroll_prep": {
+     "s": "addon",
+     "addon": "payroll",
+     "src": "bamboo-addons"
+    },
+    "payroll_full": {
+     "s": "addon",
+     "addon": "payroll",
+     "note": "US employees only.",
+     "src": "bamboo-addons"
+    },
+    "payroll_tax": {
+     "s": "addon",
+     "addon": "payroll",
+     "note": "Federal, state and local tax filing with the Payroll add-on.",
+     "src": "bamboo-addons"
+    },
+    "benefits": {
+     "s": "addon",
+     "addon": "benefits",
+     "note": "Core includes basic benefits tracking only.",
+     "src": "bamboo-pricing"
+    },
+    "compliance_rep": {
+     "s": "inc",
+     "note": "Compliance support (VirgilHR) listed on Core.",
+     "src": "bamboo-pricing"
+    },
+    "permissions": {
+     "s": "inc",
+     "note": "Secure sharing and permissions are listed.",
+     "src": "bamboo-pricing"
+    },
+    "analytics": {
+     "s": "inc",
+     "note": "Custom reports and dashboards; advanced visualizations on Elite.",
+     "src": "bamboo-pricing"
+    },
+    "data_export": {
+     "s": "nv",
+     "src": "bamboo-pricing"
+    },
+    "integrations": {
+     "s": "inc",
+     "note": "150+ partner integrations marketplace.",
+     "src": "bamboo-pricing"
+    },
+    "mobile": {
+     "s": "inc",
+     "note": "Mobile app (mobile time clock is part of the Time Tracking add-on).",
+     "src": "bamboo-addons"
+    }
+   }
+  },
+  {
+   "id": "gusto",
+   "name": "Gusto",
+   "vendor": "Gusto, Inc.",
+   "website": "https://gusto.com/",
+   "ownership": "No ownership or affiliate relationship with Across the Table.",
+   "description": "Full-service payroll with tax filing, plus benefits, hiring and onboarding tools. Higher plans add multi-state payroll, time tracking and HR support.",
+   "target": "Businesses that want payroll, payroll taxes and employee benefits handled for them.",
+   "industries": "General — most industries; US payroll",
+   "testing": "Public documentation only — not hands-on tested by Across the Table.",
+   "evidence": "Official pricing page, product pages and help-center article.",
+   "profile": {
+    "support": "Basic support on Simple and Plus (Priority Support add-on $30/mo + $3/person); Premium includes a dedicated account partner.",
+    "implementation": "Low to moderate. Payroll setup requires tax registrations and bank verification.",
+    "pricingStructure": "Base monthly fee plus a per-person fee. US contractors billed at the per-person rate only in months you pay them.",
+    "capacity": "No published employee limit. Simple covers payroll in one state; Plus and Premium cover multiple states."
+   },
+   "limitations": [
+    "Simple is single-state payroll. Employees in more than one state need Plus or Premium.",
+    "The pricing page does not say which plans include hiring and onboarding tools — confirm before buying.",
+    "Business Compliance is $85/month per state on an annual contract for Simple and Plus."
+   ],
+   "planned": [],
+   "countsContractors": true,
+   "plans": [
+    {
+     "id": "simple",
+     "name": "Simple",
+     "priceStatus": "verified",
+     "src": "gusto-pricing",
+     "monthly": {
+      "base": 49,
+      "perEmployee": 6
+     },
+     "annual": null,
+     "limits": {
+      "maxStates": 1
+     }
+    },
+    {
+     "id": "plus",
+     "name": "Plus",
+     "priceStatus": "verified",
+     "src": "gusto-pricing",
+     "monthly": {
+      "base": 80,
+      "perEmployee": 12
+     },
+     "annual": null,
+     "limits": {}
+    },
+    {
+     "id": "premium",
+     "name": "Premium",
+     "priceStatus": "verified",
+     "src": "gusto-pricing",
+     "monthly": {
+      "base": 180,
+      "perEmployee": 22
+     },
+     "annual": null,
+     "limits": {}
+    }
+   ],
+   "addons": {
+    "ta_plus": {
+     "name": "Time & Attendance Plus",
+     "perEmployee": 6,
+     "availableOn": [
+      "simple"
+     ],
+     "src": "gusto-pricing"
+    },
+    "compliance": {
+     "name": "Gusto Business Compliance (annual contract)",
+     "perState": 85,
+     "availableOn": [
+      "simple",
+      "plus"
+     ],
+     "src": "gusto-pricing"
+    }
+   },
+   "caps": {
+    "ats": {
+     "s": "inc",
+     "note": "Built-in applicant tracking and public job posts.",
+     "confirm": "Gusto's pricing page does not state which plans include applicant tracking — confirm.",
+     "src": "gusto-ats"
+    },
+    "job_posting": {
+     "s": "inc",
+     "confirm": "Plan level not stated on the pricing page — confirm.",
+     "src": "gusto-hire"
+    },
+    "interviews": {
+     "s": "nv",
+     "src": "gusto-ats"
+    },
+    "onboarding": {
+     "s": "inc",
+     "note": "Onboarding checklists, offer letters, document e-signing and storage.",
+     "confirm": "Plan level not stated on the pricing page — confirm.",
+     "src": "gusto-hire"
+    },
+    "records": {
+     "s": "inc",
+     "src": "gusto-pricing"
+    },
+    "self_service": {
+     "s": "inc",
+     "note": "Employees submit time-off requests and log time on mobile.",
+     "src": "gusto-choose"
+    },
+    "communication": {
+     "s": "nv",
+     "src": "gusto-pricing"
+    },
+    "scheduling": {
+     "s": "tier",
+     "plan": "plus",
+     "lowerPlanAddon": "ta_plus",
+     "note": "Included on Plus; Time & Attendance Plus add-on on Simple.",
+     "src": "gusto-pricing"
+    },
+    "time_tracking": {
+     "s": "tier",
+     "plan": "plus",
+     "lowerPlanAddon": "ta_plus",
+     "note": "Included on Plus; Time & Attendance Plus add-on on Simple.",
+     "src": "gusto-pricing"
+    },
+    "pto": {
+     "s": "inc",
+     "note": "Basic PTO policies on Simple.",
+     "src": "gusto-pricing"
+    },
+    "sick_leave": {
+     "s": "inc",
+     "note": "Through PTO policies.",
+     "src": "gusto-pricing"
+    },
+    "holidays": {
+     "s": "inc",
+     "note": "Holiday pay on Simple.",
+     "src": "gusto-pricing"
+    },
+    "locations": {
+     "s": "nv",
+     "src": "gusto-pricing"
+    },
+    "training": {
+     "s": "nv",
+     "src": "gusto-pricing"
+    },
+    "certifications": {
+     "s": "nv",
+     "src": "gusto-pricing"
+    },
+    "performance": {
+     "s": "nv",
+     "note": "Performance reviews and goal tracking appear on the pricing page, but the plan and price were not clear.",
+     "src": "gusto-pricing"
+    },
+    "documents": {
+     "s": "inc",
+     "note": "Document e-signing and storage.",
+     "src": "gusto-hire"
+    },
+    "payroll_prep": {
+     "s": "inc",
+     "src": "gusto-pricing"
+    },
+    "payroll_full": {
+     "s": "inc",
+     "note": "Unlimited payroll runs. Multi-state on Plus and Premium.",
+     "src": "gusto-pricing"
+    },
+    "payroll_tax": {
+     "s": "inc",
+     "note": "Tax filings and payments on every plan.",
+     "src": "gusto-pricing"
+    },
+    "benefits": {
+     "s": "inc",
+     "note": "Health, dental and vision through Gusto's licensed brokers (you pay premiums). Broker integration for outside plans is $6/eligible employee/month.",
+     "src": "gusto-pricing"
+    },
+    "compliance_rep": {
+     "s": "tier",
+     "plan": "premium",
+     "lowerPlanAddon": "compliance",
+     "note": "Business Compliance included on Premium; $85/month per state on Simple and Plus.",
+     "src": "gusto-pricing"
+    },
+    "permissions": {
+     "s": "inc",
+     "note": "Standard admin roles. New Simple accounts (from Aug 31 2026) cannot create custom roles.",
+     "src": "gusto-oct"
+    },
+    "analytics": {
+     "s": "inc",
+     "note": "Standard reports.",
+     "src": "gusto-pricing"
+    },
+    "data_export": {
+     "s": "nv",
+     "src": "gusto-pricing"
+    },
+    "integrations": {
+     "s": "inc",
+     "note": "QuickBooks, Xero, Expensify and applicant-tracking integrations.",
+     "src": "gusto-pricing"
+    },
+    "mobile": {
+     "s": "inc",
+     "note": "Mobile time tracking.",
+     "src": "gusto-choose"
+    }
+   }
+  },
+  {
+   "id": "homebase",
+   "name": "Homebase",
+   "vendor": "Homebase (Pull Technology, Inc.)",
+   "website": "https://joinhomebase.com/",
+   "ownership": "No ownership or affiliate relationship with Across the Table.",
+   "description": "Scheduling, time clocks and team communication for hourly teams, priced per location. Higher plans add PTO controls, hiring, onboarding and HR support; payroll is an add-on.",
+   "target": "Restaurants, retailers, hospitality and other businesses with hourly employees, especially across locations.",
+   "industries": "Restaurants, retail, hospitality, field service",
+   "testing": "Public documentation only — not hands-on tested by Across the Table.",
+   "evidence": "Official pricing page.",
+   "profile": {
+    "support": "Not detailed on the pricing page. All-in-One includes live HR advisors.",
+    "implementation": "Low. A free plan and a 14-day All-in-One trial with no card required.",
+    "pricingStructure": "Per location per month. The site advertises about 20% off with annual billing but does not show the annual figures. Payroll is $49/month base + $6 per employee paid.",
+    "capacity": "Free Basic plan: one location, up to 10 employees. Paid plans: unlimited employees."
+   },
+   "limitations": [
+    "Teams over 10 employees or with more than one location must choose a paid plan.",
+    "Employee onboarding without payroll requires All-in-One.",
+    "Plus is shown at $0 with a strikethrough as a limited-time offer; the end date is not stated."
+   ],
+   "planned": [],
+   "countsContractors": false,
+   "plans": [
+    {
+     "id": "basic",
+     "name": "Basic",
+     "priceStatus": "verified",
+     "src": "homebase-pricing",
+     "monthly": {
+      "perLocation": 0
+     },
+     "annual": null,
+     "limits": {
+      "maxEmployees": 10,
+      "maxLocations": 1
+     }
+    },
+    {
+     "id": "essentials",
+     "name": "Essentials",
+     "priceStatus": "verified",
+     "src": "homebase-pricing",
+     "monthly": {
+      "perLocation": 30
+     },
+     "annual": {
+      "discountPct": 20,
+      "status": "listed"
+     },
+     "limits": {}
+    },
+    {
+     "id": "plus",
+     "name": "Plus",
+     "priceStatus": "verified",
+     "src": "homebase-pricing",
+     "monthly": {
+      "perLocation": 70
+     },
+     "annual": {
+      "discountPct": 20,
+      "status": "listed"
+     },
+     "limits": {},
+     "promo": {
+      "label": "Shown at $0 as a limited-time offer (end date not stated)",
+      "monthly": {
+       "perLocation": 0
+      },
+      "expires": null
+     }
+    },
+    {
+     "id": "allinone",
+     "name": "All-in-One",
+     "priceStatus": "verified",
+     "src": "homebase-pricing",
+     "monthly": {
+      "perLocation": 120
+     },
+     "annual": {
+      "discountPct": 20,
+      "status": "listed"
+     },
+     "limits": {}
+    }
+   ],
+   "addons": {
+    "payroll": {
+     "name": "Homebase Payroll",
+     "monthly": 49,
+     "perEmployee": 6,
+     "note": "Promotion: 6 months free payroll and Plus (terms apply).",
+     "src": "homebase-pricing"
+    },
+    "tips": {
+     "name": "Tip Manager",
+     "perLocation": 25,
+     "src": "homebase-pricing"
+    }
+   },
+   "caps": {
+    "ats": {
+     "s": "tier",
+     "plan": "plus",
+     "note": "Homebase's FAQ says Plus includes hiring tools.",
+     "src": "homebase-pricing"
+    },
+    "job_posting": {
+     "s": "tier",
+     "plan": "plus",
+     "note": "Job post boosts from $50 per post.",
+     "src": "homebase-pricing"
+    },
+    "interviews": {
+     "s": "nv",
+     "src": "homebase-pricing"
+    },
+    "onboarding": {
+     "s": "tier",
+     "plan": "allinone",
+     "lowerPlanAddon": "payroll",
+     "note": "Included with Homebase Payroll on any plan; without payroll, needs All-in-One.",
+     "src": "homebase-pricing"
+    },
+    "records": {
+     "s": "tier",
+     "plan": "allinone",
+     "note": "HR features are listed under All-in-One.",
+     "confirm": "The pricing page does not itemize employee record features by plan — confirm.",
+     "src": "homebase-pricing"
+    },
+    "self_service": {
+     "s": "inc",
+     "note": "Employees see schedules and clock in from the app.",
+     "src": "homebase-pricing"
+    },
+    "communication": {
+     "s": "tier",
+     "plan": "essentials",
+     "src": "homebase-pricing"
+    },
+    "scheduling": {
+     "s": "inc",
+     "note": "Basic scheduling free; advanced on Essentials and above.",
+     "src": "homebase-pricing"
+    },
+    "time_tracking": {
+     "s": "inc",
+     "note": "Basic time tracking free; advanced on Essentials and above.",
+     "src": "homebase-pricing"
+    },
+    "pto": {
+     "s": "tier",
+     "plan": "plus",
+     "note": "PTO and time-off controls start at Plus.",
+     "src": "homebase-pricing"
+    },
+    "sick_leave": {
+     "s": "tier",
+     "plan": "plus",
+     "note": "Part of time-off controls on Plus.",
+     "src": "homebase-pricing"
+    },
+    "holidays": {
+     "s": "nv",
+     "src": "homebase-pricing"
+    },
+    "locations": {
+     "s": "tier",
+     "plan": "essentials",
+     "note": "Location-based clock-in on Essentials and above; each location is priced separately.",
+     "src": "homebase-pricing"
+    },
+    "training": {
+     "s": "nv",
+     "src": "homebase-pricing"
+    },
+    "certifications": {
+     "s": "nv",
+     "src": "homebase-pricing"
+    },
+    "performance": {
+     "s": "nv",
+     "src": "homebase-pricing"
+    },
+    "documents": {
+     "s": "tier",
+     "plan": "allinone",
+     "confirm": "Document features are not itemized by plan — confirm.",
+     "src": "homebase-pricing"
+    },
+    "payroll_prep": {
+     "s": "addon",
+     "addon": "payroll",
+     "src": "homebase-pricing"
+    },
+    "payroll_full": {
+     "s": "addon",
+     "addon": "payroll",
+     "src": "homebase-pricing"
+    },
+    "payroll_tax": {
+     "s": "addon",
+     "addon": "payroll",
+     "confirm": "Confirm that tax filing is included in Homebase Payroll for your states.",
+     "src": "homebase-pricing"
+    },
+    "benefits": {
+     "s": "nv",
+     "src": "homebase-pricing"
+    },
+    "compliance_rep": {
+     "s": "tier",
+     "plan": "allinone",
+     "note": "HR and compliance with live HR advisors and policy reviews.",
+     "src": "homebase-pricing"
+    },
+    "permissions": {
+     "s": "tier",
+     "plan": "plus",
+     "note": "Departments and permissions on Plus.",
+     "src": "homebase-pricing"
+    },
+    "analytics": {
+     "s": "nv",
+     "note": "Labor cost tools are emphasized for All-in-One but not mapped by plan.",
+     "src": "homebase-pricing"
+    },
+    "data_export": {
+     "s": "nv",
+     "src": "homebase-pricing"
+    },
+    "integrations": {
+     "s": "inc",
+     "note": "POS integration even on the free plan.",
+     "src": "homebase-pricing"
+    },
+    "mobile": {
+     "s": "inc",
+     "src": "homebase-pricing"
+    }
+   }
+  },
+  {
+   "id": "juntoshr",
+   "name": "JuntosHR",
+   "vendor": "Across the Table",
+   "website": "https://acrossthetable.biz/juntoshr/",
+   "ownership": "Developed by Across the Table, the publisher of this assessment. We have a financial interest in JuntosHR.",
+   "description": "Hiring, onboarding, employee records, scheduling, time clock and payroll preparation for owner-managed businesses, with an employee team app in English and Spanish. It calculates pay but never moves money, deposits taxes or files forms.",
+   "target": "Owner-managed small businesses organizing workforce administration without an HR department.",
+   "industries": "General small business; examples built around personal services, trades and retail",
+   "testing": "Reviewed directly: application source code and public demo (Across the Table owns this product).",
+   "evidence": "Application source code review and Stan Store checkout page.",
+   "profile": {
+    "support": "\"Get help\" requests go to Across the Table's ticketing; optional one-on-one consulting.",
+    "implementation": "Low. Guided Company Setup and a step-by-step hiring roadmap personalized to your state.",
+    "pricingStructure": "Flat monthly subscription per business, unlimited W-2 and 1099 workers. 14-day free trial.",
+    "capacity": "Unlimited W-2 and 1099 workers per business license."
+   },
+   "limitations": [
+    "Payroll preparation only: calculates paychecks and withholding, but you pay people and deposit and file taxes yourself (or through a provider).",
+    "No benefits administration, no third-party integrations, no PTO balance tracking and no team messaging were found in the current version.",
+    "Schedules and time clock have no location field. The product page mentions multi-location support; this was not confirmed in the application.",
+    "Owner side is English only (team app has English and Spanish).",
+    "Annual ($239.99) and lifetime ($1,249.95) prices are listed on acrossthetable.biz but have no checkout link yet."
+   ],
+   "planned": [
+    "Google Play listing (shown as \"Coming soon\" on the product page)."
+   ],
+   "countsContractors": false,
+   "plans": [
+    {
+     "id": "one",
+     "name": "One Business",
+     "priceStatus": "verified",
+     "src": "jhr-stan",
+     "monthly": {
+      "base": 24.99
+     },
+     "annual": {
+      "price": 239.99,
+      "status": "listed",
+      "src": "jhr-site"
+     },
+     "oneTime": {
+      "price": 1249.95,
+      "status": "listed",
+      "src": "jhr-site"
+     },
+     "trialDays": 14,
+     "limits": {}
+    }
+   ],
+   "addons": {},
+   "caps": {
+    "ats": {
+     "s": "inc",
+     "note": "Hiring board with candidate pipeline and 1–5 scorecards.",
+     "src": "jhr-review"
+    },
+    "job_posting": {
+     "s": "inc",
+     "note": "Writes the job posting and links to free boards (Indeed, ZipRecruiter); you paste it in. No direct posting.",
+     "src": "jhr-review"
+    },
+    "interviews": {
+     "s": "inc",
+     "note": "Structured interview questions, scorecards and fair-hiring guidance.",
+     "src": "jhr-review"
+    },
+    "onboarding": {
+     "s": "inc",
+     "note": "W-2 or 1099 packets built automatically; employees e-sign in the team app. I-9, W-4 and W-9 link to official government forms.",
+     "src": "jhr-review"
+    },
+    "records": {
+     "s": "inc",
+     "note": "People, employee folders and org chart.",
+     "src": "jhr-review"
+    },
+    "self_service": {
+     "s": "inc",
+     "note": "Team app: clock in/out, see shifts, view pay stubs and documents, e-sign. English and Spanish.",
+     "src": "jhr-review"
+    },
+    "communication": {
+     "s": "na",
+     "note": "Automatic email and text reminders only; no team chat or announcements.",
+     "src": "jhr-review"
+    },
+    "scheduling": {
+     "s": "inc",
+     "note": "Weekly shift schedules published to the team app.",
+     "src": "jhr-review"
+    },
+    "time_tracking": {
+     "s": "inc",
+     "note": "Time clock and timesheets; overtime counted per workweek over 40 hours.",
+     "src": "jhr-review"
+    },
+    "pto": {
+     "s": "na",
+     "note": "Time-off request form and policy templates only; no PTO balance tracking.",
+     "src": "jhr-review"
+    },
+    "sick_leave": {
+     "s": "inc",
+     "note": "Paid sick time accrues from hours worked under state or city law; balances on pay stubs and in the team app.",
+     "src": "jhr-review"
+    },
+    "holidays": {
+     "s": "na",
+     "note": "No holiday calendar. Paydays on weekends or holidays move to the next business day.",
+     "src": "jhr-review"
+    },
+    "locations": {
+     "s": "na",
+     "note": "Schedules and time clock have no location field. Higher, unpublished plans manage several separate businesses under one login.",
+     "src": "jhr-review"
+    },
+    "training": {
+     "s": "inc",
+     "note": "Training and certification record documents. No online courses.",
+     "src": "jhr-review"
+    },
+    "certifications": {
+     "s": "nv",
+     "note": "License and certification record forms exist; automatic expiration reminders were not confirmed.",
+     "src": "jhr-review"
+    },
+    "performance": {
+     "s": "inc",
+     "note": "Performance review and written-warning document templates. No goals or 360° reviews.",
+     "src": "jhr-review"
+    },
+    "documents": {
+     "s": "inc",
+     "note": "Document library, employee folders and e-signature records.",
+     "src": "jhr-review"
+    },
+    "payroll_prep": {
+     "s": "inc",
+     "note": "Pay stubs, federal withholding (IRS Pub 15-T 2026), Social Security and Medicare; state withholding as you set it.",
+     "src": "jhr-review"
+    },
+    "payroll_full": {
+     "s": "na",
+     "note": "JuntosHR never moves money. You pay people your way and record it.",
+     "src": "jhr-review"
+    },
+    "payroll_tax": {
+     "s": "na",
+     "note": "Tax deadline reminders and records only; JuntosHR does not deposit taxes or file forms.",
+     "src": "jhr-review"
+    },
+    "benefits": {
+     "s": "na",
+     "note": "No benefits enrollment or administration.",
+     "src": "jhr-review"
+    },
+    "compliance_rep": {
+     "s": "inc",
+     "note": "State hiring roadmap, minimum-wage flags, final-pay deadlines and a dated tax-deadline record with CSV. Administrative support only.",
+     "src": "jhr-review"
+    },
+    "permissions": {
+     "s": "nv",
+     "note": "Owner sign-in with two-step codes, employee team-app PINs and a view-only accountant link. Separate manager or admin roles were not confirmed.",
+     "src": "jhr-review"
+    },
+    "analytics": {
+     "s": "inc",
+     "note": "Dashboard, pay history, quarter and year totals. Not a full workforce analytics tool.",
+     "src": "jhr-review"
+    },
+    "data_export": {
+     "s": "inc",
+     "note": "Download my data, plus year-end CSV package.",
+     "src": "jhr-review"
+    },
+    "integrations": {
+     "s": "na",
+     "note": "No third-party integrations; data moves by CSV.",
+     "src": "jhr-review"
+    },
+    "mobile": {
+     "s": "inc",
+     "note": "Installable web app on any phone; Google Play listing coming soon.",
+     "src": "jhr-review"
+    }
+   }
+  },
+  {
+   "id": "zoho",
+   "name": "Zoho People",
+   "vendor": "Zoho Corporation",
+   "website": "https://www.zoho.com/people/",
+   "ownership": "No ownership or affiliate relationship with Across the Table.",
+   "description": "Configurable HR software for employee records, time off, attendance, shifts and performance, priced per user. Recruiting (Zoho Recruit) and payroll (Zoho Payroll) are separate Zoho products.",
+   "target": "Businesses that want configurable HR workflows or already use other Zoho applications.",
+   "industries": "General — most industries",
+   "testing": "Public documentation only — not hands-on tested by Across the Table.",
+   "evidence": "Official plan comparison page; prices from an independent listing.",
+   "profile": {
+    "support": "Not compared in this review.",
+    "implementation": "Moderate. Highly configurable; a 30-day trial is available.",
+    "pricingStructure": "Per user per month, minimum 5 users on paid plans. Free plan for up to 5 users.",
+    "capacity": "Free plan up to 5 users. Paid plans: price quote above 500 users."
+   },
+   "limitations": [
+    "Zoho's own pricing page did not display US prices to our review tool. Prices shown are from an independent listing and must be confirmed.",
+    "Recruiting and payroll are separate Zoho products; Zoho Payroll's US availability was not confirmed.",
+    "Zoho's pricing page and comparison page disagree on which plan starts attendance and performance; this assessment uses the comparison page."
+   ],
+   "planned": [],
+   "countsContractors": false,
+   "plans": [
+    {
+     "id": "free",
+     "name": "Free",
+     "priceStatus": "verified",
+     "src": "zoho-pricing",
+     "monthly": {
+      "perEmployee": 0
+     },
+     "annual": null,
+     "limits": {
+      "maxEmployees": 5
+     }
+    },
+    {
+     "id": "essential",
+     "name": "Essential HR",
+     "priceStatus": "third_party",
+     "src": "zoho-capterra",
+     "monthly": {
+      "perEmployee": 1.5,
+      "minUsers": 5
+     },
+     "annual": null,
+     "limits": {}
+    },
+    {
+     "id": "professional",
+     "name": "Professional",
+     "priceStatus": "third_party",
+     "src": "zoho-capterra",
+     "monthly": {
+      "perEmployee": 2,
+      "minUsers": 5
+     },
+     "annual": null,
+     "limits": {}
+    },
+    {
+     "id": "premium",
+     "name": "Premium",
+     "priceStatus": "third_party",
+     "src": "zoho-capterra",
+     "monthly": {
+      "perEmployee": 3,
+      "minUsers": 5
+     },
+     "annual": null,
+     "limits": {}
+    },
+    {
+     "id": "enterprise",
+     "name": "Enterprise",
+     "priceStatus": "third_party",
+     "src": "zoho-capterra",
+     "monthly": {
+      "perEmployee": 4.5,
+      "minUsers": 5
+     },
+     "annual": null,
+     "limits": {}
+    }
+   ],
+   "addons": {
+    "lms": {
+     "name": "Learning Management add-on",
+     "quote": true,
+     "availableOn": [
+      "essential",
+      "professional",
+      "premium"
+     ],
+     "src": "zoho-compare"
+    },
+    "recruit": {
+     "name": "Zoho Recruit (separate product)",
+     "quote": true,
+     "src": "zoho-pricing"
+    },
+    "payroll": {
+     "name": "Zoho Payroll (separate product — confirm US availability)",
+     "quote": true,
+     "src": "zoho-pricing"
+    }
+   },
+   "caps": {
+    "ats": {
+     "s": "int",
+     "addon": "recruit",
+     "note": "Through Zoho Recruit, a separate product.",
+     "src": "zoho-pricing"
+    },
+    "job_posting": {
+     "s": "int",
+     "addon": "recruit",
+     "src": "zoho-pricing"
+    },
+    "interviews": {
+     "s": "int",
+     "addon": "recruit",
+     "src": "zoho-pricing"
+    },
+    "onboarding": {
+     "s": "tier",
+     "plan": "essential",
+     "src": "zoho-compare"
+    },
+    "records": {
+     "s": "inc",
+     "note": "Employee database on every plan, including Free.",
+     "src": "zoho-pricing"
+    },
+    "self_service": {
+     "s": "inc",
+     "src": "zoho-pricing"
+    },
+    "communication": {
+     "s": "nv",
+     "src": "zoho-compare"
+    },
+    "scheduling": {
+     "s": "tier",
+     "plan": "essential",
+     "note": "Shift scheduling, rotation and overtime calculation.",
+     "src": "zoho-compare"
+    },
+    "time_tracking": {
+     "s": "tier",
+     "plan": "professional",
+     "note": "Attendance and timesheets. Zoho's pricing page lists attendance from Essential HR; the comparison page says Professional.",
+     "src": "zoho-compare"
+    },
+    "pto": {
+     "s": "inc",
+     "note": "Time-off management on every plan, including Free.",
+     "src": "zoho-pricing"
+    },
+    "sick_leave": {
+     "s": "inc",
+     "note": "Through time-off types.",
+     "src": "zoho-pricing"
+    },
+    "holidays": {
+     "s": "nv",
+     "src": "zoho-compare"
+    },
+    "locations": {
+     "s": "nv",
+     "note": "Shift scheduling lists IP and geo restrictions for check-in.",
+     "src": "zoho-pricing"
+    },
+    "training": {
+     "s": "tier",
+     "plan": "enterprise",
+     "lowerPlanAddon": "lms",
+     "note": "Learning management included on Enterprise; paid add-on on Essential HR, Professional and Premium.",
+     "src": "zoho-compare"
+    },
+    "certifications": {
+     "s": "nv",
+     "src": "zoho-compare"
+    },
+    "performance": {
+     "s": "tier",
+     "plan": "premium",
+     "note": "Appraisals, goals, 360° feedback. Zoho's pricing page says Professional; the comparison page says Premium.",
+     "src": "zoho-compare"
+    },
+    "documents": {
+     "s": "inc",
+     "note": "HR files.",
+     "src": "zoho-pricing"
+    },
+    "payroll_prep": {
+     "s": "int",
+     "addon": "payroll",
+     "src": "zoho-pricing"
+    },
+    "payroll_full": {
+     "s": "int",
+     "addon": "payroll",
+     "src": "zoho-pricing"
+    },
+    "payroll_tax": {
+     "s": "int",
+     "addon": "payroll",
+     "src": "zoho-pricing"
+    },
+    "benefits": {
+     "s": "nv",
+     "src": "zoho-compare"
+    },
+    "compliance_rep": {
+     "s": "nv",
+     "src": "zoho-compare"
+    },
+    "permissions": {
+     "s": "nv",
+     "note": "Multi-level approvals are listed; role permissions were not confirmed.",
+     "src": "zoho-pricing"
+    },
+    "analytics": {
+     "s": "inc",
+     "note": "Reports on every plan; HR analytics through Zoho Analytics.",
+     "src": "zoho-pricing"
+    },
+    "data_export": {
+     "s": "nv",
+     "src": "zoho-compare"
+    },
+    "integrations": {
+     "s": "tier",
+     "plan": "essential",
+     "note": "Zoho apps, biometric devices and billing tools.",
+     "src": "zoho-compare"
+    },
+    "mobile": {
+     "s": "inc",
+     "note": "Web and mobile check-in.",
+     "src": "zoho-pricing"
+    }
+   }
+  }
+ ],
+ "lifecycle": [
+  {
+   "id": "plan",
+   "label": "Workforce planning",
+   "text": "Decide which roles you need and what they cost before you hire.",
+   "touches": "Budget and cash-flow forecasts; pricing; capacity planning."
+  },
+  {
+   "id": "recruit",
+   "label": "Recruitment",
+   "text": "Write the job, choose where to post it, and collect applicants in one place.",
+   "touches": "Marketing spend, job-board costs, your time."
+  },
+  {
+   "id": "select",
+   "label": "Candidate selection",
+   "text": "Interview everyone the same way and score them on the same scale.",
+   "touches": "Discrimination risk, hiring quality, turnover later."
+  },
+  {
+   "id": "hire",
+   "label": "Hiring",
+   "text": "Make a written offer and classify the worker correctly (W-2 employee or 1099 contractor).",
+   "touches": "Payroll taxes, workers' comp, unemployment insurance, legal exposure."
+  },
+  {
+   "id": "onboard",
+   "label": "Onboarding",
+   "text": "Form I-9, W-4, state forms, new-hire reports, handbook and policies — on time.",
+   "touches": "Federal and state deadlines; fines per form; first-week retention."
+  },
+  {
+   "id": "manage",
+   "label": "Employee management",
+   "text": "Keep records, pay rates, job changes and documents current.",
+   "touches": "Record retention rules, audits, disputes."
+  },
+  {
+   "id": "time",
+   "label": "Scheduling and timekeeping",
+   "text": "Build shifts, track hours, catch overtime before it happens.",
+   "touches": "Labor cost (often the largest expense), wage-and-hour law."
+  },
+  {
+   "id": "pay",
+   "label": "Payroll and benefits",
+   "text": "Pay correctly and on time, withhold and deposit taxes, administer benefits.",
+   "touches": "Bookkeeping, tax filings, cash flow, penalties."
+  },
+  {
+   "id": "train",
+   "label": "Training and development",
+   "text": "Make sure people can do the job safely and keep licenses current.",
+   "touches": "Safety, quality, licensing compliance."
+  },
+  {
+   "id": "perform",
+   "label": "Performance management",
+   "text": "Set expectations, give feedback, document problems.",
+   "touches": "Productivity, raises, defensible terminations."
+  },
+  {
+   "id": "retain",
+   "label": "Retention",
+   "text": "Fair schedules, clear pay and recognition keep good people.",
+   "touches": "Replacement cost — often thousands of dollars per hire."
+  },
+  {
+   "id": "separate",
+   "label": "Employee separation",
+   "text": "Final pay by your state's deadline, equipment returned, access removed, records kept.",
+   "touches": "State final-pay law, unemployment claims, security."
+  }
+ ],
+ "readiness": [
+  {
+   "id": "r1",
+   "q": "Are employee records organized?",
+   "fix": "Gather each person's application, I-9, W-4, offer letter and pay-rate history into one folder per person."
+  },
+  {
+   "id": "r2",
+   "q": "Are job descriptions documented?",
+   "fix": "Write a one-page description for every role: duties, schedule, pay type and who they report to."
+  },
+  {
+   "id": "r3",
+   "q": "Are reporting relationships established?",
+   "fix": "Draw a simple org chart, even if everyone reports to you."
+  },
+  {
+   "id": "r4",
+   "q": "Are employee classifications verified?",
+   "fix": "Confirm each worker is correctly W-2 or 1099, and exempt or non-exempt. The DOL and IRS links below explain the tests."
+  },
+  {
+   "id": "r5",
+   "q": "Are pay rates documented?",
+   "fix": "Record each person's current rate and the date it started; give a written wage notice."
+  },
+  {
+   "id": "r6",
+   "q": "Are work locations established?",
+   "fix": "List every location people work from, including remote employees' states."
+  },
+  {
+   "id": "r7",
+   "q": "Are sick leave and PTO policies documented?",
+   "fix": "Write your policy and check it against your state and city sick-leave law."
+  },
+  {
+   "id": "r8",
+   "q": "Are holiday schedules established?",
+   "fix": "Publish the paid and unpaid holidays for the year."
+  },
+  {
+   "id": "r9",
+   "q": "Are onboarding procedures documented?",
+   "fix": "Make a first-day checklist with the forms and their deadlines."
+  },
+  {
+   "id": "r10",
+   "q": "Are employee training requirements identified?",
+   "fix": "List required training and licenses for each role, with renewal dates."
+  },
+  {
+   "id": "r11",
+   "q": "Are payroll responsibilities assigned?",
+   "fix": "Decide who runs payroll, who approves it and who deposits and files taxes."
+  },
+  {
+   "id": "r12",
+   "q": "Are system permissions defined?",
+   "fix": "Decide who can see pay, personal details and documents."
+  },
+  {
+   "id": "r13",
+   "q": "Are employee privacy requirements understood?",
+   "fix": "Keep medical and I-9 records separate from personnel files and limit who can see them."
+  },
+  {
+   "id": "r14",
+   "q": "Are existing software integrations documented?",
+   "fix": "List the tools you use today (accounting, POS, payroll) and what each needs from HR software."
+  },
+  {
+   "id": "r15",
+   "q": "Is there an implementation owner?",
+   "fix": "Name one person responsible for setup, with time set aside on the calendar."
+  },
+  {
+   "id": "r16",
+   "q": "Are success metrics established?",
+   "fix": "Pick two or three measures — admin hours per month, time to hire, overtime hours — and record today's numbers."
+  }
+ ],
+ "compliance": {
+  "topics": [
+   {
+    "t": "Federal, state and local layers",
+    "b": "Employment rules come from all three. When they differ, you usually follow the rule that is most generous to the employee."
+   },
+   {
+    "t": "Minimum wage and overtime",
+    "b": "The highest of the federal, state or city minimum applies. Non-exempt employees earn overtime past 40 hours in a workweek; some states add daily overtime."
+   },
+   {
+    "t": "Employee and contractor classification",
+    "b": "If you control when, where and how someone works, they are likely an employee, not a contractor. Misclassification creates back taxes and penalties."
+   },
+   {
+    "t": "Sick leave, vacation and holidays",
+    "b": "Many states and cities require paid sick time. Vacation and holiday pay are usually your policy — but some states treat earned vacation as wages at separation."
+   },
+   {
+    "t": "Family and medical leave",
+    "b": "Federal FMLA applies at 50+ employees; several states have their own paid family leave programs at smaller sizes."
+   },
+   {
+    "t": "Employment eligibility (Form I-9)",
+    "b": "Every new employee completes Form I-9 by day one; you verify documents within three business days."
+   },
+   {
+    "t": "Record retention",
+    "b": "Payroll, time and I-9 records each have their own minimum retention periods."
+   },
+   {
+    "t": "Discrimination, accessibility and accommodation",
+    "b": "Federal anti-discrimination law generally applies at 15+ employees, and many states apply it at smaller sizes."
+   },
+   {
+    "t": "Employee privacy",
+    "b": "Keep medical information and Social Security numbers separate and limited to people who need them."
+   },
+   {
+    "t": "Multi-state employment",
+    "b": "Each state where an employee works can bring its own withholding, unemployment, new-hire reporting, sick-leave and final-pay rules."
+   }
+  ],
+  "federal": [
+   {
+    "name": "U.S. Department of Labor",
+    "url": "https://www.dol.gov/"
+   },
+   {
+    "name": "Equal Employment Opportunity Commission",
+    "url": "https://www.eeoc.gov/"
+   },
+   {
+    "name": "Internal Revenue Service",
+    "url": "https://www.irs.gov/"
+   },
+   {
+    "name": "U.S. Citizenship and Immigration Services — Form I-9",
+    "url": "https://www.uscis.gov/i-9"
+   }
+  ]
+ },
+ "examples": [
+  {
+   "id": "A",
+   "label": "Restaurant, 15 employees",
+   "answers": {
+    "industry": "restaurant",
+    "stage": "11-25",
+    "ft": 6,
+    "pt": 9,
+    "locations": 1,
+    "states": [
+     "AZ"
+    ],
+    "monthlyBudget": 150,
+    "caps": {
+     "scheduling": "E",
+     "time_tracking": "E",
+     "onboarding": "E",
+     "pto": "E",
+     "communication": "E"
+    },
+    "priorities": [
+     "affordability",
+     "scheduling"
+    ]
+   }
+  },
+  {
+   "id": "B",
+   "label": "Professional services, 25 employees",
+   "answers": {
+    "industry": "professional",
+    "stage": "11-25",
+    "ft": 25,
+    "locations": 1,
+    "states": [
+     "AZ"
+    ],
+    "caps": {
+     "payroll_full": "E",
+     "payroll_tax": "E",
+     "benefits": "E",
+     "onboarding": "E"
+    },
+    "priorities": [
+     "payroll"
+    ]
+   }
+  },
+  {
+   "id": "C",
+   "label": "Growing organization, 100 employees",
+   "answers": {
+    "industry": "other",
+    "stage": "51-100",
+    "ft": 100,
+    "locations": 2,
+    "states": [
+     "AZ"
+    ],
+    "caps": {
+     "performance": "E",
+     "analytics": "E",
+     "integrations": "E",
+     "permissions": "E",
+     "records": "E"
+    },
+    "priorities": [
+     "reports",
+     "scalability"
+    ]
+   }
+  },
+  {
+   "id": "D",
+   "label": "Has a payroll provider already",
+   "answers": {
+    "industry": "retail",
+    "stage": "1-10",
+    "ft": 4,
+    "pt": 4,
+    "locations": 1,
+    "states": [
+     "AZ"
+    ],
+    "hasPayroll": "yes",
+    "caps": {
+     "records": "E",
+     "onboarding": "E",
+     "scheduling": "E",
+     "time_tracking": "E",
+     "pto": "E"
+    },
+    "priorities": [
+     "affordability"
+    ]
+   }
+  },
+  {
+   "id": "E",
+   "label": "Multiple states",
+   "answers": {
+    "industry": "field",
+    "stage": "26-50",
+    "ft": 30,
+    "locations": 3,
+    "states": [
+     "AZ",
+     "CA",
+     "NV"
+    ],
+    "caps": {
+     "locations": "E",
+     "scheduling": "E",
+     "sick_leave": "E",
+     "holidays": "E",
+     "payroll_full": "E",
+     "compliance_rep": "E"
+    },
+    "priorities": [
+     "compliance"
+    ]
+   }
+  }
+ ],
+ "steps": [
+  {
+   "id": "profile",
+   "title": "Business profile",
+   "intro": "Tell us about your workforce. Use counts only — never names or personal details.",
+   "fields": [
+    {
+     "id": "industry",
+     "type": "select",
+     "label": "Industry",
+     "options": [
+      [
+       "",
+       "Choose one"
+      ],
+      [
+       "restaurant",
+       "Restaurant or food service"
+      ],
+      [
+       "retail",
+       "Retail"
+      ],
+      [
+       "hospitality",
+       "Hospitality"
+      ],
+      [
+       "professional",
+       "Professional services"
+      ],
+      [
+       "field",
+       "Field service, construction or trades"
+      ],
+      [
+       "personal",
+       "Salon, spa or personal services"
+      ],
+      [
+       "health",
+       "Healthcare practice"
+      ],
+      [
+       "nonprofit",
+       "Nonprofit"
+      ],
+      [
+       "other",
+       "Other"
+      ]
+     ]
+    },
+    {
+     "id": "stage",
+     "type": "select",
+     "label": "Business stage",
+     "options": [
+      [
+       "",
+       "Choose one"
+      ],
+      [
+       "preparing",
+       "Preparing to hire the first employee"
+      ],
+      [
+       "1-10",
+       "1–10 employees"
+      ],
+      [
+       "11-25",
+       "11–25 employees"
+      ],
+      [
+       "26-50",
+       "26–50 employees"
+      ],
+      [
+       "51-100",
+       "51–100 employees"
+      ],
+      [
+       "101-250",
+       "101–250 employees"
+      ],
+      [
+       "250+",
+       "More than 250 employees"
+      ]
+     ]
+    },
+    {
+     "id": "ft",
+     "type": "number",
+     "label": "Full-time employees",
+     "min": 0,
+     "max": 5000
+    },
+    {
+     "id": "pt",
+     "type": "number",
+     "label": "Part-time employees",
+     "min": 0,
+     "max": 5000
+    },
+    {
+     "id": "seasonal",
+     "type": "number",
+     "label": "Seasonal employees",
+     "min": 0,
+     "max": 5000
+    },
+    {
+     "id": "contractors",
+     "type": "number",
+     "label": "Contractors (1099)",
+     "min": 0,
+     "max": 5000
+    },
+    {
+     "id": "remote",
+     "type": "number",
+     "label": "Remote employees (of the above)",
+     "min": 0,
+     "max": 5000
+    },
+    {
+     "id": "locations",
+     "type": "number",
+     "label": "Business locations",
+     "min": 1,
+     "max": 500
+    },
+    {
+     "id": "states",
+     "type": "states",
+     "label": "States where people work",
+     "help": "Each state can add its own payroll and leave rules."
+    },
+    {
+     "id": "growthPct",
+     "type": "number",
+     "label": "Expected workforce growth, next 12 months (%)",
+     "min": -100,
+     "max": 1000
+    }
+   ]
+  },
+  {
+   "id": "environment",
+   "title": "How you manage people today",
+   "fields": [
+    {
+     "id": "current",
+     "type": "chips",
+     "label": "Select everything you use now",
+     "options": [
+      [
+       "paper",
+       "Paper records"
+      ],
+      [
+       "spreadsheets",
+       "Spreadsheets"
+      ],
+      [
+       "email",
+       "Email"
+      ],
+      [
+       "sched",
+       "Standalone scheduling software"
+      ],
+      [
+       "payrollsw",
+       "Payroll software"
+      ],
+      [
+       "hrsw",
+       "Existing HR software"
+      ],
+      [
+       "many",
+       "Multiple disconnected applications"
+      ],
+      [
+       "outsourced",
+       "Outsourced HR services"
+      ],
+      [
+       "hrdept",
+       "Dedicated HR department"
+      ]
+     ]
+    },
+    {
+     "id": "hasPayroll",
+     "type": "radio",
+     "label": "Do you already have a payroll provider?",
+     "help": "If yours works, you may not need a second full-service payroll platform.",
+     "options": [
+      [
+       "yes",
+       "Yes"
+      ],
+      [
+       "no",
+       "No"
+      ],
+      [
+       "unsure",
+       "Not sure"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "problems",
+   "title": "Problems you want to solve",
+   "intro": "Pick every one that applies. We will suggest matching capabilities in the next step — you decide how important each one is.",
+   "fields": [
+    {
+     "id": "problems",
+     "type": "problems",
+     "label": "Business problems"
+    }
+   ]
+  },
+  {
+   "id": "capabilities",
+   "title": "Required capabilities",
+   "intro": "Essential means you will not buy without it. Preferred means nice to have. Recommendations only exclude a product for missing an Essential.",
+   "fields": [
+    {
+     "id": "caps",
+     "type": "capabilities",
+     "label": "Capabilities"
+    }
+   ]
+  },
+  {
+   "id": "budget",
+   "title": "Budget and resources",
+   "fields": [
+    {
+     "id": "monthlyBudget",
+     "type": "money",
+     "label": "Monthly software budget"
+    },
+    {
+     "id": "annualBudget",
+     "type": "money",
+     "label": "Annual software budget (if you budget yearly)"
+    },
+    {
+     "id": "implBudget",
+     "type": "money",
+     "label": "One-time implementation budget"
+    },
+    {
+     "id": "adminStaff",
+     "type": "number",
+     "label": "Staff available for HR administration",
+     "min": 0,
+     "max": 500
+    },
+    {
+     "id": "admins",
+     "type": "number",
+     "label": "People who will manage the software (administrators)",
+     "min": 1,
+     "max": 500
+    },
+    {
+     "id": "curSoftware",
+     "type": "money",
+     "label": "Current monthly HR software spending"
+    },
+    {
+     "id": "hoursNow",
+     "type": "number",
+     "label": "Hours spent on HR administration each month",
+     "min": 0,
+     "max": 2000
+    },
+    {
+     "id": "rate",
+     "type": "money",
+     "label": "Average hourly cost of that administrative time"
+    },
+    {
+     "id": "timeline",
+     "type": "select",
+     "label": "When do you want to be up and running?",
+     "options": [
+      [
+       "",
+       "Choose one"
+      ],
+      [
+       "now",
+       "Within 30 days"
+      ],
+      [
+       "quarter",
+       "Within 3 months"
+      ],
+      [
+       "later",
+       "3–12 months"
+      ],
+      [
+       "exploring",
+       "Just exploring"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "priorities",
+   "title": "Your priorities",
+   "intro": "Pick up to three. Each one adds weight to matching parts of the evaluation; you can fine-tune the weights later.",
+   "fields": [
+    {
+     "id": "priorities",
+     "type": "priorities",
+     "label": "Highest priorities",
+     "max": 3
+    }
+   ]
+  }
+ ]
+}

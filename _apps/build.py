@@ -226,6 +226,10 @@ def share_chrome(rel):
         changed.append(rel)
 
 share_chrome('newsletter/index.html')   # /substack/ now just forwards here
+# Business Software Assessment Center: every assessment page shares the menu too
+for _d, _sub, _files in os.walk(os.path.join(ROOT, 'assessments')):
+    if 'index.html' in _files:
+        share_chrome(os.path.relpath(os.path.join(_d, 'index.html'), ROOT))
 
 # ------------------------------------------------- knowledge article furniture
 # Every article page gets the same three things, kept in step with the files on
@@ -480,6 +484,14 @@ if os.path.isdir(ka_dir):
         if os.path.exists(os.path.join(d, 'index.html')):
             urls.append(('%s/knowledge-articles/%s/' % (SITE, dname), '0.7',
                          'knowledge-articles/%s/index.html' % dname))
+
+# assessment center: the hub plus every assessment folder
+as_dir = os.path.join(ROOT, 'assessments')
+if os.path.isdir(as_dir):
+    urls.append((SITE + '/assessments/', '0.7', 'assessments/index.html'))
+    for dname in sorted(os.listdir(as_dir)):
+        if os.path.exists(os.path.join(as_dir, dname, 'index.html')) and dname != 'engine':
+            urls.append(('%s/assessments/%s/' % (SITE, dname), '0.8', 'assessments/%s/index.html' % dname))
 
 legal = [(SITE + '/legal/', '0.3', 'legal/index.html'),
          (SITE + '/legal/terms.html', '0.3', 'legal/terms.html'),
