@@ -231,6 +231,9 @@ for _d, _sub, _files in os.walk(os.path.join(ROOT, 'assessments')):
     if 'index.html' in _files:
         share_chrome(os.path.relpath(os.path.join(_d, 'index.html'), ROOT))
 
+if os.path.exists(os.path.join(ROOT, 'pricing', 'juntoshr', 'index.html')):
+    share_chrome('pricing/juntoshr/index.html')   # draft, noindex, not in sitemap
+
 # ------------------------------------------------- knowledge article furniture
 # Every article page gets the same three things, kept in step with the files on
 # disk: an id on each section heading, a Contents box that links to them, and

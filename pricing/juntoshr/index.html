@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JuntosHR Pricing (draft) | Across the Table</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="JuntosHR pricing by team size: one price for every feature, set by how many active employees you have and how many locations you run.">
+<meta name="theme-color" content="#07111F">
+<link rel="icon" href="/assets/footer-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Schibsted+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/knowledge-articles/articles.css">
+<link rel="stylesheet" href="/assessments/assessments.css">
+<style>
+.ka-paper h2,.ka-paper h3{color:#083A66}
+.pr-banner{background:#E0A03A;color:#07111F;padding:.8rem 1rem;border-radius:10px;font-weight:600;margin:1rem 0}
+.pr-toggle{display:inline-flex;border:1px solid rgba(8,58,102,.3);border-radius:999px;padding:4px;margin:1rem 0;gap:4px}
+.pr-toggle button{background:none;border:0;color:inherit;padding:.5rem 1rem;border-radius:999px;font:inherit;cursor:pointer}
+.pr-toggle button[aria-pressed="true"]{background:#137B8A;color:#fff}
+.pr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:1rem 0 2rem}
+.pr-card{border:1px solid rgba(8,58,102,.2);border-radius:14px;padding:1.2rem;display:flex;flex-direction:column;gap:.5rem;background:#fff}
+.pr-card h3{margin:0;font-size:1.25rem;color:#083A66}
+.pr-price{font-size:2rem;font-weight:800;font-family:"Schibsted Grotesk",sans-serif}
+.pr-price small{font-size:.9rem;font-weight:500;opacity:.8}
+.pr-meta{opacity:.85;font-size:.95rem;margin:0}
+.pr-card .btn{margin-top:auto;text-align:center}
+.pr-card .btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
+.pr-table{width:100%;border-collapse:collapse;margin:1rem 0 2rem}
+.pr-table th,.pr-table td{text-align:left;padding:.6rem;border-bottom:1px solid rgba(8,58,102,.15);vertical-align:top}
+.pr-calc{display:flex;flex-wrap:wrap;gap:1rem;align-items:end;margin:1rem 0}
+.pr-calc label{display:flex;flex-direction:column;gap:.3rem;font-weight:600}
+.pr-calc input{width:8rem;padding:.5rem;border-radius:8px;border:1px solid rgba(8,58,102,.35);background:transparent;color:inherit;font:inherit}
+.pr-out{font-size:1.1rem;margin:.5rem 0 2rem}
+details{border-bottom:1px solid rgba(8,58,102,.15);padding:.7rem 0}
+summary{cursor:pointer;font-weight:600}
+</style>
+</head>
+<body data-pricing="juntoshr">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- site-header: filled in from the main site's menu each time the site is published -->
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="13" y="21.5" width="22" height="5" rx="2.5" fill="#E0A03A"></rect>
+        <circle cx="10.5" cy="24" r="4.2" fill="#2BA8FF"></circle>
+        <circle cx="37.5" cy="24" r="4.2" fill="#2BA8FF"></circle>
+      </svg>
+      <span>
+        <span class="brand-name">Across the Table</span>
+        <span class="brand-sub">Build. Grow. Thrive.</span>
+      </span>
+    </a>
+
+    <button class="navtoggle" id="navtoggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+    </button>
+
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/#system">Apps</a>
+      <a href="/#builds">Custom builds</a>
+      <a href="/#learning">Learn</a>
+      <a href="/newsletter/">Newsletter</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+      <a href="/#hub" class="nav-hub">My Hub</a>
+      <a href="/#contact" class="btn btn-primary">Talk to Connie</a>
+    </nav>
+  </div>
+</header>
+<!-- /site-header -->
+
+<main id="main" class="ka as">
+<div class="ka-paper">
+  <header class="as-hero">
+    <p class="ka-kicker">JuntosHR</p>
+    <h1>Pricing that grows with your team</h1>
+    <p class="ka-dek">Every plan has every JuntosHR feature. You pick a plan by how many active employees you have, and each plan includes a set number of locations.</p>
+  </header>
+
+  <div id="pr-banner" class="pr-banner" role="status" hidden>Preview — these prices are proposed and not on sale yet. Today’s JuntosHR subscription is still $24.99 a month.</div>
+
+  <section aria-labelledby="h-plans">
+    <h2 id="h-plans">Plans</h2>
+    <div class="pr-toggle" role="group" aria-label="Billing period">
+      <button type="button" data-period="monthly" aria-pressed="true">Monthly</button>
+      <button type="button" data-period="annual" aria-pressed="false">Yearly — 2 months free</button>
+    </div>
+    <div id="pr-grid" class="pr-grid"><p>Loading prices…</p></div>
+    <p class="pr-meta">Every plan starts with a <b><span id="pr-trial">14</span>-day free trial</b>. Cancel any time before it ends and you won’t be charged.</p>
+  </section>
+
+  <section aria-labelledby="h-incl">
+    <h2 id="h-incl">What every plan includes</h2>
+    <ul>
+      <li>Hiring: job posts, applicants and interview scheduling</li>
+      <li>Onboarding, employee records and documents with e-signatures</li>
+      <li>Locations, schedules and a time clock</li>
+      <li>Paid time off balances, time-off requests and a holiday calendar</li>
+      <li>Team messages and an employee team app in English and Spanish</li>
+      <li>Payroll preparation: paychecks and withholding calculated for you</li>
+      <li>Zapier and Make webhooks, a calendar export and a payroll journal for QuickBooks Online or Xero</li>
+    </ul>
+    <p><b>Payroll preparation is not full-service payroll.</b> JuntosHR calculates pay and withholding. It doesn’t move money, deposit taxes or file tax forms — you or your payroll provider do that.</p>
+  </section>
+
+  <section aria-labelledby="h-loc">
+    <h2 id="h-loc">More locations</h2>
+    <p>Need more locations than your plan includes? Add them for <b><span id="pr-loc-m">$14.99</span> a month</b> each (<span id="pr-loc-a">$149.90</span> a year).</p>
+    <h3>Work out your price</h3>
+    <div class="pr-calc">
+      <label>Active employees <input id="pc-emp" type="number" min="1" value="15" inputmode="numeric"></label>
+      <label>Locations <input id="pc-loc" type="number" min="1" value="1" inputmode="numeric"></label>
+    </div>
+    <p id="pc-out" class="pr-out" aria-live="polite"></p>
+    <p class="pr-meta">We count active W-2 employees only: full-time, part-time, seasonal and people on approved leave. People who left, archived records, job candidates and 1099 contractors don’t count.</p>
+  </section>
+
+  <section aria-labelledby="h-svc">
+    <h2 id="h-svc">Optional help</h2>
+    <p>You can set up JuntosHR yourself for free. If you’d like a hand, these are available:</p>
+    <table class="pr-table" id="pr-svc"><thead><tr><th scope="col">Service</th><th scope="col">Price</th></tr></thead><tbody></tbody></table>
+  </section>
+
+  <section aria-labelledby="h-fit">
+    <h2 id="h-fit">Is JuntosHR the right fit?</h2>
+    <p>JuntosHR isn’t for everyone. If you need full-service payroll, tax filing or benefits, another product may suit you better. Our <a href="/assessments/hr-software-comparison/">HR Software Assessment</a> compares JuntosHR with BambooHR, Gusto, Zoho People, Homebase and Deel HR using the same rules for each — and it will tell you when another product is the better choice.</p>
+  </section>
+
+  <section aria-labelledby="h-faq">
+    <h2 id="h-faq">Questions</h2>
+    <details><summary>Who counts as an employee?</summary><p>Active W-2 employees: full-time, part-time, seasonal and people on approved leave. Contractors, job candidates and people who have left don’t count.</p></details>
+    <details><summary>What happens if my team grows past my plan?</summary><p>You’ll see a notice at 80%, 90% and 100% of your plan. At 100% you can still view, edit and pay everyone you already have; you just can’t add more active employees until you move up a plan. We never delete records and never move you to a bigger plan or charge you without your OK.</p></details>
+    <details><summary>Can I move down a plan?</summary><p>Yes, when your active employee count and locations fit the smaller plan. Archive people who have left first.</p></details>
+    <details><summary>Is yearly billing cheaper?</summary><p>Yes. A year costs the same as ten months — two months free.</p></details>
+    <details><summary>What about more than 250 employees?</summary><p>Enterprise is priced by quote. Email <a href="mailto:info@acrossthetable.biz">info@acrossthetable.biz</a>.</p></details>
+    <details><summary>Does JuntosHR run payroll?</summary><p>It prepares payroll — it calculates paychecks and withholding. You (or your provider) pay people, deposit taxes and file tax forms.</p></details>
+  </section>
+</main>
+
+<!-- site-footer: filled in from the main site's footer each time the site is published -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div class="foot-logo">
+        <img src="/assets/footer-logo.png" alt="Across the Table Business Consulting" width="170">
+        <div class="foot-tag">Build. Grow. Thrive.</div>
+        <nav class="foot-social" data-foot-social aria-label="Follow Across the Table"></nav>
+        <div class="bbb-wrap"><a class="bbb-seal" href="https://www.bbb.org/us/az/phoenix/profile/business-consultants/across-the-table-1126-1000182897/#sealclick" target="_blank" rel="nofollow noopener"><img class="bbb-img" width="150" height="58" style="border: 0;" alt="BBB Accredited Business — Across The Table BBB Business Review" /></a></div>
+      </div>
+
+      <div class="foot-links">
+        <div class="foot-col">
+          <h4>Ecosystem</h4>
+          <ul>
+            <li><a href="/#system">All applications</a></li>
+            <li><a href="/entrepreneur-blueprint/">Entrepreneur Blueprint</a></li>
+            <li><a href="/#system">By business stage</a></li>
+            <li><a href="/#builds">Custom builds</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Learn</h4>
+          <ul>
+            <li><a href="/#learn">AI Learning</a></li>
+            <li><a href="/#mindset">Workbooks</a></li>
+            <li><a href="https://www.youtube.com/@AcrossTheTableConnie" target="_blank" rel="noopener">YouTube</a></li>
+            <li><a href="/newsletter/">The Scaling Edge newsletter</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="/#work">Consulting</a></li>
+            <li><a href="/media/">Media &amp; Press</a></li>
+            <li><a href="/#support">Report an issue</a></li>
+            <li><a href="mailto:info@acrossthetable.biz">info@acrossthetable.biz</a></li>
+            <li><a href="tel:+14805824716">480-582-4716</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="/legal/terms.html">Terms of use</a></li>
+            <li><a href="/legal/privacy.html">Privacy policy</a></li>
+            <li><a href="/legal/index.html">App terms &amp; policies</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <p>© <span id="yr">2026</span> Bold and Beautiful Beauties d/b/a Across the Table · <a href="/legal/terms.html">Terms</a> · <a href="/legal/privacy.html">Privacy</a></p>
+      <p>101 N First Ave, Suite 2325-1495, Phoenix, AZ 85003 · acrossthetable.biz</p>
+    </div>
+  </div>
+</footer>
+<script>
+/* Footer social links. Paste a full link to turn an icon on; leave "" to hide it. */
+window.SOCIAL_LINKS = {
+  youtube:   "https://www.youtube.com/@AcrossTheTableConnie",
+  instagram: "https://www.instagram.com/acrossthetableconnie",
+  facebook:  "https://www.facebook.com/AcrossthetableConnie",
+  tiktok:    "https://www.tiktok.com/@across.the.table0",
+  linkedin:  "https://www.linkedin.com/in/connie-jacobo-ramirez",
+  x:         ""
+};
+(function(){
+  var ICONS = {
+    youtube:['YouTube','<rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.5l5 2.5-5 2.5z"/>'],
+    instagram:['Instagram','<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>'],
+    facebook:['Facebook','<path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H7v3.5h2V21h3.5v-8.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/>'],
+    tiktok:['TikTok','<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/>'],
+    linkedin:['LinkedIn','<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-3.5a2 2 0 0 1 4 0V17M12 10.5V17"/>'],
+    x:['X','<path d="M4 4l16 16M20 4L4 20"/>']
+  };
+  var box = document.querySelector('[data-foot-social]');
+  if(!box) return;
+  var links = window.SOCIAL_LINKS || {}, html = '';
+  Object.keys(ICONS).forEach(function(k){
+    var url = (links[k]||'').trim();
+    if(!/^https:\/\//.test(url)) return;
+    html += '<a href="'+url.replace(/"/g,'&quot;')+'" target="_blank" rel="noopener" aria-label="'+ICONS[k][0]+'" title="'+ICONS[k][0]+'">'
+          + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[k][1]+'</svg></a>';
+  });
+  box.innerHTML = html;
+  box.hidden = !html;
+})();
+</script>
+<!-- /site-footer -->
+
+<script>
+(function () {
+  var money = function (n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var P, period = 'monthly';
+  function card(t) {
+    var range = t.maxEmployees ? t.minEmployees + '–' + t.maxEmployees + ' employees' : t.minEmployees + '+ employees';
+    var locs = t.includedLocations ? t.includedLocations + ' location' + (t.includedLocations > 1 ? 's' : '') + ' included' : 'Locations by quote';
+    var price, cta;
+    if (t.quote) { price = '<div class="pr-price">Custom quote</div>'; cta = '<a class="btn" href="' + t.quoteUrl + '">Ask for a quote</a>'; }
+    else {
+      var amt = period === 'annual' ? t.annual : t.monthly;
+      price = '<div class="pr-price">' + money(amt) + ' <small>/ ' + (period === 'annual' ? 'year' : 'month') + '</small></div>';
+      var url = period === 'annual' ? t.stanAnnualUrl : t.stanMonthlyUrl;
+      cta = (P.status === 'active' && url) ? '<a class="btn" href="' + url + '">Start ' + P.trial.days + '-day free trial</a>'
+                                            : '<span class="btn" aria-disabled="true">Not on sale yet</span>';
+    }
+    return '<article class="pr-card"><h3>' + t.name + '</h3>' + price + '<p class="pr-meta"><b>' + range + '</b><br>' + locs + '</p><p class="pr-meta">' + t.profile + '</p>' + cta + '</article>';
+  }
+  function render() {
+    document.getElementById('pr-grid').innerHTML = P.tiers.map(card).join('');
+    calc();
+  }
+  function calc() {
+    var e = Math.max(1, +document.getElementById('pc-emp').value || 1), l = Math.max(1, +document.getElementById('pc-loc').value || 1);
+    var t = P.tiers.filter(function (x) { return e >= x.minEmployees && (x.maxEmployees == null || e <= x.maxEmployees); })[0];
+    var out = document.getElementById('pc-out');
+    if (!t || t.quote) { out.innerHTML = 'For ' + e + ' employees, JuntosHR Enterprise is priced by quote.'; return; }
+    var extra = Math.max(0, l - t.includedLocations), L = P.additionalLocation;
+    var m = t.monthly + extra * L.monthly, a = t.annual + extra * L.annual;
+    out.innerHTML = '<b>' + t.name + '</b>' + (extra ? ' + ' + extra + ' extra location' + (extra > 1 ? 's' : '') : '') + ': <b>' + money(m) + '</b> a month, or <b>' + money(a) + '</b> a year.';
+  }
+  document.querySelectorAll('[data-period]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      period = b.getAttribute('data-period');
+      document.querySelectorAll('[data-period]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      if (P) render();
+    });
+  });
+  ['pc-emp', 'pc-loc'].forEach(function (id) { document.getElementById(id).addEventListener('input', function () { if (P) calc(); }); });
+  fetch('/pricing/juntoshr.json').then(function (r) { return r.json(); }).then(function (d) {
+    P = d;
+    document.getElementById('pr-banner').hidden = d.status === 'active';
+    document.getElementById('pr-trial').textContent = d.trial.days;
+    document.getElementById('pr-loc-m').textContent = money(d.additionalLocation.monthly);
+    document.getElementById('pr-loc-a').textContent = money(d.additionalLocation.annual);
+    document.querySelector('#pr-svc tbody').innerHTML = d.services.map(function (s) { return '<tr><td>' + s.name + '</td><td>' + s.price + '</td></tr>'; }).join('');
+    render();
+  }).catch(function () {
+    document.getElementById('pr-grid').innerHTML = '<p>Prices could not load. Please refresh, or email info@acrossthetable.biz.</p>';
+  });
+})();
+</script>
+</body>
+</html>

@@ -250,3 +250,50 @@ test('unverified essentials never count as zero in the score', () => {
   assert.equal(row.rating, 5);
   assert.match(row.note, /not verified/);
 });
+
+/* ---------- staged release + published pricing file ---------- */
+const pricing = require('../../pricing/juntoshr.json');
+const REL = 'juntoshr-2026-11-workplace';
+test('Staged JuntosHR features are not counted until the release is marked live', () => {
+  const j = cfg.products.find((p) => p.id === 'juntoshr');
+  ['locations', 'pto', 'holidays', 'communication', 'integrations'].forEach((k) => assert.equal(j.caps[k].s, 'planned'));
+  assert.deepEqual(cfg.liveReleases, []);
+});
+test('Once the release is live, JuntosHR fits the restaurant scenario and Homebase still fits', () => {
+  const live = C.applyReleases(cfg, [REL]);
+  const r = C.assess(live, ex('A'));
+  assert.equal(r.results.find((e) => e.id === 'juntoshr').status, 'fit');
+  assert.equal(r.results.find((e) => e.id === 'homebase').status, 'fit');
+  assert.equal(C.assess(live, ex('B')).results.find((e) => e.id === 'juntoshr').status, 'unsuitable', 'still not full-service payroll');
+  assert.equal(cfg.products.find((p) => p.id === 'juntoshr').caps.pto.s, 'planned', 'original config untouched');
+});
+test('A proposed pricing file changes nothing', () => {
+  assert.equal(pricing.status, 'proposed');
+  assert.equal(C.applyPricing(cfg, pricing), cfg);
+});
+test('An active pricing file replaces plans with tiers and charges extra locations', () => {
+  const act = C.applyPricing(cfg, Object.assign({}, pricing, { status: 'active' }));
+  const j = act.products.find((p) => p.id === 'juntoshr');
+  assert.equal(j.plans.length, 5, 'Enterprise is quote-only');
+  const live = C.applyReleases(act, [REL]);
+  const pj = live.products.find((p) => p.id === 'juntoshr');
+  const e = C.evaluateProduct(pj, C.normalize({ ft: 15, locations: 4 }));
+  assert.equal(e.plan.id, 'essential');
+  assert.ok(Math.abs(e.monthly - (49.99 + 2 * 14.99)) < 0.01, 'two locations included, two extra');
+  const big = C.evaluateProduct(pj, C.normalize({ ft: 300 }));
+  assert.notEqual(big.status, 'fit', 'over 250 employees needs a quote');
+});
+test('Pricing file: annual is 10x monthly, tiers are contiguous', () => {
+  let prev = 0;
+  pricing.tiers.forEach((t) => {
+    assert.equal(t.minEmployees, prev + 1); prev = t.maxEmployees || prev;
+    if (t.monthly != null) assert.ok(Math.abs(t.annual - t.monthly * 10) < 0.001, t.id);
+  });
+  assert.ok(Math.abs(pricing.additionalLocation.annual - pricing.additionalLocation.monthly * 10) < 0.001);
+});
+test('Deel HR is listed with published starting prices, never zero', () => {
+  const d = cfg.products.find((p) => p.id === 'deel');
+  assert.ok(d);
+  d.plans.forEach((p) => assert.ok(p.monthly.perEmployee > 0));
+  assert.ok(!/juntos/i.test(d.ownership.replace(/Across the Table/, '')));
+});
