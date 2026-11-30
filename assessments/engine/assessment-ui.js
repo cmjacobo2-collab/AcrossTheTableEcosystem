@@ -49,7 +49,14 @@
     var cfgUrl = root.getAttribute('data-config'), stUrl = root.getAttribute('data-states');
     Promise.all([fetch(cfgUrl).then(function (r) { return r.json(); }),
       stUrl ? fetch(stUrl).then(function (r) { return r.json(); }).catch(function () { return null; }) : Promise.resolve(null)])
-      .then(function (x) { start(x[0], x[1]); })
+      .then(function (x) {
+        var c0 = C.applyReleases(x[0], x[0].liveReleases);
+        var pf = c0.pricingFile;
+        if (!pf) return start(c0, x[1]);
+        return fetch(pf).then(function (r) { return r.json(); })
+          .then(function (file) { start(C.applyPricing(c0, file), x[1]); })
+          .catch(function () { start(c0, x[1]); });
+      })
       .catch(function () {
         root.innerHTML = '<p class="as-error">The assessment could not load. Please refresh the page. If it keeps happening, email info@acrossthetable.biz.</p>';
       });

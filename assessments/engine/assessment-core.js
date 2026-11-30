@@ -110,6 +110,7 @@
         if (m.perEmployee) parts.push({ label: billed + (product.countsContractors && ctx.contractors ? ' people (incl. contractors)' : ' employees') + ' × $' + m.perEmployee + (m.minUsers && hc < m.minUsers ? ' (minimum ' + m.minUsers + ')' : ''), amount: pe });
       }
       if (m.perLocation != null) { var pl = m.perLocation * ctx.locations; amt += pl; if (m.perLocation) parts.push({ label: ctx.locations + ' location' + (ctx.locations > 1 ? 's' : '') + ' × $' + m.perLocation, amount: pl }); }
+      if (m.perExtraLocation) { var exl = Math.max(0, ctx.locations - (m.includedLocations || 0)); if (exl) { var pex = m.perExtraLocation * exl; amt += pex; parts.push({ label: exl + ' extra location' + (exl > 1 ? 's' : '') + ' × $' + m.perExtraLocation, amount: pex }); } }
       if (m.perAdmin) { var pa = m.perAdmin * Math.max(0, ctx.admins - (m.includedAdmins || 0)); amt += pa; parts.push({ label: 'Administrators', amount: pa }); }
     }
     if (m.minimum && amt < m.minimum) { parts.push({ label: 'Minimum charge adjustment', amount: m.minimum - amt }); amt = m.minimum; }
@@ -237,7 +238,10 @@
       var an = pick.plan.annual;
       if (a.billing === 'annual' && an && manual == null) {
         var addonsMonthly = pick.addons.reduce(function (s, x) { return s + (x.monthly || 0); }, 0);
-        if (an.price != null) { annual = an.price + addonsMonthly * 12; annualNote = 'Annual price'; }
+        if (an.price != null) {
+          var exl2 = pick.plan.monthly && pick.plan.monthly.perExtraLocation ? Math.max(0, ctx.locations - (pick.plan.monthly.includedLocations || 0)) : 0;
+          annual = an.price + exl2 * (an.perExtraLocation || 0) + addonsMonthly * 12; annualNote = 'Annual price';
+        }
         else if (an.discountPct) { annual = (pick.base.amount * (1 - an.discountPct / 100) + addonsMonthly) * 12; annualNote = 'About ' + an.discountPct + '% annual discount'; }
         if (an.status === 'listed') annualStatus = 'listed';
       }
@@ -546,7 +550,47 @@
     return errs;
   }
 
+  /* ---------- published pricing files and staged releases ----------
+     applyPricing(cfg, file): when a vendor's own pricing file is marked
+     "active", its tiers replace that product's plans. Anything else
+     (proposed, draft, missing) leaves the config unchanged.
+     applyReleases(cfg, live): capabilities staged under a product's
+     "pendingCaps" with a release id are used only when that release is
+     listed in live. */
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function applyPricing(cfg, file) {
+    if (!file || file.status !== 'active' || !Array.isArray(file.tiers)) return cfg;
+    var out = clone(cfg), prod = null;
+    out.products.forEach(function (p) { if (p.id === file.product) prod = p; });
+    if (!prod) return cfg;
+    var loc = file.additionalLocation || {};
+    prod.plans = file.tiers.filter(function (t) { return t.monthly != null; }).map(function (t) {
+      var inc = t.includedLocations || 0;
+      return {
+        id: t.id, name: t.name, priceStatus: 'verified', src: file.sourceId || null,
+        monthly: { base: t.monthly, includedLocations: inc, perExtraLocation: loc.monthly || 0 },
+        annual: t.annual != null ? { price: t.annual, perExtraLocation: loc.annual || 0, status: 'verified' } : null,
+        limits: { maxEmployees: t.maxEmployees }
+      };
+    });
+    prod.pricingVersion = file.version;
+    return out;
+  }
+  function applyReleases(cfg, live) {
+    live = live || [];
+    var out = clone(cfg);
+    out.products.forEach(function (p) {
+      (p.pendingCaps || []).forEach(function (r) {
+        if (live.indexOf(r.release) < 0) return;
+        Object.keys(r.caps).forEach(function (k) { p.caps[k] = r.caps[k]; });
+        if (r.description) p.description = r.description;
+      });
+    });
+    return out;
+  }
+
   return {
+    applyPricing: applyPricing, applyReleases: applyReleases,
     normalize: normalize, employees: employees, context: context, requirements: requirements,
     planMonthly: planMonthly, addonMonthly: addonMonthly, resolveCap: resolveCap,
     evaluateProduct: evaluateProduct, weights: weights, score: score, assess: assess,
