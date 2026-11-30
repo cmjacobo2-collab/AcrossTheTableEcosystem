@@ -250,7 +250,10 @@
   function assess(cfg, answers) {
     var a = normalize(cfg, answers);
     var evs = cfg.products.map(function (p) { return evaluateProduct(cfg, p, a); }).filter(Boolean);
-    var known = evs.filter(function (e) { return e.status !== 'unsuitable' && e.perMonth != null; }).map(function (e) { return e.perMonth; });
+    // cost is compared with the cheapest product that fits; if none fits yet, with the cheapest that might
+    var pool = evs.filter(function (e) { return e.status === 'fit' && e.perMonth != null; });
+    if (!pool.length) pool = evs.filter(function (e) { return e.status !== 'unsuitable' && e.perMonth != null; });
+    var known = pool.map(function (e) { return e.perMonth; });
     var cheapest = known.length ? Math.min.apply(null, known) : null, w = weights(cfg, a);
     evs.forEach(function (e) { var s = score(cfg, a, e, w, cheapest); e.scoreRows = s.rows; e.score = s.score; e.rawScore = s.rawScore; e.coverage = s.coverage; });
     var ess = requirements(a, 'E');
@@ -292,20 +295,21 @@
   }
 
   /* ---------- live prices from the Hub (prices.json) ---------- */
-  // A plan can name the prices.json plan it follows: "hub": {"app": "<app id>", "plan": "onetime", "as": "upfront"|"monthly"|"annual"}.
+  // A plan can name the prices.json plan(s) it follows (one object or a list): "hub": {"app": "<app id>", "plan": "onetime", "as": "upfront"|"monthly"|"annual"}.
   // Only plans whose app is marked available for purchase are updated, so a typo never zeroes a price.
   function applyHubPrices(cfg, file) {
     var out = JSON.parse(JSON.stringify(cfg));
     var P = (file && file.prices) || {};
     out.products.forEach(function (p) {
       (p.plans || []).forEach(function (pl) {
-        var h = pl.hub; if (!h) return;
-        var app = P[h.app]; if (!app || !Array.isArray(app.plans)) return;
-        var hp = app.plans.filter(function (x) { return x.key === h.plan; })[0];
-        if (!hp || !isFinite(+hp.amount) || +hp.amount <= 0) return;
-        var key = h.as || 'monthly', b = pl[key] = pl[key] || {};
-        if (h.perUnit) { b.perUnit = b.perUnit || {}; b.perUnit[h.perUnit] = +hp.amount; } else b.base = +hp.amount;
-        pl.priceFromHub = true;
+        [].concat(pl.hub || []).forEach(function (h) {
+          var app = P[h.app]; if (!app || !Array.isArray(app.plans)) return;
+          var hp = app.plans.filter(function (x) { return x.key === h.plan; })[0];
+          if (!hp || !isFinite(+hp.amount) || +hp.amount <= 0) return;
+          var key = h.as || 'monthly', b = pl[key] = pl[key] || {};
+          if (h.perUnit) { b.perUnit = b.perUnit || {}; b.perUnit[h.perUnit] = +hp.amount; } else b.base = +hp.amount;
+          pl.priceFromHub = true;
+        });
       });
     });
     return out;

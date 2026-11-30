@@ -1,0 +1,257 @@
+{
+  "id": "business-credit-building-comparison",
+  "version": 1,
+  "lastReviewed": "2026-11-29",
+  "reviewEveryDays": 90,
+  "defaultYears": 3,
+  "reportTitle": "Business Credit Tools Assessment Report",
+  "ownership": {
+    "product": "credithoy",
+    "name": "CreditHoy",
+    "report": "CreditHoy is developed and sold by Across the Table, the organization publishing this assessment, so we have a financial interest in it. Its ownership does not change its score or the recommendation logic; every product is judged with the same rules. CreditHoy was evaluated by reviewing the application directly; Nav, CreditStrong and Dun & Bradstreet from their public pricing and product pages."
+  },
+  "page": {
+    "slug": "business-credit-building-comparison",
+    "app": "credithoy",
+    "appName": "CreditHoy",
+    "category": "Business credit",
+    "cardButton": "Compare business credit tools",
+    "libraryTitle": "Business Credit Tools Assessment",
+    "libraryBlurb": "A step-by-step plan, real bureau scores, or a reporting tradeline? Compares CreditHoy, Nav, CreditStrong and Dun & Bradstreet — including free options — on what each one actually does and its total cost.",
+    "metaTitle": "Business Credit Building Tools Compared: CreditHoy, Nav, CreditStrong, D&B | Across the Table",
+    "metaDescription": "Is CreditHoy the right fit? Compare CreditHoy, Nav, CreditStrong and Dun & Bradstreet on credit-building guidance, real bureau scores, reporting tradelines and total cost — with an honest recommendation.",
+    "h1": "Is CreditHoy the right fit? Compare business credit building tools",
+    "dek": "Business credit tools do three very different jobs: show you what to do next, show you your actual scores, or report payments to the bureaus for you. Find out which job you need done — and which tool does it for the least money.",
+    "learnHeading": "Three different jobs, often sold under one name",
+    "learn": [
+      "\"Business credit\" products usually do one of three things. A guide tells you what to do and in what order: form the business, get an EIN, open the right vendor accounts, pay early. A monitor shows the scores the bureaus have on file and alerts you when they change. A builder is an account that reports your payments to the bureaus itself.",
+      "A new business usually needs the guide first — there is nothing to monitor until accounts are reporting. An established business applying for financing usually needs to see its real scores. Many owners end up using one of each, and a free monitor next to a paid guide is a common, sensible combination."
+    ],
+    "cards": [
+      ["A readiness score is not a credit score", "A self-assessment shows how ready you are. Your PAYDEX, Intelliscore or Equifax scores come only from the bureaus or a service that pulls them."],
+      ["Nobody can promise approval", "No tool can guarantee a score, a credit limit or a loan. Be wary of anyone who does."],
+      ["Builder payments are not all cost", "Credit builder accounts often put your monthly payment into savings you get back. The fee is the real cost — but you still need the cash each month."]
+    ],
+    "methodExtra": "CreditHoy, Nav and Dun & Bradstreet charge monthly or yearly; CreditHoy also sells a one-time plan, and CreditStrong charges a one-time fee. Every product is compared on total cost over the years you pick. CreditStrong's monthly payments go into a savings account rather than to CreditStrong, so only its fee is counted as cost. Dun & Bradstreet's price list does not clearly label which prices are monthly and which are yearly, so its prices are marked \"listed, not yet confirmed\"."
+  },
+  "units": [
+    { "id": "businesses", "label": "Businesses to build credit for", "one": "business", "many": "businesses", "default": 1, "min": 1, "max": 50, "sliderMax": 10 }
+  ],
+  "capsNote": "Essential means you will not buy without it. Preferred means nice to have. Anything you leave as Not needed is ignored.",
+  "steps": [
+    { "id": "about", "title": "Your business", "intro": "A few quick facts. Nothing is sent to us.", "fields": [
+      { "id": "stage", "type": "select", "label": "Where is your business today?", "options": [["", "Choose one"], ["idea", "Not formed yet"], ["new", "Formed, no business credit yet"], ["some", "A few vendor accounts reporting"], ["established", "Established, applying for financing"]] },
+      { "id": "goal", "type": "select", "label": "Main goal for the next 6 months", "options": [["", "Choose one"], ["plan", "Know exactly what to do, step by step"], ["scores", "See and watch my real scores"], ["build", "Get payments reported fast"], ["funding", "Qualify for a loan or line of credit"]] },
+      { "id": "businesses", "type": "unit", "help": "Most owners have one. Each business has its own credit file." },
+      { "id": "monthlyBudget", "type": "money", "label": "Monthly budget for this (optional)", "help": "Leave blank to compare on price alone." }
+    ]},
+    { "id": "problems", "title": "What gets in the way", "fields": [
+      { "id": "problems", "type": "problems", "label": "Pick anything that sounds familiar", "help": "We suggest matching features in the next step. You decide what is essential." }
+    ]},
+    { "id": "needs", "title": "What you need", "intro": "Mark each feature Essential, Preferred or Not needed.", "fields": [ { "id": "caps", "type": "capabilities" } ] },
+    { "id": "priorities", "title": "What matters most", "fields": [
+      { "id": "priorities", "type": "priorities", "label": "Your top priorities", "max": 3 }
+    ]}
+  ],
+  "problems": [
+    { "id": "p_where", "label": "I don't know where to start", "caps": ["roadmap", "entity_setup", "readiness"] },
+    { "id": "p_denied", "label": "I keep getting denied", "caps": ["readiness", "scripts", "biz_scores"] },
+    { "id": "p_vendors", "label": "I don't know which vendors report to the bureaus", "caps": ["vendor_list"] },
+    { "id": "p_track", "label": "I lose track of due dates and payments", "caps": ["vendor_tracker", "payment_tracker", "reminders"] },
+    { "id": "p_blind", "label": "I have no idea what my business scores are", "caps": ["biz_scores", "alerts"] },
+    { "id": "p_thin", "label": "My credit file is empty or thin", "caps": ["tradeline", "trade_refs", "vendor_list"] },
+    { "id": "p_help", "label": "I want someone to walk me through it", "caps": ["coaching"] }
+  ],
+  "priorities": [
+    { "id": "affordability", "label": "Lowest total cost", "boost": { "cost": 15 } },
+    { "id": "guidance", "label": "A clear plan", "boost": { "guidance": 10 } },
+    { "id": "scores", "label": "Seeing real scores", "boost": { "scores": 10 } },
+    { "id": "reporting", "label": "Getting payments reported", "boost": { "reporting": 10 } },
+    { "id": "organized", "label": "Staying organized", "boost": { "tracking": 10 } }
+  ],
+  "categories": [
+    { "id": "cost", "label": "Total cost", "weight": 25, "type": "cost" },
+    { "id": "guidance", "label": "Guidance and education", "weight": 20 },
+    { "id": "tracking", "label": "Tracking and reminders", "weight": 15 },
+    { "id": "scores", "label": "Scores and monitoring", "weight": 15 },
+    { "id": "reporting", "label": "Reporting and funding", "weight": 20 },
+    { "id": "usability", "label": "Ease of use and support", "weight": 5, "type": "notEvaluated", "why": "Not rated — needs hands-on testing. Try a free plan or trial yourself." }
+  ],
+  "capabilities": [
+    { "id": "roadmap", "cat": "guidance", "label": "Step-by-step credit-building plan", "help": "A phase-by-phase checklist from forming the business to bank funding." },
+    { "id": "entity_setup", "cat": "guidance", "label": "Setup guidance (LLC, EIN, bank account, address)", "help": "What to put in place so lenders see a real business." },
+    { "id": "readiness", "cat": "guidance", "label": "Funding readiness assessment", "help": "A self-check that shows how ready you are and what to fix first." },
+    { "id": "vendor_list", "cat": "guidance", "label": "Net-30 vendor directory", "help": "Vendors that offer starter accounts, and which bureaus each reports to." },
+    { "id": "scripts", "cat": "guidance", "label": "Application scripts and tips", "help": "What to say and send when you apply." },
+    { "id": "coaching", "cat": "guidance", "label": "1-on-1 coaching", "help": "A person who works through it with you." },
+    { "id": "vendor_tracker", "cat": "tracking", "label": "Vendor account tracker", "help": "Each account's limit, invoices and due dates in one place." },
+    { "id": "payment_tracker", "cat": "tracking", "label": "Payment log (early, on time, late)", "help": "A record of every payment you made." },
+    { "id": "reminders", "cat": "tracking", "label": "Text or email reminders", "help": "Nudges to stay on schedule." },
+    { "id": "biz_scores", "cat": "scores", "label": "Your actual business credit scores", "help": "Scores pulled from the bureaus, such as D&B PAYDEX or Experian Intelliscore." },
+    { "id": "alerts", "cat": "scores", "label": "Alerts when your credit file changes", "help": "Know when something new shows up." },
+    { "id": "personal_score", "cat": "scores", "label": "Personal credit score", "help": "Many lenders check the owner's personal credit too." },
+    { "id": "tradeline", "cat": "reporting", "label": "Reports your payments to the bureaus itself", "help": "The product is an account that shows up on your business credit file." },
+    { "id": "trade_refs", "cat": "reporting", "label": "Submit your own payment records to a bureau", "help": "Send proof of bills you pay on time so the bureau can consider it." },
+    { "id": "funding_match", "cat": "reporting", "label": "Lender offers or matching", "help": "Loan, card or line-of-credit offers based on your profile." }
+  ],
+  "statuses": {
+    "inc": { "label": "Included", "short": "Included", "help": "Available in the plan picked for you." },
+    "tier": { "label": "Higher tier", "short": "Higher tier", "help": "Available, but only on a more expensive plan." },
+    "addon": { "label": "Add-on", "short": "Add-on", "help": "Needs an extra paid item." },
+    "int": { "label": "Integration", "short": "Integration", "help": "Needs a separate app or service connected to it." },
+    "na": { "label": "Not available", "short": "Not available", "help": "Official information (or, for CreditHoy, a direct review of the app) confirms it is not offered." },
+    "nv": { "label": "Not verified", "short": "Not verified", "help": "We could not find enough public evidence either way. It may exist — ask the provider." },
+    "planned": { "label": "Planned", "short": "Planned", "help": "Announced or being built. Never counted as available." }
+  },
+  "sources": {
+    "ch-app": { "title": "CreditHoy — direct review of the application", "url": "https://acrossthetable.biz/credithoy/", "type": "Direct application review", "reviewed": "2026-11-29" },
+    "nav-pricing": { "title": "Nav — Pricing", "url": "https://www.nav.com/pricing/", "type": "Official pricing page", "reviewed": "2026-11-29" },
+    "cs-business": { "title": "CreditStrong — Business credit builder", "url": "https://www.creditstrong.com/business/", "type": "Official product and pricing page", "reviewed": "2026-11-29" },
+    "dnb-pricing": { "title": "Dun & Bradstreet — Small Business Pricing Schedule", "url": "https://www.dnb.com/en-us/utilities/small-business-pricing.html", "type": "Official price list", "reviewed": "2026-11-29" },
+    "dnb-insights": { "title": "Dun & Bradstreet — D&B Credit Insights", "url": "https://www.dnb.com/products/credit-insights.html", "type": "Official product page", "reviewed": "2026-11-29" },
+    "dnb-plus": { "title": "Dun & Bradstreet — D&B Credit Insights Plus", "url": "https://www.dnb.com/en-us/products/dnb-credit-insights/dnb-credit-insights-plus.html", "type": "Official product page", "reviewed": "2026-11-29" }
+  },
+  "products": [
+    {
+      "id": "credithoy", "name": "CreditHoy", "vendor": "Across the Table", "website": "https://acrossthetable.biz/credithoy/",
+      "description": "A guided business credit roadmap: a funding readiness scorecard, six phases of tasks from forming your LLC to SBA funding, a directory of 50 Net-30 vendors showing which bureaus each reports to, approval scripts, a library, and trackers for your vendor accounts and payments.",
+      "target": "New and early-stage owners who need to know what to do, in what order, and want to stay organized while they build.",
+      "ownership": "Developed and sold by Across the Table, the publisher of this assessment.",
+      "testing": "Reviewed directly in the application's code and screens.",
+      "profile": { "pricingStructure": "14-day free trial, then monthly, yearly, or a one-time lifetime price.", "support": "Email support; 1-on-1 consulting with Across the Table booked separately.", "bestFor": "A new business that needs a clear plan and a place to track vendor accounts and payments." },
+      "limitations": ["Does not pull your actual bureau scores — the scorecard is a self-assessment of funding readiness.", "Does not report anything to the bureaus itself; your vendor accounts do.", "No lender offers or matching.", "Trackers are filled in by you; the app does not connect to your bank or vendors."],
+      "planned": [],
+      "addons": { "consulting": { "name": "1-on-1 consulting with Across the Table", "quote": true } },
+      "plans": [
+        { "id": "subscription", "name": "Monthly or yearly", "trialDays": 14, "monthly": { "perUnit": { "businesses": 29.99 } }, "annual": { "perUnit": { "businesses": 269.99 } }, "src": "ch-app",
+          "hub": [ { "app": "credithoy", "plan": "monthly", "as": "monthly", "perUnit": "businesses" }, { "app": "credithoy", "plan": "annual", "as": "annual", "perUnit": "businesses" } ] },
+        { "id": "onetime", "name": "One-time (lifetime)", "trialDays": 14, "upfront": { "perUnit": { "businesses": 724.99 } }, "src": "ch-app",
+          "hub": { "app": "credithoy", "plan": "onetime", "as": "upfront", "perUnit": "businesses" } }
+      ],
+      "caps": {
+        "roadmap": { "s": "inc", "src": "ch-app", "note": "Six phases: Foundation, Starter Vendors, Build Profile, Business Cards, Scale Credit, SBA & Bank Funding." },
+        "entity_setup": { "s": "inc", "src": "ch-app", "note": "LLC, EIN, bank account, business address and phone, and setting up bureau profiles." },
+        "readiness": { "s": "inc", "src": "ch-app", "note": "A scorecard across eight areas, scaled to 0–100, with a readiness band." },
+        "vendor_list": { "s": "inc", "src": "ch-app", "note": "50 vendors with their industry and which bureaus they report to." },
+        "scripts": { "s": "inc", "src": "ch-app" },
+        "coaching": { "s": "addon", "addon": "consulting", "src": "ch-app", "note": "Booked separately with Across the Table; priced by quote." },
+        "vendor_tracker": { "s": "inc", "src": "ch-app" },
+        "payment_tracker": { "s": "inc", "src": "ch-app" },
+        "reminders": { "s": "nv", "src": "ch-app", "note": "The app collects opt-ins for daily text reminders. We could not confirm the texts are being sent." },
+        "biz_scores": { "s": "na", "src": "ch-app", "note": "The scorecard measures readiness; it does not pull bureau scores." },
+        "alerts": { "s": "na", "src": "ch-app" },
+        "personal_score": { "s": "na", "src": "ch-app" },
+        "tradeline": { "s": "na", "src": "ch-app" },
+        "trade_refs": { "s": "na", "src": "ch-app" },
+        "funding_match": { "s": "na", "src": "ch-app" }
+      }
+    },
+    {
+      "id": "nav", "name": "Nav", "vendor": "Nav Technologies", "website": "https://www.nav.com/",
+      "description": "Business and personal credit scores from several bureaus in one place, a funding readiness assessment, and a reporting tradeline on paid plans.",
+      "target": "Owners who want to see their real business scores and qualify for financing.",
+      "ownership": "No ownership, affiliate or referral relationship with Across the Table.",
+      "testing": "Evaluated from Nav's public pricing page.",
+      "profile": { "pricingStructure": "Free; Track, Build and Expand monthly (a quarterly option is advertised without prices).", "support": "Help center; 1-on-1 coaching on Expand.", "bestFor": "Seeing your scores from several bureaus, with a tradeline on paid plans." },
+      "limitations": ["The free plan shows basic score ranges, not full scores.", "Build and Expand mention a credit builder card that is in beta and not included at signup."],
+      "planned": [],
+      "plans": [
+        { "id": "free", "name": "Free", "monthly": { "base": 0 }, "src": "nav-pricing" },
+        { "id": "track", "name": "Track", "monthly": { "perUnit": { "businesses": 39.99 } }, "src": "nav-pricing" },
+        { "id": "build", "name": "Build", "monthly": { "perUnit": { "businesses": 49.99 } }, "src": "nav-pricing" },
+        { "id": "expand", "name": "Expand", "monthly": { "perUnit": { "businesses": 74.99 } }, "src": "nav-pricing" }
+      ],
+      "caps": {
+        "roadmap": { "s": "nv", "src": "nav-pricing" },
+        "entity_setup": { "s": "nv", "src": "nav-pricing" },
+        "readiness": { "s": "inc", "src": "nav-pricing", "note": "A basic snapshot on Free; a full assessment from Track." },
+        "vendor_list": { "s": "nv", "src": "nav-pricing" },
+        "scripts": { "s": "nv", "src": "nav-pricing" },
+        "coaching": { "s": "tier", "plan": "expand", "src": "nav-pricing", "note": "Monthly 1-on-1 business credit coaching on Expand." },
+        "vendor_tracker": { "s": "nv", "src": "nav-pricing" },
+        "payment_tracker": { "s": "nv", "src": "nav-pricing" },
+        "reminders": { "s": "nv", "src": "nav-pricing" },
+        "biz_scores": { "s": "tier", "plan": "track", "src": "nav-pricing", "note": "Free shows basic ranges; Track shows 7 scores and reports (D&B, Creditsafe, Experian, Equifax, TransUnion); Expand adds FICO SBSS." },
+        "alerts": { "s": "nv", "src": "nav-pricing", "note": "Not described on the pricing page." },
+        "personal_score": { "s": "inc", "src": "nav-pricing", "note": "One Experian personal score on Free." },
+        "tradeline": { "s": "tier", "plan": "track", "src": "nav-pricing", "note": "Paid plans report the Nav membership as a tradeline." },
+        "trade_refs": { "s": "nv", "src": "nav-pricing" },
+        "funding_match": { "s": "tier", "plan": "track", "src": "nav-pricing", "note": "Lending partner discounts from Track. The page does not describe a full loan marketplace." }
+      }
+    },
+    {
+      "id": "creditstrong", "name": "CreditStrong Business", "vendor": "CreditStrong (Austin Capital Bank)", "website": "https://www.creditstrong.com/business/",
+      "description": "A 0% interest credit builder account for your business. Each monthly payment goes into a locked savings account and is reported to business bureaus; you unlock the savings at the end.",
+      "target": "Businesses with steady cash flow that want a reporting account on their file quickly.",
+      "ownership": "No ownership, affiliate or referral relationship with Across the Table.",
+      "testing": "Evaluated from CreditStrong's public business page.",
+      "profile": { "pricingStructure": "One-time fee ($349–$999) plus a monthly payment that goes into savings.", "support": "Phone support weekdays, help center, virtual assistant.", "bestFor": "Getting a reporting tradeline fast, if you can set money aside every month." },
+      "limitations": ["Requires the owner's Social Security number and identity check, plus an EIN.", "You must make the monthly savings payment (from $100) for the plan to build credit.", "The page does not say whether the fee is refunded if you cancel."],
+      "planned": [],
+      "plans": [
+        { "id": "s5k", "name": "$5,000 plan (50 months)", "upfront": { "perUnit": { "businesses": 349 } }, "src": "cs-business" },
+        { "id": "s10k", "name": "$10,000 plan (50 months)", "upfront": { "perUnit": { "businesses": 549 } }, "src": "cs-business" }
+      ],
+      "caps": {
+        "roadmap": { "s": "nv", "src": "cs-business" },
+        "entity_setup": { "s": "nv", "src": "cs-business" },
+        "readiness": { "s": "nv", "src": "cs-business" },
+        "vendor_list": { "s": "nv", "src": "cs-business", "note": "The page explains vendor tradelines but does not offer a vendor list." },
+        "scripts": { "s": "nv", "src": "cs-business" },
+        "coaching": { "s": "nv", "src": "cs-business" },
+        "vendor_tracker": { "s": "nv", "src": "cs-business" },
+        "payment_tracker": { "s": "nv", "src": "cs-business" },
+        "reminders": { "s": "nv", "src": "cs-business" },
+        "biz_scores": { "s": "nv", "src": "cs-business", "note": "The page describes a free monthly Equifax Business Delinquency Financial Score grade, not full scores." },
+        "alerts": { "s": "nv", "src": "cs-business" },
+        "personal_score": { "s": "nv", "src": "cs-business" },
+        "tradeline": { "s": "inc", "src": "cs-business", "note": "Reports to Equifax, Experian, PayNet and SBFE.", "confirm": "You need to make the monthly savings payment (from $100) every month for the life of the plan." },
+        "trade_refs": { "s": "nv", "src": "cs-business" },
+        "funding_match": { "s": "nv", "src": "cs-business" }
+      }
+    },
+    {
+      "id": "dnb", "name": "D&B Credit Insights", "vendor": "Dun & Bradstreet", "website": "https://www.dnb.com/products/credit-insights.html",
+      "description": "Dun & Bradstreet's own tool for watching your D&B business credit file: a free tier with alerts, and paid tiers with detailed scores and the option to upload your payment records.",
+      "target": "Businesses that need to see and manage their Dun & Bradstreet file specifically.",
+      "ownership": "No ownership, affiliate or referral relationship with Across the Table.",
+      "testing": "Evaluated from Dun & Bradstreet's public price list and product pages.",
+      "profile": { "pricingStructure": "Free, Basic and Plus; monthly or yearly.", "support": "Phone and online support.", "bestFor": "Managing your D&B file and adding your own payment records." },
+      "limitations": ["Dun & Bradstreet scores only — not Experian or Equifax.", "The official price list does not clearly label monthly versus yearly prices."],
+      "planned": [],
+      "plans": [
+        { "id": "free", "name": "Free", "monthly": { "base": 0 }, "src": "dnb-insights" },
+        { "id": "basic", "name": "Basic", "priceStatus": "listed", "monthly": { "perUnit": { "businesses": 49 } }, "annual": { "perUnit": { "businesses": 499 } }, "src": "dnb-pricing" },
+        { "id": "plus", "name": "Plus", "priceStatus": "listed", "monthly": { "perUnit": { "businesses": 149 } }, "annual": { "perUnit": { "businesses": 1499 } }, "src": "dnb-pricing" }
+      ],
+      "caps": {
+        "roadmap": { "s": "nv", "src": "dnb-insights" },
+        "entity_setup": { "s": "nv", "src": "dnb-insights" },
+        "readiness": { "s": "nv", "src": "dnb-insights" },
+        "vendor_list": { "s": "nv", "src": "dnb-insights" },
+        "scripts": { "s": "nv", "src": "dnb-insights" },
+        "coaching": { "s": "nv", "src": "dnb-insights" },
+        "vendor_tracker": { "s": "nv", "src": "dnb-insights" },
+        "payment_tracker": { "s": "nv", "src": "dnb-insights" },
+        "reminders": { "s": "nv", "src": "dnb-insights" },
+        "biz_scores": { "s": "tier", "plan": "basic", "src": "dnb-insights", "note": "Free shows a summary and score changes; Basic adds detailed D&B scores." },
+        "alerts": { "s": "inc", "src": "dnb-insights" },
+        "personal_score": { "s": "nv", "src": "dnb-insights" },
+        "tradeline": { "s": "nv", "src": "dnb-insights" },
+        "trade_refs": { "s": "tier", "plan": "plus", "src": "dnb-plus", "note": "Upload payment records, bank statements and financial statements for D&B to consider.", "confirm": "D&B features this on Plus, but a footnote suggests Basic may qualify too. Ask D&B before you pick a tier." },
+        "funding_match": { "s": "nv", "src": "dnb-insights" }
+      }
+    }
+  ],
+  "notices": [
+    { "id": "always", "always": true, "when": {}, "text": "No tool can guarantee a credit score, a credit limit or a loan approval. Every product here helps you build or watch your credit; lenders still make their own decisions." },
+    { "id": "not-formed", "when": { "answer": "stage", "in": ["idea"] }, "text": "Business credit is tied to a formed business with an EIN. Until your business is formed, most monitoring and builder products cannot do anything for you yet — start with the setup steps." },
+    { "id": "pair", "when": { "cap": "biz_scores", "level": "E", "chip": { "field": "problems", "value": "p_where" } }, "text": "You want a plan and want to see your scores. Many owners pair a step-by-step guide with a free monitor, such as Nav Free or D&B Credit Insights Free." }
+  ],
+  "examples": [
+    { "id": "A", "label": "Brand-new LLC that needs a plan", "answers": { "stage": "new", "goal": "plan", "caps": { "roadmap": "E", "entity_setup": "E", "vendor_list": "E", "vendor_tracker": "P", "payment_tracker": "P" }, "priorities": ["guidance", "affordability"] } },
+    { "id": "B", "label": "Wants to see real scores", "answers": { "stage": "some", "goal": "scores", "caps": { "biz_scores": "E", "personal_score": "P" }, "priorities": ["scores", "affordability"] } },
+    { "id": "C", "label": "Needs a reporting account fast", "answers": { "stage": "new", "goal": "build", "caps": { "tradeline": "E" }, "priorities": ["reporting", "affordability"] } },
+    { "id": "D", "label": "Wants to add payment records to D&B", "answers": { "stage": "established", "goal": "funding", "caps": { "trade_refs": "E", "alerts": "E" }, "priorities": ["scores"] } }
+  ]
+}

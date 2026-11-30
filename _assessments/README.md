@@ -100,6 +100,7 @@ _assessments/test/fit.test.js      checks every fit assessment automatically
 | Assessment | App |
 |---|---|
 | assessments/digital-business-card-comparison/ | Business Connect |
+| assessments/business-credit-building-comparison/ | CreditHoy |
 
 How it differs from the HR engine:
 
