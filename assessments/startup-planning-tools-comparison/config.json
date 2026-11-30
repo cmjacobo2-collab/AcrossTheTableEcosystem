@@ -1,0 +1,260 @@
+{
+  "id": "startup-planning-tools-comparison",
+  "version": 1,
+  "lastReviewed": "2026-11-29",
+  "reviewEveryDays": 90,
+  "defaultYears": 3,
+  "reportTitle": "Startup Planning Tools Assessment Report",
+  "ownership": {
+    "product": "startwise",
+    "name": "StartWise",
+    "report": "StartWise is developed and sold by Across the Table, the organization publishing this assessment, so we have a financial interest in it. Its ownership does not change its score or the recommendation logic; every product is judged with the same rules. StartWise was evaluated by reviewing the application directly; LivePlan, Upmetrics and SCORE from their public pricing and home pages."
+  },
+  "page": {
+    "slug": "startup-planning-tools-comparison",
+    "app": "startwise",
+    "appName": "StartWise",
+    "category": "Starting a business",
+    "cardButton": "Compare startup planning tools",
+    "libraryTitle": "Startup Planning Tools Assessment",
+    "libraryBlurb": "A launch checklist, a written business plan, financial forecasts or a mentor? Compares StartWise, LivePlan, Upmetrics and SCORE's free mentoring on what each one does and what it costs.",
+    "metaTitle": "Startup Planning Tools Compared: StartWise, LivePlan, Upmetrics, SCORE | Across the Table",
+    "metaDescription": "Is StartWise the right fit? Compare StartWise, LivePlan, Upmetrics and SCORE on launch checklists, business plans, startup budgets, pricing, cash flow, forecasts and total cost — with an honest recommendation.",
+    "h1": "Is StartWise the right fit? Compare startup planning tools",
+    "dek": "Starting a business takes a to-do list, a budget and a plan. Some tools write the plan a bank wants to read; some walk you through the launch, task by task; some are free people who have done it before. Find the help that fits where you are.",
+    "learnHeading": "A plan to read, or a plan to do?",
+    "learn": [
+      "A written business plan is a document for banks, investors and partners: your market, your strategy and three years of financial forecasts. Business plan software helps you write it.",
+      "A launch plan is the work itself: register the business, get the EIN, set up the books, price your products, find vendors, watch your cash. Some owners need the document; most first-time owners need the to-do list first. Free help exists too — SCORE mentors and SBA resources cost nothing."
+    ],
+    "cards": [
+      ["Ask who will read it", "If a bank or investor needs a written plan, choose a tool that produces one. If no one is asking yet, start with the launch steps."],
+      ["Check the price over time", "Planning tools differ by more than ten times in price. Compare the total over the months you will actually use it."],
+      ["Free help is real", "SCORE mentoring is free and confidential. Use it alongside any tool."]
+    ],
+    "methodExtra": "StartWise charges monthly, yearly or once; LivePlan and Upmetrics monthly or yearly; SCORE is free. Every product is compared on total cost over the years you pick. LivePlan's page shows list prices next to a first-year discount for yearly billing, so its prices are marked \"listed, not yet confirmed\" and only the monthly list price is used."
+  },
+  "units": [
+    { "id": "businesses", "label": "Businesses you are planning", "one": "business", "many": "businesses", "default": 1, "min": 1, "max": 20, "sliderMax": 5 }
+  ],
+  "capsNote": "Essential means you will not buy without it. Preferred means nice to have. Anything you leave as Not needed is ignored.",
+  "steps": [
+    { "id": "about", "title": "Where you are", "intro": "A few quick facts. Nothing is sent to us.", "fields": [
+      { "id": "stage", "type": "select", "label": "Your stage", "options": [["", "Choose one"], ["idea", "Still an idea"], ["forming", "Forming the business"], ["launching", "About to open"], ["open", "Open less than a year"]] },
+      { "id": "reader", "type": "select", "label": "Does a bank or investor need a written plan?", "options": [["", "Choose one"], ["yes", "Yes"], ["soon", "Probably soon"], ["no", "No, it's for me"]] },
+      { "id": "monthlyBudget", "type": "money", "label": "Monthly budget for this (optional)", "help": "Leave blank to compare on price alone." }
+    ]},
+    { "id": "problems", "title": "What gets in the way", "fields": [
+      { "id": "problems", "type": "problems", "label": "Pick anything that sounds familiar", "help": "We suggest matching features in the next step. You decide what is essential." }
+    ]},
+    { "id": "needs", "title": "What you need", "intro": "Mark each feature Essential, Preferred or Not needed.", "fields": [ { "id": "caps", "type": "capabilities" } ] },
+    { "id": "priorities", "title": "What matters most", "fields": [
+      { "id": "priorities", "type": "priorities", "label": "Your top priorities", "max": 3 }
+    ]}
+  ],
+  "problems": [
+    { "id": "p_start", "label": "I don't know what to do first", "caps": ["launch_tasks", "task_library", "setup_guide"] },
+    { "id": "p_doc", "label": "A lender wants a business plan", "caps": ["business_plan", "forecasts", "exports"] },
+    { "id": "p_cost", "label": "I don't know what it will cost to open", "caps": ["startup_budget"] },
+    { "id": "p_price", "label": "I'm not sure how to price", "caps": ["pricing_sim", "revenue_model"] },
+    { "id": "p_cash", "label": "I'm worried about running out of cash", "caps": ["cash_flow", "health_score"] },
+    { "id": "p_books", "label": "I don't know how to set up my books", "caps": ["coa", "accounting_integ"] },
+    { "id": "p_alone", "label": "I want someone to talk it through with", "caps": ["mentor"] }
+  ],
+  "priorities": [
+    { "id": "affordability", "label": "Lowest total cost", "boost": { "cost": 15 } },
+    { "id": "doing", "label": "A clear launch to-do list", "boost": { "plan": 10 } },
+    { "id": "numbers", "label": "Getting my numbers right", "boost": { "money": 10 } },
+    { "id": "document", "label": "A plan I can hand to a lender", "boost": { "tools": 10 } }
+  ],
+  "categories": [
+    { "id": "cost", "label": "Total cost", "weight": 25, "type": "cost" },
+    { "id": "plan", "label": "Launch planning and guidance", "weight": 25 },
+    { "id": "money", "label": "Money: budget, pricing and cash", "weight": 25 },
+    { "id": "tools", "label": "Documents, AI and connections", "weight": 20 },
+    { "id": "usability", "label": "Ease of use and support", "weight": 5, "type": "notEvaluated", "why": "Not rated — needs hands-on testing. Try a trial, or LivePlan's and Upmetrics' money-back guarantees." }
+  ],
+  "capabilities": [
+    { "id": "launch_tasks", "cat": "plan", "label": "Launch checklist with due dates", "help": "Your own list of startup tasks, with owners, dates and costs." },
+    { "id": "task_library", "cat": "plan", "label": "Library of startup tasks to choose from", "help": "Ready-made tasks so you don't miss a step." },
+    { "id": "setup_guide", "cat": "plan", "label": "Setup guidance (LLC, EIN, licenses, insurance, sales tax)", "help": "What to register and arrange before you open." },
+    { "id": "knowledge", "cat": "plan", "label": "Learning library or workshops", "help": "Short lessons on running a business." },
+    { "id": "mentor", "cat": "plan", "label": "A real person to talk to", "help": "A mentor, coach or consultant." },
+    { "id": "startup_budget", "cat": "money", "label": "Startup budget", "help": "What it will cost to open, item by item." },
+    { "id": "pricing_sim", "cat": "money", "label": "Pricing simulator", "help": "Try prices and see the margin on each product or service." },
+    { "id": "revenue_model", "cat": "money", "label": "Sales and revenue projections", "help": "What you expect to sell, month by month." },
+    { "id": "cash_flow", "cat": "money", "label": "Cash flow projection", "help": "When money comes in and goes out." },
+    { "id": "health_score", "cat": "money", "label": "Financial health dashboard", "help": "A quick read on how the numbers look." },
+    { "id": "coa", "cat": "money", "label": "Chart of accounts for your industry", "help": "The categories your bookkeeping will use." },
+    { "id": "business_plan", "cat": "tools", "label": "Written business plan document", "help": "The plan a bank or investor reads." },
+    { "id": "forecasts", "cat": "tools", "label": "Full financial forecasts (P&L, cash flow, balance sheet)", "help": "Three-statement projections for lenders." },
+    { "id": "vendor_dir", "cat": "tools", "label": "Vendor directory", "help": "Banks, insurers, accountants and suppliers to consider." },
+    { "id": "ai_help", "cat": "tools", "label": "AI help", "help": "AI that writes, explains or analyzes for you." },
+    { "id": "accounting_integ", "cat": "tools", "label": "Connects to QuickBooks or Xero", "help": "Pull in actual numbers from your accounting." },
+    { "id": "exports", "cat": "tools", "label": "Export to PDF, Word or Excel", "help": "Share or print your work." },
+    { "id": "team", "cat": "tools", "label": "Invite a partner or advisor", "help": "Work on it with someone else." }
+  ],
+  "statuses": {
+    "inc": { "label": "Included", "short": "Included", "help": "Available in the plan picked for you." },
+    "tier": { "label": "Higher tier", "short": "Higher tier", "help": "Available, but only on a more expensive plan." },
+    "addon": { "label": "Add-on", "short": "Add-on", "help": "Needs an extra paid item." },
+    "int": { "label": "Integration", "short": "Integration", "help": "Needs a separate app or service." },
+    "na": { "label": "Not available", "short": "Not available", "help": "Official information (or, for StartWise, a direct review of the app) confirms it is not offered." },
+    "nv": { "label": "Not verified", "short": "Not verified", "help": "We could not find enough public evidence either way. It may exist — ask the provider." },
+    "planned": { "label": "Planned", "short": "Planned", "help": "Announced or being built. Never counted as available." }
+  },
+  "sources": {
+    "sw-app": { "title": "StartWise — direct review of the application", "url": "https://acrossthetable.biz/startwise/", "type": "Direct application review", "reviewed": "2026-11-29" },
+    "lp-pricing": { "title": "LivePlan — Pricing", "url": "https://www.liveplan.com/pricing", "type": "Official pricing page", "reviewed": "2026-11-29" },
+    "um-pricing": { "title": "Upmetrics — Pricing", "url": "https://upmetrics.co/pricing", "type": "Official pricing page", "reviewed": "2026-11-29" },
+    "score-home": { "title": "SCORE — Free business mentoring", "url": "https://www.score.org/", "type": "Official website", "reviewed": "2026-11-29" }
+  },
+  "products": [
+    {
+      "id": "startwise", "name": "StartWise", "vendor": "Across the Table", "website": "https://acrossthetable.biz/startwise/",
+      "description": "A startup task manager and money workspace: a launch plan built from a library of startup tasks, a startup budget, products and pricing simulator, revenue and cash flow views, a financial health score, an industry chart of accounts, a vendor directory and a learning library.",
+      "target": "First-time owners who want to be walked from idea to opening day, with their startup money in the same place.",
+      "ownership": "Developed and sold by Across the Table, the publisher of this assessment.",
+      "testing": "Reviewed directly in the application's code and screens.",
+      "profile": { "pricingStructure": "14-day free trial, then monthly, yearly or a one-time lifetime price.", "support": "Email support; 1-on-1 consulting with Across the Table booked separately.", "bestFor": "Running the launch itself: tasks, budget, pricing and cash in one place." },
+      "limitations": ["Does not write a business plan document.", "No balance sheet or full three-statement forecast.", "AI help works by copying a ready-made prompt into your own AI account.", "No QuickBooks or Xero connection; the chart of accounts export buttons are not working yet.", "One user per account."],
+      "planned": [],
+      "addons": { "consulting": { "name": "1-on-1 consulting with Across the Table", "quote": true } },
+      "plans": [
+        { "id": "subscription", "name": "Monthly or yearly", "trialDays": 14, "monthly": { "perUnit": { "businesses": 189.99 } }, "annual": { "perUnit": { "businesses": 2268.99 } }, "src": "sw-app",
+          "hub": [ { "app": "startwise", "plan": "monthly", "as": "monthly", "perUnit": "businesses" }, { "app": "startwise", "plan": "annual", "as": "annual", "perUnit": "businesses" } ] },
+        { "id": "onetime", "name": "One-time (lifetime)", "trialDays": 14, "upfront": { "perUnit": { "businesses": 6839.99 } }, "src": "sw-app",
+          "hub": { "app": "startwise", "plan": "onetime", "as": "upfront", "perUnit": "businesses" } }
+      ],
+      "caps": {
+        "launch_tasks": { "s": "inc", "src": "sw-app" },
+        "task_library": { "s": "inc", "src": "sw-app" },
+        "setup_guide": { "s": "inc", "src": "sw-app", "note": "Startup tasks cover forming the LLC, the EIN, insurance and sales tax." },
+        "knowledge": { "s": "inc", "src": "sw-app" },
+        "mentor": { "s": "addon", "addon": "consulting", "src": "sw-app", "note": "1-on-1 consulting with Across the Table, booked separately." },
+        "startup_budget": { "s": "inc", "src": "sw-app" },
+        "pricing_sim": { "s": "inc", "src": "sw-app" },
+        "revenue_model": { "s": "inc", "src": "sw-app" },
+        "cash_flow": { "s": "inc", "src": "sw-app" },
+        "health_score": { "s": "inc", "src": "sw-app" },
+        "coa": { "s": "inc", "src": "sw-app", "note": "Built for your industry from a template." },
+        "business_plan": { "s": "na", "src": "sw-app" },
+        "forecasts": { "s": "na", "src": "sw-app", "note": "Revenue and cash flow views, but no balance sheet." },
+        "vendor_dir": { "s": "inc", "src": "sw-app" },
+        "ai_help": { "s": "int", "src": "sw-app", "note": "Builds a prompt with your numbers to paste into your own AI account (such as Claude or ChatGPT)." },
+        "accounting_integ": { "s": "na", "src": "sw-app" },
+        "exports": { "s": "inc", "src": "sw-app", "note": "Products and pricing export to a spreadsheet (CSV).", "confirm": "Only some screens export today." },
+        "team": { "s": "na", "src": "sw-app" }
+      }
+    },
+    {
+      "id": "liveplan", "name": "LivePlan", "vendor": "Palo Alto Software", "website": "https://www.liveplan.com/",
+      "description": "Business plan software with guided writing, 550+ sample plans, financial forecasts and budgeting; Premium adds dashboards and QuickBooks or Xero connections.",
+      "target": "Owners who need a written plan and forecasts for a lender or investor, and want to track results against them.",
+      "ownership": "No ownership, affiliate or referral relationship with Across the Table.",
+      "testing": "Evaluated from LivePlan's public pricing page.",
+      "profile": { "pricingStructure": "Standard and Premium, monthly or yearly (first-year yearly discount advertised).", "support": "35-day money-back guarantee; LivePlan Expert video calls offered.", "bestFor": "A lender-ready plan with forecasts, and tracking actuals in Premium." },
+      "limitations": ["One active company per account.", "The yearly price shown is a first-year discount."],
+      "planned": [],
+      "plans": [
+        { "id": "standard", "name": "Standard", "priceStatus": "listed", "monthly": { "perUnit": { "businesses": 15 } }, "src": "lp-pricing" },
+        { "id": "premium", "name": "Premium", "priceStatus": "listed", "monthly": { "perUnit": { "businesses": 30 } }, "src": "lp-pricing" }
+      ],
+      "caps": {
+        "launch_tasks": { "s": "nv", "src": "lp-pricing", "note": "A milestone planner with goal reminders is listed." },
+        "task_library": { "s": "nv", "src": "lp-pricing" },
+        "setup_guide": { "s": "nv", "src": "lp-pricing" },
+        "knowledge": { "s": "nv", "src": "lp-pricing" },
+        "mentor": { "s": "nv", "src": "lp-pricing", "note": "LivePlan Expert video calls are offered, free for a limited time." },
+        "startup_budget": { "s": "inc", "src": "lp-pricing" },
+        "pricing_sim": { "s": "nv", "src": "lp-pricing" },
+        "revenue_model": { "s": "inc", "src": "lp-pricing" },
+        "cash_flow": { "s": "inc", "src": "lp-pricing" },
+        "health_score": { "s": "tier", "plan": "premium", "src": "lp-pricing", "note": "Budget-vs-actual dashboards and trend reports." },
+        "coa": { "s": "nv", "src": "lp-pricing" },
+        "business_plan": { "s": "inc", "src": "lp-pricing" },
+        "forecasts": { "s": "inc", "src": "lp-pricing" },
+        "vendor_dir": { "s": "nv", "src": "lp-pricing", "note": "Partner discounts only." },
+        "ai_help": { "s": "inc", "src": "lp-pricing" },
+        "accounting_integ": { "s": "tier", "plan": "premium", "src": "lp-pricing" },
+        "exports": { "s": "inc", "src": "lp-pricing", "note": "Plan to Word or PDF; forecasts to CSV." },
+        "team": { "s": "inc", "src": "lp-pricing", "note": "Up to 5 contributors." }
+      }
+    },
+    {
+      "id": "upmetrics", "name": "Upmetrics", "vendor": "Upmetrics", "website": "https://upmetrics.co/",
+      "description": "Business plan software with hundreds of sample plans, step-by-step instructions and automated financial forecasts; Premium adds AI writing and longer forecasts.",
+      "target": "Owners who need an affordable written plan with forecasts.",
+      "ownership": "No ownership, affiliate or referral relationship with Across the Table.",
+      "testing": "Evaluated from Upmetrics' public pricing page.",
+      "profile": { "pricingStructure": "Starter and Premium, monthly or yearly.", "support": "15-day money-back guarantee.", "bestFor": "The lowest-cost written plan with forecasts." },
+      "limitations": ["Starter exports to PDF only.", "AI writing is on Premium."],
+      "planned": [],
+      "plans": [
+        { "id": "starter", "name": "Starter", "monthly": { "perUnit": { "businesses": 9 } }, "annual": { "perUnit": { "businesses": 84 } }, "src": "um-pricing" },
+        { "id": "premium", "name": "Premium", "monthly": { "perUnit": { "businesses": 19 } }, "annual": { "perUnit": { "businesses": 168 } }, "src": "um-pricing" }
+      ],
+      "caps": {
+        "launch_tasks": { "s": "nv", "src": "um-pricing" },
+        "task_library": { "s": "nv", "src": "um-pricing" },
+        "setup_guide": { "s": "nv", "src": "um-pricing" },
+        "knowledge": { "s": "nv", "src": "um-pricing" },
+        "mentor": { "s": "nv", "src": "um-pricing" },
+        "startup_budget": { "s": "nv", "src": "um-pricing" },
+        "pricing_sim": { "s": "nv", "src": "um-pricing" },
+        "revenue_model": { "s": "inc", "src": "um-pricing" },
+        "cash_flow": { "s": "inc", "src": "um-pricing" },
+        "health_score": { "s": "nv", "src": "um-pricing" },
+        "coa": { "s": "nv", "src": "um-pricing" },
+        "business_plan": { "s": "inc", "src": "um-pricing" },
+        "forecasts": { "s": "inc", "src": "um-pricing", "note": "3-year on Starter, 7-year on Premium." },
+        "vendor_dir": { "s": "nv", "src": "um-pricing" },
+        "ai_help": { "s": "tier", "plan": "premium", "src": "um-pricing" },
+        "accounting_integ": { "s": "nv", "src": "um-pricing" },
+        "exports": { "s": "inc", "src": "um-pricing", "note": "PDF on Starter; Word and Excel on Premium." },
+        "team": { "s": "inc", "src": "um-pricing", "note": "Up to 5 team members." }
+      }
+    },
+    {
+      "id": "score", "name": "SCORE mentoring", "vendor": "SCORE (supported by the U.S. Small Business Administration)", "website": "https://www.score.org/",
+      "description": "Free, confidential one-on-one mentoring from experienced business volunteers, plus free templates, resources and online workshops.",
+      "target": "Anyone starting or running a U.S. small business.",
+      "ownership": "No ownership, affiliate or referral relationship with Across the Table.",
+      "testing": "Evaluated from SCORE's website.",
+      "profile": { "pricingStructure": "Free.", "support": "Mentors by video, phone, email or in person.", "bestFor": "Talking your plan through with an experienced person, at no cost." },
+      "limitations": ["Not software: your mentor guides you, but you keep your own plan and numbers.", "Workshop prices are not stated on the home page."],
+      "planned": [],
+      "plans": [ { "id": "free", "name": "Free mentoring", "monthly": { "base": 0 }, "src": "score-home" } ],
+      "caps": {
+        "launch_tasks": { "s": "nv", "src": "score-home" },
+        "task_library": { "s": "nv", "src": "score-home" },
+        "setup_guide": { "s": "nv", "src": "score-home" },
+        "knowledge": { "s": "inc", "src": "score-home", "note": "Free resources and online workshops." },
+        "mentor": { "s": "inc", "src": "score-home" },
+        "startup_budget": { "s": "nv", "src": "score-home" },
+        "pricing_sim": { "s": "nv", "src": "score-home" },
+        "revenue_model": { "s": "nv", "src": "score-home" },
+        "cash_flow": { "s": "nv", "src": "score-home" },
+        "health_score": { "s": "nv", "src": "score-home" },
+        "coa": { "s": "nv", "src": "score-home" },
+        "business_plan": { "s": "nv", "src": "score-home", "note": "Free templates are offered; the home page does not name them." },
+        "forecasts": { "s": "nv", "src": "score-home" },
+        "vendor_dir": { "s": "nv", "src": "score-home" },
+        "ai_help": { "s": "nv", "src": "score-home" },
+        "accounting_integ": { "s": "nv", "src": "score-home" },
+        "exports": { "s": "nv", "src": "score-home" },
+        "team": { "s": "nv", "src": "score-home" }
+      }
+    }
+  ],
+  "notices": [
+    { "id": "free-help", "always": true, "when": {}, "text": "Whatever you choose, SCORE's mentoring is free. Many owners use a tool for the work and a mentor for the judgment calls." },
+    { "id": "lender", "when": { "answer": "reader", "in": ["yes"], "notCap": "business_plan" }, "text": "A lender needs a written plan. Mark \"Written business plan document\" as Essential to see which products write one." }
+  ],
+  "examples": [
+    { "id": "A", "label": "First-time owner who needs a launch checklist", "answers": { "stage": "forming", "reader": "no", "caps": { "launch_tasks": "E", "startup_budget": "E", "vendor_dir": "E", "pricing_sim": "P" }, "priorities": ["doing"] } },
+    { "id": "B", "label": "Needs a written plan for a bank loan", "answers": { "stage": "launching", "reader": "yes", "caps": { "business_plan": "E", "forecasts": "E", "exports": "E" }, "priorities": ["document", "affordability"] } },
+    { "id": "C", "label": "Plan plus QuickBooks tracking", "answers": { "stage": "open", "reader": "soon", "caps": { "business_plan": "E", "accounting_integ": "E", "health_score": "P" }, "priorities": ["numbers"] } },
+    { "id": "D", "label": "Wants someone to talk to, no budget", "answers": { "stage": "idea", "monthlyBudget": 0, "caps": { "mentor": "E" }, "priorities": ["affordability"] } }
+  ]
+}

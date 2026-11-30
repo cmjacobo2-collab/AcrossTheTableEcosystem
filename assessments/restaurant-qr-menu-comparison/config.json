@@ -1,0 +1,237 @@
+{
+  "id": "restaurant-qr-menu-comparison",
+  "version": 1,
+  "lastReviewed": "2026-11-29",
+  "reviewEveryDays": 90,
+  "defaultYears": 3,
+  "reportTitle": "Restaurant Digital Menu and Guest Engagement Assessment Report",
+  "ownership": {
+    "product": "tabletap",
+    "name": "TableTap",
+    "report": "TableTap is developed and sold by Across the Table, the organization publishing this assessment, so we have a financial interest in it. Its ownership does not change its score or the recommendation logic; every product is judged with the same rules. TableTap was evaluated by reviewing the application directly; MENU TIGER and Popmenu from their public pricing pages."
+  },
+  "page": {
+    "slug": "restaurant-qr-menu-comparison",
+    "app": "tabletap",
+    "appName": "TableTap",
+    "category": "Restaurant menus and guests",
+    "cardButton": "Compare restaurant menu tools",
+    "libraryTitle": "Restaurant Digital Menu and Guest Engagement Assessment",
+    "libraryBlurb": "A menu guests open at the table, a way to bring them back, or online ordering? Compares TableTap, MENU TIGER and Popmenu on menus, languages, guest lists, rewards, ordering and total cost.",
+    "metaTitle": "QR Menu and Restaurant Guest Engagement Tools Compared | Across the Table",
+    "metaDescription": "Is TableTap the right fit? Compare TableTap, MENU TIGER and Popmenu on tap-and-scan menus, languages, allergens, VIP lists, rewards, online ordering and total cost — with an honest recommendation.",
+    "h1": "Is TableTap the right fit? Compare restaurant menu and guest tools",
+    "dek": "Some tools put your menu on the guest's phone. Some take orders and payments. Some run your marketing. Decide which job you need done at the table — then compare what it really costs.",
+    "learnHeading": "Menu, ordering or marketing: three different jobs",
+    "learn": [
+      "A table menu tool shows your menu on the guest's phone when they tap or scan: photos, prices, allergens and translations, always up to date. An ordering tool lets guests order and pay from the table or online, and usually connects to your POS and kitchen. A marketing tool collects guest contacts and sends emails, texts and offers to bring them back.",
+      "Many restaurants need only one of these. A full-service restaurant with servers often wants a beautiful, multilingual menu and a way to know its regulars — not table ordering. A counter-service or takeout business usually wants ordering first."
+    ],
+    "cards": [
+      ["Ordering changes your service", "Table ordering and payments change how your staff work. If your servers take orders, you may only need the menu."],
+      ["Ask about allergens", "A digital menu can list allergens, but only staff can confirm them. Look for a clear \"Ask your server\" note when an item hasn't been reviewed."],
+      ["Your guest list is an asset", "Collect guest contacts with clear consent, and make sure you can see and export them."]
+    ],
+    "methodExtra": "TableTap Essential is a one-time price per table; TableTap Engage and Pro are arranged after a meeting, so they show as \"quote needed\" until you enter a quote. MENU TIGER charges monthly (its yearly price is not published). Popmenu's published prices are monthly amounts prepaid yearly, so they are treated as yearly prices. Every product is compared on total cost over the years you pick."
+  },
+  "units": [
+    { "id": "tables", "label": "Tables", "one": "table", "many": "tables", "default": 12, "min": 1, "max": 1000, "sliderMax": 80 },
+    { "id": "locations", "label": "Locations", "one": "location", "many": "locations", "default": 1, "min": 1, "max": 500, "sliderMax": 10 }
+  ],
+  "capsNote": "Essential means you will not buy without it. Preferred means nice to have. Anything you leave as Not needed is ignored.",
+  "steps": [
+    { "id": "about", "title": "Your restaurant", "intro": "A few quick facts. Nothing is sent to us.", "fields": [
+      { "id": "service", "type": "select", "label": "Type of service", "options": [["", "Choose one"], ["full", "Full service, with servers"], ["counter", "Counter service"], ["takeout", "Mostly takeout and delivery"], ["bar", "Bar or café"]] },
+      { "id": "tables", "type": "unit" },
+      { "id": "locations", "type": "unit" },
+      { "id": "monthlyBudget", "type": "money", "label": "Monthly budget for this (optional)", "help": "Leave blank to compare on price alone." }
+    ]},
+    { "id": "problems", "title": "What gets in the way", "fields": [
+      { "id": "problems", "type": "problems", "label": "Pick anything that sounds familiar", "help": "We suggest matching features in the next step. You decide what is essential." }
+    ]},
+    { "id": "needs", "title": "What you need", "intro": "Mark each feature Essential, Preferred or Not needed.", "fields": [ { "id": "caps", "type": "capabilities" } ] },
+    { "id": "priorities", "title": "What matters most", "fields": [
+      { "id": "priorities", "type": "priorities", "label": "Your top priorities", "max": 3 }
+    ]}
+  ],
+  "problems": [
+    { "id": "p_paper", "label": "Printed menus are out of date or worn", "caps": ["qr_menu", "photos"] },
+    { "id": "p_lang", "label": "Guests don't all read English", "caps": ["languages", "menu_audio"] },
+    { "id": "p_allergy", "label": "Guests keep asking about allergens", "caps": ["allergens"] },
+    { "id": "p_return", "label": "First-time guests don't come back", "caps": ["vip_list", "rewards", "campaigns"] },
+    { "id": "p_reviews", "label": "We don't get enough reviews", "caps": ["review_prompt", "feedback"] },
+    { "id": "p_orders", "label": "We want guests to order and pay on their phone", "caps": ["online_ordering", "pos_integration"] },
+    { "id": "p_regulars", "label": "Staff don't know when a regular sits down", "caps": ["staff_alerts", "vip_list"] }
+  ],
+  "priorities": [
+    { "id": "affordability", "label": "Lowest total cost", "boost": { "cost": 15 } },
+    { "id": "menu", "label": "A great menu experience", "boost": { "menu": 10 } },
+    { "id": "guests", "label": "Bringing guests back", "boost": { "guests": 10 } },
+    { "id": "operations", "label": "Ordering and operations", "boost": { "ops": 10 } }
+  ],
+  "categories": [
+    { "id": "cost", "label": "Total cost", "weight": 25, "type": "cost" },
+    { "id": "menu", "label": "Menu at the table", "weight": 25 },
+    { "id": "guests", "label": "Guests and marketing", "weight": 25 },
+    { "id": "ops", "label": "Ordering, reservations and reports", "weight": 20 },
+    { "id": "usability", "label": "Ease of use and support", "weight": 5, "type": "notEvaluated", "why": "Not rated — needs hands-on testing. Ask for a demo or trial." }
+  ],
+  "capabilities": [
+    { "id": "qr_menu", "cat": "menu", "label": "Digital menu by QR code", "help": "Guests scan a code at the table to see your menu." },
+    { "id": "nfc_tags", "cat": "menu", "label": "Tap-to-open table tags (NFC)", "help": "Guests tap their phone on a table sign instead of scanning." },
+    { "id": "branding", "cat": "menu", "label": "Your colors and logo", "help": "The menu looks like your restaurant." },
+    { "id": "languages", "cat": "menu", "label": "Menu in more than one language", "help": "Guests read the menu in their own language." },
+    { "id": "photos", "cat": "menu", "label": "Item photos", "help": "Pictures of your dishes." },
+    { "id": "allergens", "cat": "menu", "label": "Allergens and dietary labels", "help": "Shows reviewed allergens, or tells the guest to ask staff." },
+    { "id": "menu_audio", "cat": "menu", "label": "Menu read aloud", "help": "Helps guests with low vision or who prefer to listen." },
+    { "id": "threed", "cat": "menu", "label": "3D dish previews", "help": "See a dish in 3D before ordering." },
+    { "id": "vip_list", "cat": "guests", "label": "Guest list / VIP sign-up", "help": "Guests leave their name and email, with consent." },
+    { "id": "feedback", "cat": "guests", "label": "Guest feedback", "help": "Guests tell you privately how it went." },
+    { "id": "review_prompt", "cat": "guests", "label": "Review requests or reputation tools", "help": "Point happy guests to leave a public review." },
+    { "id": "rewards", "cat": "guests", "label": "Rewards / loyalty program", "help": "Guests earn rewards for coming back." },
+    { "id": "campaigns", "cat": "guests", "label": "Offers and email campaigns", "help": "Send offers to your guest list." },
+    { "id": "sms_marketing", "cat": "guests", "label": "Text message marketing", "help": "Send offers by SMS." },
+    { "id": "online_ordering", "cat": "ops", "label": "Online or table ordering and payments", "help": "Guests order and pay from their phone." },
+    { "id": "pos_integration", "cat": "ops", "label": "POS integration", "help": "Connects to Toast, Square or your POS." },
+    { "id": "reservations", "cat": "ops", "label": "Reservations", "help": "Guests book a table." },
+    { "id": "analytics", "cat": "ops", "label": "Analytics", "help": "What guests view, and how campaigns perform." },
+    { "id": "staff_alerts", "cat": "ops", "label": "Staff alerts for regulars and VIPs", "help": "Staff see when a VIP or returning guest is at a table." }
+  ],
+  "statuses": {
+    "inc": { "label": "Included", "short": "Included", "help": "Available in the plan picked for you." },
+    "tier": { "label": "Higher tier", "short": "Higher tier", "help": "Available, but only on a more expensive plan." },
+    "addon": { "label": "Add-on", "short": "Add-on", "help": "Needs an extra paid item." },
+    "int": { "label": "Integration", "short": "Integration", "help": "Needs a separate app or service connected to it." },
+    "na": { "label": "Not available", "short": "Not available", "help": "Official information (or, for TableTap, a direct review of the app) confirms it is not offered." },
+    "nv": { "label": "Not verified", "short": "Not verified", "help": "We could not find enough public evidence either way. It may exist — ask the provider." },
+    "planned": { "label": "Planned", "short": "Planned", "help": "Announced or being built. Never counted as available." }
+  },
+  "sources": {
+    "tt-app": { "title": "TableTap — direct review of the guest page and restaurant dashboard", "url": "https://acrossthetable.biz/tabletap/", "type": "Direct application review", "reviewed": "2026-11-29" },
+    "tt-plans": { "title": "TableTap — packages (Essential, Engage, Pro)", "url": "https://acrossthetable.biz/tabletap/", "type": "Our own plan descriptions", "reviewed": "2026-11-29" },
+    "mt-pricing": { "title": "MENU TIGER — Pricing", "url": "https://www.menutiger.com/pricing", "type": "Official pricing page", "reviewed": "2026-11-29" },
+    "pm-pricing": { "title": "Popmenu — Pricing", "url": "https://get.popmenu.com/pricing", "type": "Official pricing page", "reviewed": "2026-11-29" }
+  },
+  "products": [
+    {
+      "id": "tabletap", "name": "TableTap", "vendor": "Across the Table", "website": "https://acrossthetable.biz/tabletap/",
+      "description": "Tap-or-scan table tags that open your menu on the guest's phone, in your colors, with photos, allergens and translations. Engage and Pro add a VIP list, reviews and feedback, rewards, offers, staff alerts for regulars, and analytics. TableTap never takes orders or payments.",
+      "target": "Full-service restaurants that want a great menu at the table and a way to know and bring back their regulars — without changing how servers take orders.",
+      "ownership": "Developed and sold by Across the Table, the publisher of this assessment.",
+      "testing": "Reviewed directly in the guest page and restaurant dashboard code.",
+      "profile": { "pricingStructure": "Essential: one-time price per table. Engage and Pro: chosen after a meeting, priced by quote.", "support": "Set up together with Across the Table; NFC tags programmed and tested before go-live.", "bestFor": "A sit-down restaurant that wants tap-to-open menus in several languages and a VIP list." },
+      "limitations": ["No ordering or payments — by design.", "POS connection, menu file import and 3D model uploads are coming soon.", "\"Reserve a table\" opens your own reservation page; TableTap does not take bookings.", "Offers are verified by staff; no text-message marketing."],
+      "planned": ["POS connection and sync", "Menu file import", "3D model uploads", "Scheduled publishing and temporary menu overrides"],
+      "plans": [
+        { "id": "essential", "name": "Essential", "upfront": { "perUnit": { "tables": 14 } }, "src": "tt-plans",
+          "hub": { "app": "tabletap", "plan": "essential", "as": "upfront", "perUnit": "tables" } },
+        { "id": "engage", "name": "Engage", "priceStatus": "quote", "src": "tt-plans" },
+        { "id": "pro", "name": "Pro", "priceStatus": "quote", "src": "tt-plans" }
+      ],
+      "caps": {
+        "qr_menu": { "s": "inc", "src": "tt-app" },
+        "nfc_tags": { "s": "inc", "src": "tt-app", "note": "Tags are programmed and test-tapped during setup." },
+        "branding": { "s": "inc", "src": "tt-app" },
+        "languages": { "s": "tier", "plan": "engage", "src": "tt-plans", "note": "English and Spanish on Engage; the guest page supports eight languages, including right-to-left Arabic." },
+        "photos": { "s": "inc", "src": "tt-app" },
+        "allergens": { "s": "inc", "src": "tt-app", "note": "Reviewed allergens are listed; otherwise the guest sees \"Ask your server\"." },
+        "menu_audio": { "s": "tier", "plan": "engage", "src": "tt-plans", "note": "Reads the item aloud with the phone's own voice." },
+        "threed": { "s": "planned", "src": "tt-app", "note": "The guest page can show 3D models; uploading them is coming soon." },
+        "vip_list": { "s": "tier", "plan": "engage", "src": "tt-plans" },
+        "feedback": { "s": "tier", "plan": "engage", "src": "tt-plans" },
+        "review_prompt": { "s": "tier", "plan": "engage", "src": "tt-plans" },
+        "rewards": { "s": "tier", "plan": "pro", "src": "tt-plans", "note": "Offers are verified by staff." },
+        "campaigns": { "s": "tier", "plan": "pro", "src": "tt-plans" },
+        "sms_marketing": { "s": "na", "src": "tt-app", "note": "Offers go out by email and on the table menu, not by text." },
+        "online_ordering": { "s": "na", "src": "tt-app", "note": "TableTap never takes orders or payments." },
+        "pos_integration": { "s": "planned", "src": "tt-app" },
+        "reservations": { "s": "int", "src": "tt-app", "note": "A \"Reserve a table\" button opens your own reservation page." },
+        "analytics": { "s": "tier", "plan": "pro", "src": "tt-plans" },
+        "staff_alerts": { "s": "tier", "plan": "pro", "src": "tt-app", "note": "Active tables shows VIP arrivals and returning guests.", "confirm": "Confirm in your meeting which package includes staff alerts." }
+      }
+    },
+    {
+      "id": "menutiger", "name": "MENU TIGER", "vendor": "MENU TIGER", "website": "https://www.menutiger.com/",
+      "description": "QR code menus with online ordering and payments, from a free plan up to multi-store plans with POS and kitchen tools.",
+      "target": "Restaurants that want guests to order and pay from a QR menu at low cost.",
+      "ownership": "No ownership, affiliate or referral relationship with Across the Table.",
+      "testing": "Evaluated from MENU TIGER's public pricing page.",
+      "profile": { "pricingStructure": "Free plan; Regular, Advanced and Premium monthly. No commission per order.", "support": "Help center; 14-day trials on paid plans.", "bestFor": "Low-cost QR ordering and payments." },
+      "limitations": ["Plans cap monthly orders and stores (Free: 75 orders, 1 store).", "Yearly prices are not published.", "Payment processing fees are not stated."],
+      "planned": [],
+      "plans": [
+        { "id": "free", "name": "Free", "monthly": { "base": 0 }, "limits": { "max": { "locations": 1 } }, "src": "mt-pricing" },
+        { "id": "regular", "name": "Regular", "trialDays": 14, "monthly": { "base": 17 }, "limits": { "max": { "locations": 2 } }, "src": "mt-pricing" },
+        { "id": "advanced", "name": "Advanced", "trialDays": 14, "monthly": { "base": 46 }, "limits": { "max": { "locations": 5 } }, "src": "mt-pricing" },
+        { "id": "premium", "name": "Premium", "trialDays": 14, "monthly": { "base": 119 }, "src": "mt-pricing" }
+      ],
+      "caps": {
+        "qr_menu": { "s": "inc", "src": "mt-pricing" },
+        "nfc_tags": { "s": "nv", "src": "mt-pricing" },
+        "branding": { "s": "nv", "src": "mt-pricing", "note": "A white-label custom domain is listed on Premium or as a $29/month add-on." },
+        "languages": { "s": "inc", "src": "mt-pricing" },
+        "photos": { "s": "nv", "src": "mt-pricing" },
+        "allergens": { "s": "nv", "src": "mt-pricing" },
+        "menu_audio": { "s": "nv", "src": "mt-pricing" },
+        "threed": { "s": "nv", "src": "mt-pricing" },
+        "vip_list": { "s": "nv", "src": "mt-pricing", "note": "Customer reports are emailed on Regular and Advanced; a guest sign-up list is not described." },
+        "feedback": { "s": "inc", "src": "mt-pricing" },
+        "review_prompt": { "s": "nv", "src": "mt-pricing" },
+        "rewards": { "s": "nv", "src": "mt-pricing" },
+        "campaigns": { "s": "tier", "plan": "regular", "src": "mt-pricing", "confirm": "The comparison table lists promos and coupons from Regular; the plan descriptions start marketing at Advanced." },
+        "sms_marketing": { "s": "nv", "src": "mt-pricing" },
+        "online_ordering": { "s": "inc", "src": "mt-pricing", "note": "Free plan: up to 75 orders a month." },
+        "pos_integration": { "s": "tier", "plan": "premium", "src": "mt-pricing", "note": "Included on Premium; a $30/month Cloud POS add-on on Regular and Advanced." },
+        "reservations": { "s": "nv", "src": "mt-pricing" },
+        "analytics": { "s": "inc", "src": "mt-pricing", "note": "Basic on Free; advanced and scheduled reports on paid plans." },
+        "staff_alerts": { "s": "nv", "src": "mt-pricing" }
+      }
+    },
+    {
+      "id": "popmenu", "name": "Popmenu", "vendor": "Popmenu", "website": "https://get.popmenu.com/",
+      "description": "Restaurant marketing: an interactive menu, guest contact collection, email and SMS marketing, reviews and reputation tools, with reservations and online ordering on higher plans or as add-ons.",
+      "target": "Restaurants that want marketing — email, texts, reviews and reservations — run from one place.",
+      "ownership": "No ownership, affiliate or referral relationship with Across the Table.",
+      "testing": "Evaluated from Popmenu's public pricing page.",
+      "profile": { "pricingStructure": "Starter, Essentials and Premier, billed monthly but prepaid yearly; custom plans by quote.", "support": "Sales-led onboarding.", "bestFor": "Email and text marketing, reviews and reservations in one place." },
+      "limitations": ["Prepaid yearly.", "Online ordering is an add-on.", "Loyalty is listed as coming soon."],
+      "planned": ["Loyalty (listed as coming soon by Popmenu)"],
+      "addons": { "ordering": { "name": "Popmenu online ordering", "quote": true } },
+      "plans": [
+        { "id": "starter", "name": "Starter", "annual": { "perUnit": { "locations": 1908 } }, "src": "pm-pricing" },
+        { "id": "essentials", "name": "Essentials", "annual": { "perUnit": { "locations": 3228 } }, "src": "pm-pricing" },
+        { "id": "premier", "name": "Premier", "annual": { "perUnit": { "locations": 5388 } }, "src": "pm-pricing" }
+      ],
+      "caps": {
+        "qr_menu": { "s": "inc", "src": "pm-pricing", "confirm": "Popmenu lists an interactive menu; ask how guests open it at the table (QR code)." },
+        "nfc_tags": { "s": "nv", "src": "pm-pricing" },
+        "branding": { "s": "nv", "src": "pm-pricing" },
+        "languages": { "s": "nv", "src": "pm-pricing" },
+        "photos": { "s": "nv", "src": "pm-pricing" },
+        "allergens": { "s": "nv", "src": "pm-pricing" },
+        "menu_audio": { "s": "nv", "src": "pm-pricing" },
+        "threed": { "s": "nv", "src": "pm-pricing" },
+        "vip_list": { "s": "inc", "src": "pm-pricing", "note": "Guest contact collection." },
+        "feedback": { "s": "inc", "src": "pm-pricing", "note": "Dish reviews on every plan; guest feedback on Premier." },
+        "review_prompt": { "s": "tier", "plan": "premier", "src": "pm-pricing", "note": "Reputation management and AI review replies." },
+        "rewards": { "s": "planned", "src": "pm-pricing" },
+        "campaigns": { "s": "tier", "plan": "essentials", "src": "pm-pricing", "note": "Automated email on Starter; mass email from Essentials." },
+        "sms_marketing": { "s": "tier", "plan": "essentials", "src": "pm-pricing", "note": "500 texts on Essentials; 5,000 on Premier." },
+        "online_ordering": { "s": "addon", "addon": "ordering", "src": "pm-pricing" },
+        "pos_integration": { "s": "nv", "src": "pm-pricing" },
+        "reservations": { "s": "tier", "plan": "premier", "src": "pm-pricing", "note": "Included on Premier; an add-on on Essentials; OpenTable integration on every plan." },
+        "analytics": { "s": "tier", "plan": "essentials", "src": "pm-pricing" },
+        "staff_alerts": { "s": "nv", "src": "pm-pricing" }
+      }
+    }
+  ],
+  "notices": [
+    { "id": "quote", "when": { "chip": { "field": "problems", "value": "p_return" } }, "text": "TableTap's VIP list, rewards and offers come with its Engage and Pro packages, which are priced after a short meeting. If you get a quote, enter it in the cost calculator to compare." },
+    { "id": "ordering", "when": { "cap": "online_ordering", "level": "E" }, "text": "TableTap does not take orders or payments. If table or online ordering is a must, MENU TIGER and Popmenu (with its ordering add-on) are the ones to look at." }
+  ],
+  "examples": [
+    { "id": "A", "label": "Sit-down restaurant, 12 tables, tap-to-open menu", "answers": { "service": "full", "units": { "tables": 12, "locations": 1 }, "caps": { "qr_menu": "E", "nfc_tags": "E", "branding": "E", "allergens": "E", "photos": "P" }, "priorities": ["menu"] } },
+    { "id": "B", "label": "Counter service that wants phone ordering", "answers": { "service": "counter", "units": { "tables": 10, "locations": 1 }, "caps": { "qr_menu": "E", "online_ordering": "E" }, "priorities": ["affordability", "operations"] } },
+    { "id": "C", "label": "Wants text marketing and reservations", "answers": { "service": "full", "units": { "tables": 25, "locations": 1 }, "caps": { "sms_marketing": "E", "reservations": "E", "vip_list": "P" }, "priorities": ["guests"] } }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "id": "digital-business-card-comparison",
+  "version": 1,
+  "lastReviewed": "2026-11-29",
+  "reviewEveryDays": 90,
+  "defaultYears": 3,
+  "reportTitle": "Digital Business Card Assessment Report",
+  "ownership": {
+    "product": "business-connect",
+    "name": "Business Connect",
+    "report": "Business Connect is developed and sold by Across the Table, the organization publishing this assessment, so we have a financial interest in it. Its ownership does not change its score or the recommendation logic; every product is judged with the same rules. Business Connect was evaluated by reviewing the application directly; Blinq, HiHello and Popl from their public pricing pages and help articles."
+  },
+  "page": {
+    "slug": "digital-business-card-comparison",
+    "app": "business-connect",
+    "appName": "Business Connect",
+    "category": "Digital business cards",
+    "cardButton": "Compare digital business cards",
+    "libraryTitle": "Digital Business Card Assessment",
+    "libraryBlurb": "Sharing your details, getting theirs back, and following up. Compares Business Connect, Blinq, HiHello and Popl — free plans included — on features and total cost over 1, 3 or 5 years.",
+    "metaTitle": "Digital Business Card App Comparison for Small Businesses | Across the Table",
+    "metaDescription": "Is Business Connect the right fit? Compare Business Connect, Blinq, HiHello and Popl on two-way contact exchange, follow-ups, CRM features and total cost — with an honest recommendation.",
+    "h1": "Is Business Connect the right fit? Compare digital business card apps",
+    "dek": "Compare Business Connect, Blinq, HiHello and Popl against what you actually need: sharing your details, getting theirs back, and remembering to follow up. Free plans are included — sometimes free is the right answer.",
+    "learnHeading": "A business card is only worth the follow-up",
+    "learn": [
+      "Most paper cards end up in a drawer. A digital card fixes the first half of the problem: people can save your details to their phone with one scan. The second half is the part that brings in business: getting their details back, and remembering to reach out.",
+      "Some apps are built for sharing. Some are built for sales teams and plug into a CRM. Some are built for one owner who needs a simple follow-up list. Decide which problem you are solving before you compare prices."
+    ],
+    "cards": [
+      ["Sharing is not capturing", "A card that people can save does not tell you who saved it. Look for a share-back form so the other person sends you their details too."],
+      ["A reminder is not a pipeline", "Notes and tags help you remember. Stages (new, met, proposal, won) show you where the money is. Decide which one you need."],
+      ["Free can be enough", "If you only need to hand out your details, a free plan may do the job. Pay when you need the follow-up tools."]
+    ],
+    "methodExtra": "Business Connect is sold as a one-time purchase per person, while the others charge monthly or yearly. To compare them fairly, every product is shown as a total cost over the years you pick (1, 3 or 5), plus the average per month. Business Connect Pro ($9 a month) is built but not yet on sale, so its features are listed as planned and are not counted."
+  },
+  "units": [
+    { "id": "people", "label": "People who need a card", "one": "person", "many": "people", "default": 1, "min": 1, "max": 5000, "sliderMax": 50 }
+  ],
+  "capsNote": "Essential means you will not buy without it. Preferred means nice to have. Anything you leave as Not needed is ignored.",
+  "steps": [
+    { "id": "about", "title": "About you", "intro": "A few quick facts. Nothing is sent to us.", "fields": [
+      { "id": "people", "type": "unit", "help": "Count everyone who will hand out a card, including you." },
+      { "id": "meet", "type": "select", "label": "Where you meet most new contacts", "options": [["", "Choose one"], ["inperson", "One-on-one, in person"], ["events", "Networking events and trade shows"], ["online", "Online and by phone"], ["mix", "A mix"]] },
+      { "id": "crm", "type": "radio", "label": "Do you already use a CRM such as HubSpot or Salesforce?", "options": [["no", "No"], ["yes", "Yes"], ["unsure", "Not sure"]] },
+      { "id": "monthlyBudget", "type": "money", "label": "Monthly budget for this (optional)", "help": "Leave blank to compare on price alone." }
+    ]},
+    { "id": "problems", "title": "What gets in the way", "fields": [
+      { "id": "problems", "type": "problems", "label": "Pick anything that sounds familiar", "help": "We suggest matching features in the next step. You decide what is essential." }
+    ]},
+    { "id": "needs", "title": "What you need", "intro": "Mark each feature Essential, Preferred or Not needed.", "fields": [ { "id": "caps", "type": "capabilities" } ] },
+    { "id": "priorities", "title": "What matters most", "fields": [
+      { "id": "priorities", "type": "priorities", "label": "Your top priorities", "max": 3 }
+    ]}
+  ],
+  "problems": [
+    { "id": "p_lost", "label": "I hand out cards and never hear back", "caps": ["share_back", "save_contact"] },
+    { "id": "p_forget", "label": "I forget to follow up", "caps": ["reminders", "notes", "auto_followup"] },
+    { "id": "p_track", "label": "I can't see which leads are close to buying", "caps": ["pipeline", "tags"] },
+    { "id": "p_paper", "label": "I collect a lot of paper cards and badges", "caps": ["paper_scan"] },
+    { "id": "p_crm", "label": "Contacts never make it into our CRM", "caps": ["crm_sync", "csv_export"] },
+    { "id": "p_team", "label": "Everyone on my team keeps leads in their own phone", "caps": ["team_admin"] },
+    { "id": "p_brand", "label": "Our cards don't look like our brand", "caps": ["branding"] }
+  ],
+  "priorities": [
+    { "id": "affordability", "label": "Lowest total cost", "boost": { "cost": 15 } },
+    { "id": "followup", "label": "Following up and closing", "boost": { "follow": 10 } },
+    { "id": "capture", "label": "Getting their details back", "boost": { "capture": 10 } },
+    { "id": "integrations", "label": "CRM and team features", "boost": { "data": 10 } },
+    { "id": "sharing", "label": "Easy sharing", "boost": { "card": 10 } }
+  ],
+  "categories": [
+    { "id": "cost", "label": "Total cost", "weight": 25, "type": "cost" },
+    { "id": "card", "label": "Your card and sharing", "weight": 15 },
+    { "id": "capture", "label": "Capturing their details", "weight": 20 },
+    { "id": "follow", "label": "Follow-up and pipeline", "weight": 20 },
+    { "id": "data", "label": "Data, CRM and teams", "weight": 15 },
+    { "id": "usability", "label": "Ease of use and support", "weight": 5, "type": "notEvaluated", "why": "Not rated — needs hands-on testing. Every product here offers a free plan or free trial, so try it yourself." }
+  ],
+  "capabilities": [
+    { "id": "digital_card", "cat": "card", "label": "Digital business card", "help": "A web card with your name, title, contact details and links." },
+    { "id": "qr_link", "cat": "card", "label": "Share by QR code and link", "help": "People scan a code or open a link. They do not need the app." },
+    { "id": "save_contact", "cat": "card", "label": "One-tap save to their phone", "help": "Your details go straight into their phone contacts." },
+    { "id": "wallet", "cat": "card", "label": "Phone wallet pass", "help": "Keep your QR code in Apple Wallet or Google Wallet for quick sharing." },
+    { "id": "nfc", "cat": "card", "label": "Tap-to-share NFC card or tag", "help": "A physical card or sticker people tap with their phone." },
+    { "id": "share_back", "cat": "capture", "label": "Two-way exchange (they share back)", "help": "The other person can send you their details, and they land in your contacts." },
+    { "id": "custom_question", "cat": "capture", "label": "Your own question on the share-back form", "help": "For example, \"What service are you interested in?\"" },
+    { "id": "paper_scan", "cat": "capture", "label": "Scan paper cards and badges", "help": "Point your camera at someone else's paper card to save it." },
+    { "id": "notify_new", "cat": "capture", "label": "Email alert when someone shares back", "help": "You hear about a new lead right away." },
+    { "id": "notes", "cat": "follow", "label": "Notes on each contact", "help": "Where you met and what you talked about." },
+    { "id": "tags", "cat": "follow", "label": "Tags", "help": "Group contacts, for example by event or service." },
+    { "id": "reminders", "cat": "follow", "label": "Follow-up dates and reminders", "help": "Set a date to reach out and get reminded." },
+    { "id": "pipeline", "cat": "follow", "label": "Pipeline stages", "help": "Move each contact from new to met to proposal to won." },
+    { "id": "auto_followup", "cat": "follow", "label": "Automatic follow-up email", "help": "A second email goes out for you a few days later." },
+    { "id": "csv_export", "cat": "data", "label": "Export contacts to a spreadsheet", "help": "Download everyone as a CSV file for Excel or Google Sheets." },
+    { "id": "csv_import", "cat": "data", "label": "Import contacts from a spreadsheet", "help": "Bring in contacts you already have." },
+    { "id": "crm_sync", "cat": "data", "label": "Built-in CRM sync", "help": "Contacts flow straight into Salesforce, HubSpot or similar." },
+    { "id": "branding", "cat": "data", "label": "Your logo and brand colors", "help": "Custom colors and logo on your card." },
+    { "id": "analytics", "cat": "data", "label": "Card analytics", "help": "How many people opened your card and shared back." },
+    { "id": "team_admin", "cat": "data", "label": "Team admin and shared leads", "help": "One place to manage everyone's cards and see the team's leads." }
+  ],
+  "statuses": {
+    "inc": { "label": "Included", "short": "Included", "help": "Available in the plan picked for you." },
+    "tier": { "label": "Higher tier", "short": "Higher tier", "help": "Available, but only on a more expensive plan." },
+    "addon": { "label": "Add-on", "short": "Add-on", "help": "Needs an extra paid item." },
+    "int": { "label": "Integration", "short": "Integration", "help": "Needs a separate app or service connected to it." },
+    "na": { "label": "Not available", "short": "Not available", "help": "Official information (or, for Business Connect, a direct review of the app) confirms it is not offered." },
+    "nv": { "label": "Not verified", "short": "Not verified", "help": "We could not find enough public evidence either way. It may exist — ask the provider." },
+    "planned": { "label": "Planned", "short": "Planned", "help": "Announced or being built. Never counted as available." }
+  },
+  "sources": {
+    "bc-app": { "title": "Business Connect — direct review of the application", "url": "https://acrossthetable.biz/business-connect/", "type": "Direct application review", "reviewed": "2026-11-29" },
+    "blinq-pricing": { "title": "Blinq — Pricing and plan comparison", "url": "https://blinq.me/pricing", "type": "Official pricing page", "reviewed": "2026-11-29" },
+    "blinq-shareback": { "title": "Blinq Help — What happens when someone shares their card back to you", "url": "https://support.blinq.me/en/articles/76757-what-happens-when-someone-shares-their-card-back-to-you", "type": "Official help article", "reviewed": "2026-11-29" },
+    "blinq-onboarding": { "title": "Blinq Help — Individual onboarding guide", "url": "https://support.blinq.me/en/articles/76395-individual-onboarding-guide", "type": "Official help article", "reviewed": "2026-11-29" },
+    "hihello-pricing": { "title": "HiHello — Pricing", "url": "https://www.hihello.com/pricing", "type": "Official pricing page", "reviewed": "2026-11-29" },
+    "hihello-exchange": { "title": "HiHello Help — Custom Contact Exchange and Consent Forms", "url": "https://support.hihello.com/hc/en-us/articles/28136255611035-Custom-Contact-Exchange-and-Consent-Forms", "type": "Official help article", "reviewed": "2026-11-29" },
+    "hihello-receive": { "title": "HiHello — Receiving a HiHello card", "url": "https://www.hihello.com/blog/receiving-a-hihello-card", "type": "Official product article", "reviewed": "2026-11-29" },
+    "popl-pricing": { "title": "Popl — Pricing", "url": "https://popl.co/pages/pricing", "type": "Official pricing page", "reviewed": "2026-11-29" }
+  },
+  "products": [
+    {
+      "id": "business-connect", "name": "Business Connect", "vendor": "Across the Table", "website": "https://acrossthetable.biz/business-connect/",
+      "description": "A two-way digital business card with a built-in follow-up list. People scan your QR code or open your link, save your contact, and send you theirs. Each contact gets notes, tags, a follow-up date and a pipeline stage.",
+      "target": "Owners and independent professionals who meet people one at a time and want a simple follow-up list without a monthly fee.",
+      "ownership": "Developed and sold by Across the Table, the publisher of this assessment.",
+      "testing": "Reviewed directly in the application's code and screens.",
+      "profile": { "pricingStructure": "14-day free trial, then $30 one-time per person. No monthly fee.", "support": "Email support from Across the Table; in-app guide and help.", "bestFor": "One person who wants contacts, follow-ups and a pipeline for a one-time price." },
+      "limitations": ["Sold one person at a time; there is no shared team inbox yet.", "No built-in CRM sync — export a spreadsheet instead.", "No paper card scanner and no NFC tap card.", "Apple Wallet is not offered."],
+      "planned": ["Business Connect Pro ($9 a month, not yet on sale): automatic follow-up email, your own question on the share-back form, your logo and colors, card insights, monthly lead report, AI receptionist button", "Team cards ($5 a month per person)"],
+      "plans": [
+        { "id": "onetime", "name": "One-time purchase", "trialDays": 14, "upfront": { "perUnit": { "people": 30 } }, "src": "bc-app",
+          "hub": { "app": "business-connect", "plan": "onetime", "as": "upfront", "perUnit": "people" } }
+      ],
+      "caps": {
+        "digital_card": { "s": "inc", "src": "bc-app" },
+        "qr_link": { "s": "inc", "src": "bc-app", "note": "Share by QR code or your own link; people do not need the app." },
+        "save_contact": { "s": "inc", "src": "bc-app", "note": "\"Save contact\" downloads your details as a contact file." },
+        "wallet": { "s": "nv", "src": "bc-app", "note": "The app has an \"Add to Google Wallet\" button (Android). We could not confirm it is switched on in the live app. Apple Wallet is not offered." },
+        "nfc": { "s": "na", "src": "bc-app", "note": "QR code and link only." },
+        "share_back": { "s": "inc", "src": "bc-app", "note": "Visitors fill in a short form and land in your Contacts." },
+        "custom_question": { "s": "planned", "src": "bc-app", "note": "Part of Business Connect Pro, which is not yet on sale." },
+        "paper_scan": { "s": "na", "src": "bc-app" },
+        "notify_new": { "s": "inc", "src": "bc-app", "note": "You get a \"new connection\" email." },
+        "notes": { "s": "inc", "src": "bc-app" },
+        "tags": { "s": "inc", "src": "bc-app" },
+        "reminders": { "s": "inc", "src": "bc-app", "note": "Set a follow-up date and add it to your calendar." },
+        "pipeline": { "s": "inc", "src": "bc-app", "note": "New → Contacted → Meeting → Proposal → Won / Not now." },
+        "auto_followup": { "s": "planned", "src": "bc-app", "note": "Part of Business Connect Pro, which is not yet on sale." },
+        "csv_export": { "s": "inc", "src": "bc-app" },
+        "csv_import": { "s": "inc", "src": "bc-app" },
+        "crm_sync": { "s": "na", "src": "bc-app", "note": "Export a spreadsheet and import it into your CRM." },
+        "branding": { "s": "planned", "src": "bc-app", "note": "Logo and brand color are part of Business Connect Pro, which is not yet on sale." },
+        "analytics": { "s": "planned", "src": "bc-app", "note": "Card insights are part of Business Connect Pro, which is not yet on sale." },
+        "team_admin": { "s": "planned", "src": "bc-app", "note": "Team cards are planned." }
+      }
+    },
+    {
+      "id": "blinq", "name": "Blinq", "vendor": "Blinq", "website": "https://blinq.me/",
+      "description": "A widely used digital business card app with a generous free plan, a contact scanner on every plan, and team plans with CRM sync.",
+      "target": "Individuals who want a free card, and teams that want cards, lead capture and CRM sync in one place.",
+      "ownership": "No ownership, affiliate or referral relationship with Across the Table.",
+      "testing": "Evaluated from Blinq's public pricing page and help articles.",
+      "profile": { "pricingStructure": "Free; Premium and Pro per person, monthly or yearly; Business per card (5-card minimum); Enterprise by quote.", "support": "Help center; team onboarding on Business.", "bestFor": "A free card with a scanner, or a team that needs CRM sync." },
+      "limitations": ["The pricing page's comparison table and plan descriptions disagree on some features; we follow the plan descriptions.", "Event lead capture is a separate Business add-on ($500 per event or $4,999 unlimited)."],
+      "planned": [],
+      "addons": { "nfc": { "name": "Blinq NFC card", "quote": true, "note": "Sold in Blinq's shop; price not on the pricing page." } },
+      "plans": [
+        { "id": "free", "name": "Free", "monthly": { "base": 0 }, "src": "blinq-pricing" },
+        { "id": "premium", "name": "Premium", "monthly": { "perUnit": { "people": 9.99 } }, "annual": { "perUnit": { "people": 87.96 } }, "src": "blinq-pricing" },
+        { "id": "pro", "name": "Pro", "monthly": { "perUnit": { "people": 22.49 } }, "annual": { "perUnit": { "people": 198.96 } }, "src": "blinq-pricing" },
+        { "id": "business", "name": "Business", "monthly": { "perUnit": { "people": 6.99 }, "min": { "people": 5 } }, "annual": { "perUnit": { "people": 59.88 }, "min": { "people": 5 } }, "src": "blinq-pricing" }
+      ],
+      "caps": {
+        "digital_card": { "s": "inc", "src": "blinq-pricing", "note": "Free includes 2 cards." },
+        "qr_link": { "s": "inc", "src": "blinq-pricing" },
+        "save_contact": { "s": "inc", "src": "blinq-onboarding" },
+        "wallet": { "s": "inc", "src": "blinq-pricing", "note": "Apple and Google Wallet on every plan." },
+        "nfc": { "s": "addon", "addon": "nfc", "src": "blinq-pricing", "note": "NFC cards are sold separately in Blinq's shop." },
+        "share_back": { "s": "inc", "src": "blinq-shareback", "note": "Works on every plan, including Free." },
+        "custom_question": { "s": "tier", "plan": "business", "src": "blinq-pricing", "note": "Custom lead forms are listed on Business." },
+        "paper_scan": { "s": "inc", "src": "blinq-pricing", "note": "Universal scanner on every plan." },
+        "notify_new": { "s": "nv", "src": "blinq-shareback" },
+        "notes": { "s": "inc", "src": "blinq-pricing", "note": "AI Notetaker. Free keeps notes from the last 30 days; Pro and up keep all notes." },
+        "tags": { "s": "inc", "src": "blinq-pricing" },
+        "reminders": { "s": "nv", "src": "blinq-pricing", "note": "Not mentioned on the pricing page." },
+        "pipeline": { "s": "nv", "src": "blinq-pricing", "note": "Not mentioned on the pricing page." },
+        "auto_followup": { "s": "nv", "src": "blinq-pricing" },
+        "csv_export": { "s": "tier", "plan": "pro", "src": "blinq-pricing", "confirm": "Blinq's comparison table shows export on every plan, but the plan descriptions start it at Pro. Ask Blinq which applies." },
+        "csv_import": { "s": "nv", "src": "blinq-pricing" },
+        "crm_sync": { "s": "tier", "plan": "business", "src": "blinq-pricing", "note": "Salesforce, HubSpot and Dynamics 365 on Business." },
+        "branding": { "s": "tier", "plan": "premium", "src": "blinq-pricing", "note": "Custom colors, logo on QR and no Blinq branding from Premium." },
+        "analytics": { "s": "tier", "plan": "business", "src": "blinq-pricing" },
+        "team_admin": { "s": "tier", "plan": "business", "src": "blinq-pricing" }
+      }
+    },
+    {
+      "id": "hihello", "name": "HiHello", "vendor": "HiHello, Inc.", "website": "https://www.hihello.com/",
+      "description": "A digital business card app with a free personal plan, a paper card scanner, and business plans with CRM integrations and lead capture forms.",
+      "target": "Individuals who want a free or low-cost branded card, and small teams that want CRM sync.",
+      "ownership": "No ownership, affiliate or referral relationship with Across the Table.",
+      "testing": "Evaluated from HiHello's public pricing page and help articles.",
+      "profile": { "pricingStructure": "Free Personal; Professional per person, monthly or yearly; Business per user with a 5-user minimum; Enterprise by quote.", "support": "Help center; admin dashboard on Business.", "bestFor": "A low-cost branded card with analytics, or a small team on HubSpot or Salesforce." },
+      "limitations": ["Free Personal plan: 5 paper card scans a month, no analytics or custom colors.", "Business per-user price drops at 26 and 51 users; this calculator uses the published starting price."],
+      "planned": [],
+      "plans": [
+        { "id": "personal", "name": "Personal (free)", "monthly": { "base": 0 }, "src": "hihello-pricing" },
+        { "id": "professional", "name": "Professional", "monthly": { "perUnit": { "people": 8 } }, "annual": { "perUnit": { "people": 72 } }, "src": "hihello-pricing" },
+        { "id": "business", "name": "Business", "monthly": { "perUnit": { "people": 6 }, "min": { "people": 5 } }, "annual": { "perUnit": { "people": 60 }, "min": { "people": 5 } }, "src": "hihello-pricing" }
+      ],
+      "caps": {
+        "digital_card": { "s": "inc", "src": "hihello-pricing", "note": "Personal includes 2 cards." },
+        "qr_link": { "s": "inc", "src": "hihello-pricing" },
+        "save_contact": { "s": "inc", "src": "hihello-receive" },
+        "wallet": { "s": "inc", "src": "hihello-pricing", "note": "Apple and Google Wallet on every plan." },
+        "nfc": { "s": "nv", "src": "hihello-pricing" },
+        "share_back": { "s": "inc", "src": "hihello-receive", "confirm": "Basic share-back appears on every plan; custom exchange forms are a Business feature. Confirm the free plan's flow with HiHello." },
+        "custom_question": { "s": "tier", "plan": "business", "src": "hihello-exchange", "note": "Custom contact exchange forms on Business and Enterprise." },
+        "paper_scan": { "s": "inc", "src": "hihello-pricing", "note": "5 scans a month free, 20 on Professional, 50 per user on Business." },
+        "notify_new": { "s": "nv", "src": "hihello-pricing" },
+        "notes": { "s": "tier", "plan": "professional", "src": "hihello-pricing" },
+        "tags": { "s": "tier", "plan": "professional", "src": "hihello-pricing" },
+        "reminders": { "s": "nv", "src": "hihello-pricing", "note": "Not mentioned on the pricing page." },
+        "pipeline": { "s": "nv", "src": "hihello-pricing", "note": "Not mentioned on the pricing page." },
+        "auto_followup": { "s": "nv", "src": "hihello-pricing" },
+        "csv_export": { "s": "nv", "src": "hihello-pricing", "note": "Not mentioned on the pricing page." },
+        "csv_import": { "s": "nv", "src": "hihello-pricing" },
+        "crm_sync": { "s": "tier", "plan": "business", "src": "hihello-pricing", "note": "Salesforce, HubSpot, Microsoft Dynamics, Google Contacts and Outlook on Business." },
+        "branding": { "s": "tier", "plan": "professional", "src": "hihello-pricing" },
+        "analytics": { "s": "tier", "plan": "professional", "src": "hihello-pricing" },
+        "team_admin": { "s": "tier", "plan": "business", "src": "hihello-pricing" }
+      }
+    },
+    {
+      "id": "popl", "name": "Popl", "vendor": "Popl", "website": "https://popl.co/",
+      "description": "A lead capture platform for sales and event teams: digital cards, badge and paper card scanning, custom lead forms and 30+ CRM integrations. Team pricing is quoted after a demo.",
+      "target": "Sales and marketing teams that go to many events and need leads in their CRM.",
+      "ownership": "No ownership, affiliate or referral relationship with Across the Table.",
+      "testing": "Evaluated from Popl's public pricing page. Popl does not publish prices.",
+      "profile": { "pricingStructure": "Custom quote after a demo; Popl says there are no per-seat or per-scan fees.", "support": "Sales-led onboarding.", "bestFor": "Event-heavy sales teams that need CRM sync and ROI reporting." },
+      "limitations": ["No published prices.", "Many individual features are not described on the pricing page."],
+      "planned": [],
+      "plans": [ { "id": "teams", "name": "Teams", "priceStatus": "quote", "src": "popl-pricing" } ],
+      "caps": {
+        "digital_card": { "s": "inc", "src": "popl-pricing" },
+        "qr_link": { "s": "nv", "src": "popl-pricing" },
+        "save_contact": { "s": "nv", "src": "popl-pricing" },
+        "wallet": { "s": "nv", "src": "popl-pricing" },
+        "nfc": { "s": "nv", "src": "popl-pricing" },
+        "share_back": { "s": "nv", "src": "popl-pricing" },
+        "custom_question": { "s": "inc", "src": "popl-pricing", "note": "Custom lead capture forms." },
+        "paper_scan": { "s": "inc", "src": "popl-pricing", "note": "Universal badge scanner and paper card scanning." },
+        "notify_new": { "s": "nv", "src": "popl-pricing" },
+        "notes": { "s": "nv", "src": "popl-pricing" },
+        "tags": { "s": "nv", "src": "popl-pricing" },
+        "reminders": { "s": "nv", "src": "popl-pricing" },
+        "pipeline": { "s": "nv", "src": "popl-pricing" },
+        "auto_followup": { "s": "nv", "src": "popl-pricing", "note": "Event campaigns are mentioned; automatic follow-up emails are not described." },
+        "csv_export": { "s": "nv", "src": "popl-pricing" },
+        "csv_import": { "s": "nv", "src": "popl-pricing" },
+        "crm_sync": { "s": "inc", "src": "popl-pricing", "note": "Salesforce, HubSpot, Marketo, Dynamics, Zoho, Monday.com and more." },
+        "branding": { "s": "nv", "src": "popl-pricing" },
+        "analytics": { "s": "inc", "src": "popl-pricing", "note": "ROI, attribution and event reporting." },
+        "team_admin": { "s": "inc", "src": "popl-pricing" }
+      }
+    }
+  ],
+  "notices": [
+    { "id": "team", "when": { "unit": "people", "min": 2, "notCap": "team_admin" }, "text": "Business Connect is sold one person at a time ($30 each), and each person keeps their own contacts — there is no shared team view yet. If your team needs everyone's leads in one place, mark \"Team admin and shared leads\" as Essential to see which products offer it." },
+    { "id": "crm", "when": { "answer": "crm", "in": ["yes"], "notCap": "crm_sync" }, "text": "You already use a CRM. If you want contacts to flow into it on their own, mark \"Built-in CRM sync\" as Essential. A spreadsheet export works too, but it is a manual step each time." }
+  ],
+  "examples": [
+    { "id": "A", "label": "Solo owner who follows up by hand", "answers": { "units": { "people": 1 }, "meet": "inperson", "crm": "no", "caps": { "share_back": "E", "notes": "E", "reminders": "E", "pipeline": "E", "csv_export": "P" }, "priorities": ["affordability", "followup"] } },
+    { "id": "B", "label": "Just wants to share details", "answers": { "units": { "people": 1 }, "caps": { "digital_card": "E", "qr_link": "E", "save_contact": "E", "wallet": "P" }, "priorities": ["affordability", "sharing"] } },
+    { "id": "C", "label": "Sales team of 8 on HubSpot", "answers": { "units": { "people": 8 }, "crm": "yes", "caps": { "share_back": "E", "crm_sync": "E", "team_admin": "E", "analytics": "P" }, "priorities": ["integrations"] } },
+    { "id": "D", "label": "Trade-show regular with paper cards", "answers": { "units": { "people": 1 }, "meet": "events", "caps": { "paper_scan": "E", "share_back": "E", "wallet": "P" }, "priorities": ["capture"] } }
+  ]
+}

@@ -27,6 +27,7 @@ on:
       - legal/**
       - knowledge-articles/**
       - assessments/**
+      - _assessments/**
   workflow_dispatch:
 
 permissions:
@@ -46,6 +47,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Build the app fit assessment pages
+        run: python3 _assessments/build_fit.py
 
       - name: Build the app pages
         run: python3 _apps/build.py
