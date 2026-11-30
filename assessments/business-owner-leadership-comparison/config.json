@@ -1,0 +1,246 @@
+{
+  "id": "business-owner-leadership-comparison",
+  "version": 1,
+  "lastReviewed": "2026-11-29",
+  "reviewEveryDays": 90,
+  "defaultYears": 3,
+  "reportTitle": "Owner Leadership and Business Operating Tools Assessment Report",
+  "ownership": {
+    "product": "ceo-mindset",
+    "name": "CEO Mindset",
+    "report": "CEO Mindset is developed and sold by Across the Table, the organization publishing this assessment, so we have a financial interest in it. Its ownership does not change its score or the recommendation logic; every product is judged with the same rules. CEO Mindset was evaluated by reviewing the application directly; Ninety, Bloom Growth and SCORE from their public pricing and home pages."
+  },
+  "page": {
+    "slug": "business-owner-leadership-comparison",
+    "app": "ceo-mindset",
+    "appName": "CEO Mindset",
+    "category": "Owner leadership",
+    "cardButton": "Compare owner leadership tools",
+    "libraryTitle": "Owner Leadership and Operating System Assessment",
+    "libraryBlurb": "Learn to run the business, or run your leadership team's meetings and scorecards? Compares CEO Mindset, Ninety, Bloom Growth and SCORE's free mentoring on what each one does and its total cost.",
+    "metaTitle": "CEO Mindset vs Ninety vs Bloom Growth: Owner Leadership Tools Compared | Across the Table",
+    "metaDescription": "Is CEO Mindset the right fit? Compare CEO Mindset, Ninety, Bloom Growth and SCORE on owner training, strategic briefs, scorecards, meetings, coaching and total cost — with an honest recommendation.",
+    "h1": "Is CEO Mindset the right fit? Compare owner leadership tools",
+    "dek": "Moving from doing every job to running the business takes two things: learning to think like a CEO, and a routine for running the team. Some tools teach the first; some run the second. Find out which one you need now.",
+    "learnHeading": "Learning to lead, or running the team?",
+    "learn": [
+      "A guided program teaches you how to think about your market, revenue, operations, delegation, risk and metrics, and has you apply each idea to your own business. You finish with written plans you can act on.",
+      "An operating-system tool runs the routine once you have a team: a weekly scorecard, quarterly goals, a meeting agenda and an issues list everyone can see. Solo owners usually need the thinking first; owners with a leadership team of three or more usually need the routine too."
+    ],
+    "cards": [
+      ["Check who will use it", "Team tools charge per person or as a flat fee for the whole team. A workbook-style program is usually for one owner."],
+      ["A plan you write beats one you download", "Tools that make you answer questions about your own business produce plans you will actually use."],
+      ["Coaching is a different purchase", "Human coaches cost far more than software. Free mentors through SCORE are a good first step."]
+    ],
+    "methodExtra": "CEO Mindset charges monthly, yearly or once for one owner; Ninety charges per person; Bloom Growth charges a flat monthly fee for unlimited users; SCORE is free. Every product is compared on total cost over the years you pick. Ninety advertises a 10% yearly discount without listing yearly prices, so only monthly prices are used."
+  },
+  "units": [
+    { "id": "people", "label": "People who will use it", "one": "person", "many": "people", "default": 1, "min": 1, "max": 500, "sliderMax": 30 }
+  ],
+  "capsNote": "Essential means you will not buy without it. Preferred means nice to have. Anything you leave as Not needed is ignored.",
+  "steps": [
+    { "id": "about", "title": "Your business", "intro": "A few quick facts. Nothing is sent to us.", "fields": [
+      { "id": "people", "type": "unit", "help": "Just you, or your leadership team too?" },
+      { "id": "team", "type": "select", "label": "How many people work in the business?", "options": [["", "Choose one"], ["solo", "Just me"], ["small", "2 to 10"], ["mid", "11 to 50"], ["large", "More than 50"]] },
+      { "id": "monthlyBudget", "type": "money", "label": "Monthly budget for this (optional)", "help": "Leave blank to compare on price alone." }
+    ]},
+    { "id": "problems", "title": "What gets in the way", "fields": [
+      { "id": "problems", "type": "problems", "label": "Pick anything that sounds familiar", "help": "We suggest matching features in the next step. You decide what is essential." }
+    ]},
+    { "id": "needs", "title": "What you need", "intro": "Mark each feature Essential, Preferred or Not needed.", "fields": [ { "id": "caps", "type": "capabilities" } ] },
+    { "id": "priorities", "title": "What matters most", "fields": [
+      { "id": "priorities", "type": "priorities", "label": "Your top priorities", "max": 3 }
+    ]}
+  ],
+  "problems": [
+    { "id": "p_doer", "label": "I'm still doing every job myself", "caps": ["curriculum", "workbook"] },
+    { "id": "p_direction", "label": "I don't have a clear direction written down", "caps": ["vision_plan", "briefs"] },
+    { "id": "p_goals", "label": "Goals slip from quarter to quarter", "caps": ["goals_90", "kpi_scorecard"] },
+    { "id": "p_meetings", "label": "Our meetings go nowhere", "caps": ["meetings", "issues"] },
+    { "id": "p_roles", "label": "Nobody is clear who owns what", "caps": ["org_chart"] },
+    { "id": "p_alone", "label": "I need someone to think it through with", "caps": ["human_coach", "coach_feedback"] }
+  ],
+  "priorities": [
+    { "id": "affordability", "label": "Lowest total cost", "boost": { "cost": 15 } },
+    { "id": "learning", "label": "Learning to think like a CEO", "boost": { "learn": 10 } },
+    { "id": "routine", "label": "Running my team's routine", "boost": { "run": 10 } },
+    { "id": "support", "label": "Support from a person or AI", "boost": { "support": 10 } }
+  ],
+  "categories": [
+    { "id": "cost", "label": "Total cost", "weight": 25, "type": "cost" },
+    { "id": "learn", "label": "Learning and planning", "weight": 30 },
+    { "id": "run", "label": "Running the team", "weight": 25 },
+    { "id": "support", "label": "Coaching, AI and teams", "weight": 15 },
+    { "id": "usability", "label": "Ease of use and support", "weight": 5, "type": "notEvaluated", "why": "Not rated — needs hands-on testing. Try a trial or free plan." }
+  ],
+  "capabilities": [
+    { "id": "curriculum", "cat": "learn", "label": "Structured program on running a business", "help": "Modules on market, revenue, operations, delegation, risk and metrics." },
+    { "id": "workbook", "cat": "learn", "label": "Exercises applied to your own business, saved", "help": "You answer questions about your business and keep your answers." },
+    { "id": "self_scoring", "cat": "learn", "label": "Self-assessments and scores", "help": "Score yourself and see where to focus." },
+    { "id": "briefs", "cat": "learn", "label": "Written executive briefs and plans", "help": "Your answers become plans you can share." },
+    { "id": "vision_plan", "cat": "learn", "label": "Vision and long-term direction", "help": "Where the business is going, written down." },
+    { "id": "listen", "cat": "learn", "label": "Listen to the lessons", "help": "Have the material read aloud." },
+    { "id": "goals_90", "cat": "run", "label": "90-day goals", "help": "A short list of goals for the quarter, with owners." },
+    { "id": "kpi_scorecard", "cat": "run", "label": "Weekly KPI scorecard", "help": "A handful of numbers tracked every week." },
+    { "id": "meetings", "cat": "run", "label": "Team meeting tool", "help": "A set agenda your leadership team runs each week." },
+    { "id": "issues", "cat": "run", "label": "Issues list", "help": "Problems logged and solved in order." },
+    { "id": "org_chart", "cat": "run", "label": "Accountability or org chart", "help": "Who owns each part of the business." },
+    { "id": "coach_feedback", "cat": "support", "label": "Feedback on your answers", "help": "Checks that answers are specific, with owners, numbers and dates." },
+    { "id": "human_coach", "cat": "support", "label": "A human coach or mentor", "help": "A person who works through it with you." },
+    { "id": "ai_help", "cat": "support", "label": "AI help", "help": "AI summaries, suggestions or meeting recaps." },
+    { "id": "team_use", "cat": "support", "label": "Your leadership team works in it too", "help": "Several people share one workspace." }
+  ],
+  "statuses": {
+    "inc": { "label": "Included", "short": "Included", "help": "Available in the plan picked for you." },
+    "tier": { "label": "Higher tier", "short": "Higher tier", "help": "Available, but only on a more expensive plan." },
+    "addon": { "label": "Add-on", "short": "Add-on", "help": "Needs an extra paid item." },
+    "int": { "label": "Integration", "short": "Integration", "help": "Needs a separate app or service." },
+    "na": { "label": "Not available", "short": "Not available", "help": "Official information (or, for CEO Mindset, a direct review of the app) confirms it is not offered." },
+    "nv": { "label": "Not verified", "short": "Not verified", "help": "We could not find enough public evidence either way. It may exist — ask the provider." },
+    "planned": { "label": "Planned", "short": "Planned", "help": "Announced or being built. Never counted as available." }
+  },
+  "sources": {
+    "cm-app": { "title": "CEO Mindset — direct review of the application", "url": "https://acrossthetable.biz/ceo-mindset/", "type": "Direct application review", "reviewed": "2026-11-29" },
+    "ninety-pricing": { "title": "Ninety — Pricing", "url": "https://www.ninety.io/pricing", "type": "Official pricing page", "reviewed": "2026-11-29" },
+    "bloom-pricing": { "title": "Bloom Growth — Pricing", "url": "https://www.bloomgrowth.com/pricing/", "type": "Official pricing page", "reviewed": "2026-11-29" },
+    "score-home": { "title": "SCORE — Free business mentoring", "url": "https://www.score.org/", "type": "Official website", "reviewed": "2026-11-29" }
+  },
+  "products": [
+    {
+      "id": "ceo-mindset", "name": "CEO Mindset", "vendor": "Across the Table", "website": "https://acrossthetable.biz/ceo-mindset/",
+      "description": "A guided workspace built from the CEO Mindset Strategic Foundation workbook: twelve modules on market position, revenue, products, marketing and sales, operations, delegation, scaling, risk, metrics and direction. You apply each idea to your own business, score yourself, and your answers become executive briefs and a 90-day plan.",
+      "target": "Owners who are still doing every job and want to learn to run the business, on their own schedule.",
+      "ownership": "Developed and sold by Across the Table, the publisher of this assessment.",
+      "testing": "Reviewed directly in the application's code and screens.",
+      "profile": { "pricingStructure": "14-day free trial, then monthly, yearly or a one-time lifetime price, for one owner.", "support": "Email support from Across the Table.", "bestFor": "One owner learning to think and plan like a CEO, with written briefs at the end." },
+      "limitations": ["Made for one owner; your team does not log in.", "Plans are written documents, not a weekly tracker: no live KPI scorecard, meeting tool or issues list.", "AI help is planned, not built."],
+      "planned": ["Bring-your-own AI help", "CEO Dashboard (KPIs), Meeting Room and Decision Log", "Version history for every brief section"],
+      "plans": [
+        { "id": "subscription", "name": "Monthly or yearly", "trialDays": 14, "monthly": { "base": 29.99 }, "annual": { "base": 249.99 }, "limits": { "max": { "people": 1 } }, "src": "cm-app",
+          "hub": [ { "app": "ceo-mindset", "plan": "monthly", "as": "monthly" }, { "app": "ceo-mindset", "plan": "annual", "as": "annual" } ] },
+        { "id": "onetime", "name": "One-time (lifetime)", "trialDays": 14, "upfront": { "base": 199.99 }, "limits": { "max": { "people": 1 } }, "src": "cm-app",
+          "hub": { "app": "ceo-mindset", "plan": "onetime", "as": "upfront" } }
+      ],
+      "caps": {
+        "curriculum": { "s": "inc", "src": "cm-app", "note": "Twelve modules." },
+        "workbook": { "s": "inc", "src": "cm-app", "note": "Answers save to your account as you type." },
+        "self_scoring": { "s": "inc", "src": "cm-app" },
+        "briefs": { "s": "inc", "src": "cm-app", "note": "A brief for each module, such as the Revenue Architecture Brief and Operations Blueprint." },
+        "vision_plan": { "s": "inc", "src": "cm-app", "note": "Strategic Intent Brief and Long-Term CEO Direction Plan." },
+        "listen": { "s": "inc", "src": "cm-app", "note": "Read aloud with your device's voice, with speed and text-size controls." },
+        "goals_90": { "s": "inc", "src": "cm-app", "note": "The 90-Day CEO Execution Plan module." },
+        "kpi_scorecard": { "s": "planned", "src": "cm-app", "note": "Module 10 builds your metrics brief; a live KPI dashboard is planned." },
+        "meetings": { "s": "planned", "src": "cm-app" },
+        "issues": { "s": "na", "src": "cm-app" },
+        "org_chart": { "s": "na", "src": "cm-app", "note": "Module 7 writes a Structure & Delegation Blueprint; there is no org chart tool." },
+        "coach_feedback": { "s": "inc", "src": "cm-app", "note": "Rule-based Answer Coach: flags vague answers and missing owners, numbers or dates." },
+        "human_coach": { "s": "nv", "src": "cm-app", "note": "Across the Table offers consulting, but it is not part of the app." },
+        "ai_help": { "s": "planned", "src": "cm-app" },
+        "team_use": { "s": "na", "src": "cm-app" }
+      }
+    },
+    {
+      "id": "ninety", "name": "Ninety", "vendor": "Ninety.io", "website": "https://www.ninety.io/",
+      "description": "Software for running a leadership team on EOS and similar systems: vision, accountability chart, scorecard, quarterly rocks, weekly meetings, issues and a knowledge portal.",
+      "target": "Owners with a leadership team who want a weekly operating rhythm.",
+      "ownership": "No ownership, affiliate or referral relationship with Across the Table.",
+      "testing": "Evaluated from Ninety's public pricing page.",
+      "profile": { "pricingStructure": "Free plan; Essentials, Accelerate and Thrive per user per month (10% off yearly, billed upfront).", "support": "Free ongoing support; professional services separately.", "bestFor": "Running weekly meetings, scorecards and quarterly goals with a team." },
+      "limitations": ["Paid per active user; observers are free but cannot edit.", "Not a course: assumes you follow EOS or a similar system."],
+      "planned": [],
+      "plans": [
+        { "id": "free", "name": "Free", "monthly": { "base": 0 }, "src": "ninety-pricing" },
+        { "id": "essentials", "name": "Essentials", "monthly": { "perUnit": { "people": 12 } }, "src": "ninety-pricing" },
+        { "id": "accelerate", "name": "Accelerate", "monthly": { "perUnit": { "people": 14 } }, "src": "ninety-pricing" },
+        { "id": "thrive", "name": "Thrive", "trialDays": 30, "monthly": { "perUnit": { "people": 16 } }, "src": "ninety-pricing" }
+      ],
+      "caps": {
+        "curriculum": { "s": "nv", "src": "ninety-pricing", "note": "A read-only knowledge portal and EOS toolbox are listed." },
+        "workbook": { "s": "nv", "src": "ninety-pricing" },
+        "self_scoring": { "s": "inc", "src": "ninety-pricing", "note": "Baseline and Org Fit assessments." },
+        "briefs": { "s": "nv", "src": "ninety-pricing" },
+        "vision_plan": { "s": "inc", "src": "ninety-pricing", "note": "Vision/Traction Organizer." },
+        "listen": { "s": "nv", "src": "ninety-pricing" },
+        "goals_90": { "s": "tier", "plan": "essentials", "src": "ninety-pricing", "note": "Rocks." },
+        "kpi_scorecard": { "s": "tier", "plan": "essentials", "src": "ninety-pricing" },
+        "meetings": { "s": "tier", "plan": "essentials", "src": "ninety-pricing", "note": "Weekly L10 on Essentials; quarterly and annual from Accelerate." },
+        "issues": { "s": "tier", "plan": "essentials", "src": "ninety-pricing" },
+        "org_chart": { "s": "inc", "src": "ninety-pricing", "note": "Accountability Chart on Free." },
+        "coach_feedback": { "s": "nv", "src": "ninety-pricing" },
+        "human_coach": { "s": "nv", "src": "ninety-pricing", "note": "Professional services are mentioned separately." },
+        "ai_help": { "s": "tier", "plan": "thrive", "src": "ninety-pricing", "note": "Maz AI." },
+        "team_use": { "s": "inc", "src": "ninety-pricing" }
+      }
+    },
+    {
+      "id": "bloom", "name": "Bloom Growth", "vendor": "Bloom Growth", "website": "https://www.bloomgrowth.com/",
+      "description": "A business operating system with strategic sessions, a growth plan, weekly meetings with AI recaps, an accountability chart and a library of playbooks, priced as a flat monthly fee for unlimited users.",
+      "target": "Growing teams that want one flat price for everyone, with an optional coach.",
+      "ownership": "No ownership, affiliate or referral relationship with Across the Table.",
+      "testing": "Evaluated from Bloom Growth's public pricing page.",
+      "profile": { "pricingStructure": "Core, Scale and Flourish, flat monthly fee, unlimited users, month to month.", "support": "Expert coach add-on from $2,500 a month.", "bestFor": "A larger team that wants flat pricing and, optionally, a coach." },
+      "limitations": ["Yearly prices and trial length are not published.", "The pricing page does not map every feature to a tier."],
+      "planned": [],
+      "addons": { "coach": { "name": "Bloom Growth expert coach", "monthly": { "base": 2500 } } },
+      "plans": [
+        { "id": "core", "name": "Core", "monthly": { "base": 299 }, "src": "bloom-pricing" },
+        { "id": "scale", "name": "Scale", "monthly": { "base": 499 }, "src": "bloom-pricing" },
+        { "id": "flourish", "name": "Flourish", "monthly": { "base": 999 }, "src": "bloom-pricing" }
+      ],
+      "caps": {
+        "curriculum": { "s": "inc", "src": "bloom-pricing", "note": "Library, playbooks and templates." },
+        "workbook": { "s": "nv", "src": "bloom-pricing" },
+        "self_scoring": { "s": "nv", "src": "bloom-pricing" },
+        "briefs": { "s": "nv", "src": "bloom-pricing" },
+        "vision_plan": { "s": "inc", "src": "bloom-pricing", "note": "Strategic sessions and growth plan." },
+        "listen": { "s": "nv", "src": "bloom-pricing" },
+        "goals_90": { "s": "inc", "src": "bloom-pricing", "confirm": "The growth plan is included; ask how quarterly goals are tracked." },
+        "kpi_scorecard": { "s": "nv", "src": "bloom-pricing" },
+        "meetings": { "s": "inc", "src": "bloom-pricing" },
+        "issues": { "s": "nv", "src": "bloom-pricing" },
+        "org_chart": { "s": "inc", "src": "bloom-pricing", "note": "Accountability chart." },
+        "coach_feedback": { "s": "nv", "src": "bloom-pricing" },
+        "human_coach": { "s": "addon", "addon": "coach", "src": "bloom-pricing" },
+        "ai_help": { "s": "inc", "src": "bloom-pricing", "note": "Meeting transcriber, recaps and summaries.", "confirm": "Which AI features come with which tier is not clear on the pricing page." },
+        "team_use": { "s": "inc", "src": "bloom-pricing", "note": "Unlimited users." }
+      }
+    },
+    {
+      "id": "score", "name": "SCORE mentoring", "vendor": "SCORE (supported by the U.S. Small Business Administration)", "website": "https://www.score.org/",
+      "description": "Free, confidential one-on-one mentoring from experienced business volunteers, plus free resources and online workshops.",
+      "target": "Any U.S. small business owner who wants an experienced person to talk to.",
+      "ownership": "No ownership, affiliate or referral relationship with Across the Table.",
+      "testing": "Evaluated from SCORE's website.",
+      "profile": { "pricingStructure": "Free.", "support": "Mentors by video, phone, email or in person.", "bestFor": "A free mentor for the judgment calls." },
+      "limitations": ["Not software: no saved workbook, scorecard or meeting tool."],
+      "planned": [],
+      "plans": [ { "id": "free", "name": "Free mentoring", "monthly": { "base": 0 }, "src": "score-home" } ],
+      "caps": {
+        "curriculum": { "s": "nv", "src": "score-home" },
+        "workbook": { "s": "nv", "src": "score-home" },
+        "self_scoring": { "s": "nv", "src": "score-home" },
+        "briefs": { "s": "nv", "src": "score-home" },
+        "vision_plan": { "s": "nv", "src": "score-home" },
+        "listen": { "s": "nv", "src": "score-home" },
+        "goals_90": { "s": "nv", "src": "score-home" },
+        "kpi_scorecard": { "s": "nv", "src": "score-home" },
+        "meetings": { "s": "nv", "src": "score-home" },
+        "issues": { "s": "nv", "src": "score-home" },
+        "org_chart": { "s": "nv", "src": "score-home" },
+        "coach_feedback": { "s": "nv", "src": "score-home" },
+        "human_coach": { "s": "inc", "src": "score-home" },
+        "ai_help": { "s": "nv", "src": "score-home" },
+        "team_use": { "s": "nv", "src": "score-home" }
+      }
+    }
+  ],
+  "notices": [
+    { "id": "team", "when": { "unit": "people", "min": 2, "notCap": "team_use" }, "text": "CEO Mindset is for one owner. If your leadership team will work in the tool too, mark \"Your leadership team works in it too\" as Essential." }
+  ],
+  "examples": [
+    { "id": "A", "label": "Solo owner learning to run the business", "answers": { "units": { "people": 1 }, "team": "small", "caps": { "curriculum": "E", "workbook": "E", "briefs": "E", "self_scoring": "P" }, "priorities": ["learning", "affordability"] } },
+    { "id": "B", "label": "Leadership team of 6 running EOS", "answers": { "units": { "people": 6 }, "team": "mid", "caps": { "kpi_scorecard": "E", "goals_90": "E", "meetings": "E", "issues": "E", "team_use": "E" }, "priorities": ["routine"] } },
+    { "id": "C", "label": "Team of 25 that wants a coach", "answers": { "units": { "people": 25 }, "team": "large", "caps": { "human_coach": "E", "meetings": "E", "team_use": "E" }, "priorities": ["support"] } },
+    { "id": "D", "label": "Wants a free mentor", "answers": { "units": { "people": 1 }, "team": "solo", "caps": { "human_coach": "E" }, "priorities": ["affordability"] } }
+  ]
+}

@@ -18,7 +18,8 @@ const EXPECT = {
   'business-credit-building-comparison': { A: 'credithoy', B: 'nav', C: 'creditstrong', D: 'dnb' },
   'referral-program-software-comparison': { A: 'refer-and-earn', B: 'referralcandy', C: 'referral-factory', D: 'referral-rock' },
   'restaurant-qr-menu-comparison': { A: 'tabletap', B: 'menutiger', C: 'popmenu' },
-  'startup-planning-tools-comparison': { A: 'startwise', B: 'upmetrics', C: 'liveplan', D: 'score' }
+  'startup-planning-tools-comparison': { A: 'startwise', B: 'upmetrics', C: 'liveplan', D: 'score' },
+  'business-owner-leadership-comparison': { A: 'ceo-mindset', B: 'ninety', C: 'bloom', D: 'score' }
 };
 
 test('at least one fit assessment exists', () => { assert.ok(configs.length >= 1); });
