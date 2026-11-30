@@ -267,9 +267,9 @@ test('Once the release is live, JuntosHR fits the restaurant scenario and Homeba
   assert.equal(C.assess(live, ex('B')).results.find((e) => e.id === 'juntoshr').status, 'unsuitable', 'still not full-service payroll');
   assert.equal(cfg.products.find((p) => p.id === 'juntoshr').caps.pto.s, 'planned', 'original config untouched');
 });
-test('A proposed pricing file changes nothing', () => {
-  assert.equal(pricing.status, 'proposed');
-  assert.equal(C.applyPricing(cfg, pricing), cfg);
+test('A pricing file that is not active changes nothing', () => {
+  const draft = Object.assign({}, pricing, { status: 'proposed' });
+  assert.equal(C.applyPricing(cfg, draft), cfg);
 });
 test('An active pricing file replaces plans with tiers and charges extra locations', () => {
   const act = C.applyPricing(cfg, Object.assign({}, pricing, { status: 'active' }));
@@ -315,24 +315,21 @@ test('Separate companies are never combined: 10 + 50 people is Starter + Profess
   const p = JP.portfolio(pricing, [{ employees: 10, locations: 1 }, { employees: 50, locations: 3 }]);
   assert.deepEqual(p.lines.map((l) => l.q.tier.id), ['starter', 'professional']);
 });
-test('Company lines always add up to the total (per-line rounding)', () => {
+test('Company lines always add up to the total', () => {
   const cos = Array.from({ length: 7 }, (_, i) => ({ employees: 5 + i * 13, locations: 1 + (i % 4) }));
   const p = JP.portfolio(pricing, cos, { consultantPays: true });
-  assert.equal(p.pct, 10);
+  assert.equal(p.pct, 0, 'no partner discounts');
   assert.equal(p.lines.reduce((a, l) => a + l.netCents, 0), p.totalCents);
   assert.equal(p.lines.reduce((a, l) => a + l.discountCents, 0), p.discountCents);
 });
-test('Partner discount: monthly base only, consultant-paid only, never on locations or annual', () => {
-  const p = JP.portfolio(pricing, [{ employees: 20, locations: 4 }, { employees: 20, locations: 1 }, { employees: 20, locations: 1, frequency: 'annual' }, { employees: 20, locations: 1, consultantPays: false }], { consultantPays: true });
-  assert.equal(p.eligibleCount, 2); assert.equal(p.pct, 0, 'two eligible companies: no discount');
-  const q = JP.portfolio(pricing, [1, 2, 3].map(() => ({ employees: 20, locations: 4 })), { consultantPays: true });
-  assert.equal(q.discountCents, 3 * Math.round(4999 * 5 / 100), 'discount on the $49.99 base only, not the extra locations');
+test('No partner discounts, however many companies a consultant pays for', () => {
+  const q = JP.portfolio(pricing, Array.from({ length: 12 }, () => ({ employees: 20, locations: 4 })), { consultantPays: true });
+  assert.equal(q.discountCents, 0); assert.equal(q.negotiated, false);
 });
-test('Enterprise is a quote, never zero; 21+ companies is negotiated', () => {
+test('Enterprise is a quote, never zero', () => {
   const p = JP.portfolio(pricing, [{ employees: 300 }, { employees: 5 }]);
   assert.equal(p.quotes, 1); assert.equal(p.lines[0].netCents, null); assert.equal(p.totalCents, 2999);
-  assert.equal(JP.partnerRate(pricing, 21), null);
-  assert.equal(JP.portfolio(pricing, Array.from({ length: 21 }, () => ({ employees: 5 })), { consultantPays: true }).negotiated, true);
+  assert.equal(JP.partnerRate(pricing, 21), 0);
 });
 test('Hiring your first employee: 0 employees fits Starter', () => {
   assert.equal(JP.tierFor(pricing, 0).id, 'starter');

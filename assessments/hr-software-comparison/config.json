@@ -1654,7 +1654,7 @@
     "No benefits administration. Integrations are one-way (webhooks and file exports); there is no built-in two-way sync with other software.",
     "Payroll uses one state per business (set in Company Setup); locations in other states need that state's rules checked separately.",
     "Owner side is English only (team app has English and Spanish).",
-    "Annual ($239.99) and lifetime ($1,249.95) prices are listed on acrossthetable.biz but have no checkout link yet. New workforce-based pricing is proposed and not yet live."
+    "Each company is billed separately on Stan; there are no combined invoices for consultants. Lifetime ($1,249.95, one-time) covers one company."
    ],
    "planned": [
     "Google Play listing (shown as \"Coming soon\" on the product page).",
@@ -1972,9 +1972,9 @@
        "src": "jhr-review"
       },
       "mc_partner_pricing": {
-       "s": "planned",
-       "note": "Proposed: 5–15% off monthly base subscriptions for approved firms with 3–20 paid clients; negotiated above 20.",
-       "src": "jhr-review"
+       "s": "na",
+       "note": "No partner discount. Firms managing many client companies can call for a quote.",
+       "src": "jhr-pricing"
       },
       "mc_billing_transfer": {
        "s": "inc",

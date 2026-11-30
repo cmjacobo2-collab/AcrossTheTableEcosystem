@@ -91,7 +91,7 @@ summary{cursor:pointer;font-weight:600}
     <p class="ka-dek">Every plan has every JuntosHR feature. You pick a plan by how many active employees you have, and each plan includes a set number of locations.</p>
   </header>
 
-  <div id="pr-banner" class="pr-banner" role="status" hidden>Preview — these prices are proposed and not on sale yet. Today’s JuntosHR subscription is still $24.99 a month.</div>
+  <div id="pr-banner" class="pr-banner" role="status" hidden>Preview — these prices are proposed and not on sale yet.</div>
 
   <section aria-labelledby="h-plans">
     <h2 id="h-plans">Plans</h2>
@@ -101,6 +101,12 @@ summary{cursor:pointer;font-weight:600}
     </div>
     <div id="pr-grid" class="pr-grid"><p>Loading prices…</p></div>
     <p class="pr-meta">Every plan starts with a <b><span id="pr-trial">14</span>-day free trial</b>. Cancel any time before it ends and you won’t be charged.</p>
+  </section>
+
+  <section aria-labelledby="h-life" id="lifetime-sec" hidden>
+    <h2 id="h-life">Prefer to pay once?</h2>
+    <p><b>Lifetime: <span id="pr-life-price">$1,249.95</span> one time.</b> <span id="pr-life-cover">Covers one company, with no renewals.</span> A lifetime plan can’t be shared across several companies.</p>
+    <p id="pr-life-cta"></p>
   </section>
 
   <section aria-labelledby="h-incl">
@@ -154,7 +160,9 @@ summary{cursor:pointer;font-weight:600}
     <details><summary>Is yearly billing cheaper?</summary><p>Yes. A year costs the same as ten months — two months free.</p></details>
     <details><summary>What about more than 250 employees?</summary><p>Enterprise is priced by quote. Email <a href="mailto:info@acrossthetable.biz">info@acrossthetable.biz</a>.</p></details>
     <details><summary>I own two businesses. Do I pay for 60 employees?</summary><p>No. Each separate company is sized on its own. A 10-person company on Starter and a 50-person company on Professional cost $29.99 + $79.99 a month — not one Growth plan. Several locations of the same company stay inside one subscription.</p></details>
-    <details><summary>I’m an HR consultant. Do I need my own subscription?</summary><p>Not to manage clients. Each client company has its own subscription — paid by the client or by your firm. You only need one for your own employees. Approved consulting firms that pay for several clients may get a partner discount (proposed).</p></details>
+    <details><summary>I’m an HR consultant. Do I need my own subscription?</summary><p>Not to manage clients. Each client company has its own subscription — paid by the client or by your firm. You only need one for your own employees. Managing many client companies? Call 480-582-4716 or email info@acrossthetable.biz for a quote.</p></details>
+    <details><summary>Does the lifetime plan cover all my companies?</summary><p>No. A lifetime purchase covers one company. Each additional company needs its own plan.</p></details>
+    <details><summary>Will I get one bill for all my companies?</summary><p>No. Each company is its own subscription and is billed separately.</p></details>
     <details><summary>Does JuntosHR run payroll?</summary><p>It prepares payroll — it calculates paychecks and withholding. You (or your provider) pay people, deposit taxes and file tax forms.</p></details>
   </section>
 </main>
@@ -264,7 +272,7 @@ window.SOCIAL_LINKS = {
       price = '<div class="pr-price">' + money(amt) + ' <small>/ ' + (period === 'annual' ? 'year' : 'month') + '</small></div>';
       var url = period === 'annual' ? t.stanAnnualUrl : t.stanMonthlyUrl;
       cta = (P.status === 'active' && url) ? '<a class="btn" href="' + url + '">Start ' + P.trial.days + '-day free trial</a>'
-                                            : '<span class="btn" aria-disabled="true">Not on sale yet</span>';
+                                            : '<span class="btn" aria-disabled="true">' + (P.status === 'active' ? 'Coming soon' : 'Not on sale yet') + '</span>';
     }
     return '<article class="pr-card"><h3>' + t.name + '</h3>' + price + '<p class="pr-meta"><b>' + range + '</b><br>' + locs + '</p><p class="pr-meta">' + t.profile + '</p>' + cta + '</article>';
   }
@@ -295,6 +303,12 @@ window.SOCIAL_LINKS = {
     document.getElementById('pr-trial').textContent = d.trial.days;
     document.getElementById('pr-loc-m').textContent = money(d.additionalLocation.monthly);
     document.getElementById('pr-loc-a').textContent = money(d.additionalLocation.annual);
+    if (d.lifetime && d.lifetime.status === 'active') {
+      document.getElementById('lifetime-sec').hidden = false;
+      document.getElementById('pr-life-price').textContent = money(d.lifetime.price);
+      document.getElementById('pr-life-cover').textContent = d.lifetime.coverage;
+      document.getElementById('pr-life-cta').innerHTML = d.lifetime.stanUrl ? '<a class="btn" href="' + d.lifetime.stanUrl + '">Buy lifetime</a>' : '<span class="btn" aria-disabled="true">Coming soon</span>';
+    }
     document.querySelector('#pr-svc tbody').innerHTML = d.services.map(function (s) { return '<tr><td>' + s.name + '</td><td>' + s.price + '</td></tr>'; }).join('');
     render();
   }).catch(function () {
