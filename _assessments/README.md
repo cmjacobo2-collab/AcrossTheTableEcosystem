@@ -83,23 +83,48 @@ capability (the tests fail if one is missing), and add its sources. Nothing else
 
 ---
 
-## Creating a new assessment (for example TableTap or LoHare)
+## App fit assessments ("Is [app] the right fit?")
 
-1. Copy the folder `assessments/hr-software-comparison/` to a new folder,
-   e.g. `assessments/restaurant-technology/`.
-2. In the new `config.json`, replace `id`, `title`, `capabilities`, `categories`
-   (weights must total 100), `problems`, `priorities`, `steps`, `products`, `sources`,
-   `readiness`, `lifecycle` and `examples`. Set `ownedProductId` to our product.
-3. In the new `index.html`, update the words, the title and description, the
-   `data-config` address, and the ownership disclosure. Keep the founder message
-   and the disclosure next to the recommendations and the comparison.
-   Remove sections that don't apply (for example the state compliance table).
-4. Add a card for it on `assessments/index.html`.
-5. Copy `_assessments/test/core.test.js`, point it at the new config, and write one
-   test scenario where each product comes out on top.
+Each app we sell has a lighter assessment that runs on its own engine:
 
-The engine, styles, report, calculators and charts are shared — nothing is duplicated.
-The site build adds the shared menu, footer and sitemap entry automatically.
+```
+assessments/engine/fit-core.js     the maths (Node and browser)
+assessments/engine/fit-ui.js       draws the page from config.json
+assessments/<folder>/config.json   products, plans, prices, features, sources, questions, page words
+assessments/<folder>/index.html    WRITTEN BY _assessments/build_fit.py — do not edit by hand
+_assessments/build_fit.py          writes each page and the cards on assessments/index.html
+_assessments/add_fit_card.py       adds the "Not sure [app] is the right fit?" card to the app's page in index.html
+_assessments/test/fit.test.js      checks every fit assessment automatically
+```
+
+| Assessment | App |
+|---|---|
+| assessments/digital-business-card-comparison/ | Business Connect |
+
+How it differs from the HR engine:
+
+- **Sizes are named in the config** (`units`), e.g. people, tables, referrers, permits.
+  Prices use `perUnit` for any of them: `{"base": 0, "perUnit": {"people": 6}, "min": {"people": 5}, "included": {...}}`.
+- **Every plan can mix** a one-time price (`upfront`), a monthly price (`monthly`) and a
+  yearly price (`annual`, the amount per year). Products are compared on the **total cost
+  over 1, 3 or 5 years**, so a one-time app and a monthly app are compared fairly.
+- **Our own app's price follows the Hub.** A plan with
+  `"hub": {"app": "business-connect", "plan": "onetime", "as": "upfront", "perUnit": "people"}`
+  takes its amount from `/prices.json` when the page loads. A missing or zero price is ignored.
+- **Notices** come from the config (`notices` with `when`: `unit`, `answer`, `cap`, `notCap`).
+- **Plan limits**: `"limits": {"max": {"people": 10}}`.
+
+To add one: copy a folder, rewrite its `config.json` (the `page` block holds every word on
+the page), add the expected winners to `EXPECT` in `fit.test.js`, then run
+
+```
+python3 _assessments/build_fit.py
+python3 _assessments/add_fit_card.py <folder>
+node --test _assessments/test/*.test.js
+```
+
+Our app's features must be checked in the app's own code, never its marketing page.
+Features that are built but not on sale yet are `planned`.
 
 ---
 
@@ -108,7 +133,7 @@ The site build adds the shared menu, footer and sitemap entry automatically.
 From the repository root:
 
 ```
-node --test _assessments/test/core.test.js
+node --test _assessments/test/*.test.js
 ```
 
 39 checks: data structure and sources, each product able to win, no-single-fit and
