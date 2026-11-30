@@ -16,7 +16,8 @@ const configs = fs.readdirSync(ROOT).filter((d) => fs.existsSync(path.join(ROOT,
 const EXPECT = {
   'digital-business-card-comparison': { A: 'business-connect', B: 'blinq', C: 'hihello', D: 'blinq' },
   'business-credit-building-comparison': { A: 'credithoy', B: 'nav', C: 'creditstrong', D: 'dnb' },
-  'referral-program-software-comparison': { A: 'refer-and-earn', B: 'referralcandy', C: 'referral-factory', D: 'referral-rock' }
+  'referral-program-software-comparison': { A: 'refer-and-earn', B: 'referralcandy', C: 'referral-factory', D: 'referral-rock' },
+  'restaurant-qr-menu-comparison': { A: 'tabletap', B: 'menutiger', C: 'popmenu' }
 };
 
 test('at least one fit assessment exists', () => { assert.ok(configs.length >= 1); });
