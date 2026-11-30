@@ -3230,6 +3230,9 @@
   }
  ],
  "pricingFile": "/pricing/juntoshr.json",
- "liveReleases": [],
+ "liveReleases": [
+  "juntoshr-2026-11-workplace",
+  "juntoshr-2026-12-multicompany"
+ ],
  "releaseNote": "Add a release id to liveReleases once that JuntosHR update is deployed and its database script has run: \"juntoshr-2026-11-workplace\" (13 + 14) and \"juntoshr-2026-12-multicompany\" (15)."
 }

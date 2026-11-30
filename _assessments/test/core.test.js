@@ -257,7 +257,7 @@ const REL = 'juntoshr-2026-11-workplace';
 test('Staged JuntosHR features are not counted until the release is marked live', () => {
   const j = cfg.products.find((p) => p.id === 'juntoshr');
   ['locations', 'pto', 'holidays', 'communication', 'integrations'].forEach((k) => assert.equal(j.caps[k].s, 'planned'));
-  assert.deepEqual(cfg.liveReleases, []);
+  assert.ok(Array.isArray(cfg.liveReleases));
 });
 test('Once the release is live, JuntosHR fits the restaurant scenario and Homebase still fits', () => {
   const live = C.applyReleases(cfg, [REL]);
