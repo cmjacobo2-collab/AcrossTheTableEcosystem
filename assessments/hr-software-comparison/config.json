@@ -86,6 +86,12 @@
    "weight": 5,
    "type": "notEvaluated",
    "why": "Needs hands-on testing. We have not tested every product side by side, so no product gets a number here."
+  },
+  {
+   "id": "multicompany",
+   "label": "Multiple companies and HR consultants",
+   "weight": 0,
+   "help": "Only matters if you own several separate companies or provide HR services to clients. Raise its weight, or mark the items you need as essential."
   }
  ],
  "capabilities": [
@@ -250,6 +256,84 @@
    "label": "Mobile accessibility",
    "cat": "scale",
    "help": "Works on a phone for owners and employees."
+  },
+  {
+   "id": "mc_login",
+   "label": "Multiple independent companies under one login",
+   "cat": "multicompany",
+   "help": "Each company keeps its own employees, records and subscription, and you switch between them without signing out."
+  },
+  {
+   "id": "mc_workspace",
+   "label": "Consultant workspace",
+   "cat": "multicompany",
+   "help": "One view across the client companies a consultant or firm is allowed to work in."
+  },
+  {
+   "id": "mc_isolation",
+   "label": "Company-level data isolation",
+   "cat": "multicompany",
+   "help": "One company's employee records can never be seen from another company, even by the same login."
+  },
+  {
+   "id": "mc_client_perms",
+   "label": "Client-specific permissions",
+   "cat": "multicompany",
+   "help": "Each client decides what a consultant can see and change in that company only."
+  },
+  {
+   "id": "mc_tasks",
+   "label": "Consolidated task list",
+   "cat": "multicompany",
+   "help": "Tasks from every company you manage in one list, each tagged with its company."
+  },
+  {
+   "id": "mc_reporting",
+   "label": "Consolidated reporting",
+   "cat": "multicompany",
+   "help": "Totals across your companies (employees, locations, subscriptions) without mixing their records."
+  },
+  {
+   "id": "mc_billing",
+   "label": "Consolidated billing summary",
+   "cat": "multicompany",
+   "help": "One place to see what every company you pay for costs."
+  },
+  {
+   "id": "mc_client_paid",
+   "label": "Client-paid subscriptions",
+   "cat": "multicompany",
+   "help": "The client company buys and owns its subscription; the consultant just has access."
+  },
+  {
+   "id": "mc_consultant_paid",
+   "label": "Consultant-paid subscriptions",
+   "cat": "multicompany",
+   "help": "A consulting firm pays for its clients' subscriptions."
+  },
+  {
+   "id": "mc_partner_pricing",
+   "label": "Partner pricing for consultants",
+   "cat": "multicompany",
+   "help": "Discounts or revenue share for firms that bring several clients."
+  },
+  {
+   "id": "mc_billing_transfer",
+   "label": "Billing responsibility transfer",
+   "cat": "multicompany",
+   "help": "Who pays can move between the client and the consultant without moving any data."
+  },
+  {
+   "id": "mc_offboarding",
+   "label": "Client ownership and offboarding",
+   "cat": "multicompany",
+   "help": "The client can end the consultant's access at any time and keeps everything."
+  },
+  {
+   "id": "mc_assignments",
+   "label": "Consulting team assignments",
+   "cat": "multicompany",
+   "help": "A firm assigns specific consultants to specific clients instead of giving everyone access to every client."
   }
  ],
  "problems": [
@@ -619,6 +703,55 @@
    "type": "Official pricing page",
    "quality": "High (published starting prices)",
    "reviewed": "2026-11-29"
+  },
+  "gusto-pro": {
+   "title": "Gusto — Gusto Pro for accounting firms (billing options, partner tiers, cross-client dashboard)",
+   "url": "https://gusto.com/partners/accountants",
+   "type": "Official product page",
+   "quality": "High",
+   "reviewed": "2026-11-29"
+  },
+  "gusto-partner": {
+   "title": "Gusto Help — Gusto Partner Program",
+   "url": "https://support.gusto.com/article/178283329081125/gusto-partner-program",
+   "type": "Official help article",
+   "quality": "High",
+   "reviewed": "2026-11-29"
+  },
+  "bamboo-merge": {
+   "title": "BambooHR Help — Account merges (each account houses one company)",
+   "url": "https://bamboohr.screenstepslive.com/m/53907/l/1869752-account-merges",
+   "type": "Official help article",
+   "quality": "High",
+   "reviewed": "2026-11-29"
+  },
+  "zoho-multiorg": {
+   "title": "Zoho People Help — Managing multiple organizations",
+   "url": "https://help.zoho.com/portal/en/kb/people/administrator-guide/home-tab/articles/managing-multiple-organizations-zoho-people",
+   "type": "Official help article",
+   "quality": "High",
+   "reviewed": "2026-11-29"
+  },
+  "homebase-franchise": {
+   "title": "Homebase — Franchise scheduling (multiple locations, separate EINs)",
+   "url": "https://www.joinhomebase.com/franchise",
+   "type": "Official product page",
+   "quality": "High",
+   "reviewed": "2026-11-29"
+  },
+  "deel-partner-acct": {
+   "title": "Deel — Accounting partners (Partner Portal creates client organizations)",
+   "url": "https://www.deel.com/partner/accounting/",
+   "type": "Official partner page",
+   "quality": "High",
+   "reviewed": "2026-11-29"
+  },
+  "deel-partner": {
+   "title": "Deel — Partner program (free; revenue-sharing incentives)",
+   "url": "https://www.deel.com/partner/",
+   "type": "Official partner page",
+   "quality": "High",
+   "reviewed": "2026-11-29"
   }
  },
  "products": [
@@ -862,6 +995,60 @@
      "s": "inc",
      "note": "Mobile app (mobile time clock is part of the Time Tracking add-on).",
      "src": "bamboo-addons"
+    },
+    "mc_login": {
+     "s": "na",
+     "note": "BambooHR’s help says each account is designed to house one company; separate companies use separate accounts (merges and clones are a paid service).",
+     "src": "bamboo-merge"
+    },
+    "mc_workspace": {
+     "s": "nv",
+     "src": "bamboo-merge"
+    },
+    "mc_isolation": {
+     "s": "nv",
+     "src": "bamboo-merge"
+    },
+    "mc_client_perms": {
+     "s": "nv",
+     "src": "bamboo-merge"
+    },
+    "mc_tasks": {
+     "s": "nv",
+     "src": "bamboo-merge"
+    },
+    "mc_reporting": {
+     "s": "nv",
+     "src": "bamboo-merge"
+    },
+    "mc_billing": {
+     "s": "na",
+     "note": "One invoice per account, so separate companies are billed separately.",
+     "src": "bamboo-merge"
+    },
+    "mc_client_paid": {
+     "s": "nv",
+     "src": "bamboo-merge"
+    },
+    "mc_consultant_paid": {
+     "s": "nv",
+     "src": "bamboo-merge"
+    },
+    "mc_partner_pricing": {
+     "s": "nv",
+     "src": "bamboo-merge"
+    },
+    "mc_billing_transfer": {
+     "s": "nv",
+     "src": "bamboo-merge"
+    },
+    "mc_offboarding": {
+     "s": "nv",
+     "src": "bamboo-merge"
+    },
+    "mc_assignments": {
+     "s": "nv",
+     "src": "bamboo-merge"
     }
    }
   },
@@ -1083,6 +1270,65 @@
      "s": "inc",
      "note": "Mobile time tracking.",
      "src": "gusto-choose"
+    },
+    "mc_login": {
+     "s": "inc",
+     "note": "Gusto Pro gives accounting firms one dashboard for every client company.",
+     "src": "gusto-pro"
+    },
+    "mc_workspace": {
+     "s": "inc",
+     "note": "Gusto Pro dashboard for firms (free to join).",
+     "src": "gusto-pro"
+    },
+    "mc_isolation": {
+     "s": "nv",
+     "src": "gusto-pro"
+    },
+    "mc_client_perms": {
+     "s": "nv",
+     "note": "Adding a client gives the firm full access to that client’s payroll account; narrower access not confirmed.",
+     "src": "gusto-partner"
+    },
+    "mc_tasks": {
+     "s": "inc",
+     "note": "One cross-client task list for the firm.",
+     "src": "gusto-pro"
+    },
+    "mc_reporting": {
+     "s": "nv",
+     "src": "gusto-pro"
+    },
+    "mc_billing": {
+     "s": "nv",
+     "src": "gusto-pro"
+    },
+    "mc_client_paid": {
+     "s": "inc",
+     "note": "“Client billed” is one of Gusto Pro’s billing methods.",
+     "src": "gusto-pro"
+    },
+    "mc_consultant_paid": {
+     "s": "inc",
+     "note": "“Firm billed”: the firm pays Gusto and sets its own rate for the client.",
+     "src": "gusto-pro"
+    },
+    "mc_partner_pricing": {
+     "s": "inc",
+     "note": "Partner discount or revenue share (up to 20% at the top tier), by number of reward-eligible clients.",
+     "src": "gusto-pro"
+    },
+    "mc_billing_transfer": {
+     "s": "nv",
+     "src": "gusto-pro"
+    },
+    "mc_offboarding": {
+     "s": "nv",
+     "src": "gusto-partner"
+    },
+    "mc_assignments": {
+     "s": "nv",
+     "src": "gusto-pro"
     }
    }
   },
@@ -1329,6 +1575,60 @@
     "mobile": {
      "s": "inc",
      "src": "homebase-pricing"
+    },
+    "mc_login": {
+     "s": "nv",
+     "note": "Homebase runs many locations in one account (including locations with separate EINs); fully separate companies under one login not confirmed.",
+     "src": "homebase-franchise"
+    },
+    "mc_workspace": {
+     "s": "nv",
+     "src": "homebase-franchise"
+    },
+    "mc_isolation": {
+     "s": "nv",
+     "src": "homebase-franchise"
+    },
+    "mc_client_perms": {
+     "s": "nv",
+     "src": "homebase-franchise"
+    },
+    "mc_tasks": {
+     "s": "nv",
+     "src": "homebase-franchise"
+    },
+    "mc_reporting": {
+     "s": "inc",
+     "note": "Labor and hours across all locations in one account.",
+     "src": "homebase-franchise"
+    },
+    "mc_billing": {
+     "s": "nv",
+     "src": "homebase-franchise"
+    },
+    "mc_client_paid": {
+     "s": "nv",
+     "src": "homebase-franchise"
+    },
+    "mc_consultant_paid": {
+     "s": "nv",
+     "src": "homebase-franchise"
+    },
+    "mc_partner_pricing": {
+     "s": "nv",
+     "src": "homebase-franchise"
+    },
+    "mc_billing_transfer": {
+     "s": "nv",
+     "src": "homebase-franchise"
+    },
+    "mc_offboarding": {
+     "s": "nv",
+     "src": "homebase-franchise"
+    },
+    "mc_assignments": {
+     "s": "nv",
+     "src": "homebase-franchise"
     }
    }
   },
@@ -1524,6 +1824,71 @@
      "s": "inc",
      "note": "Installable web app on any phone; Google Play listing coming soon.",
      "src": "jhr-review"
+    },
+    "mc_login": {
+     "s": "planned",
+     "note": "Built and in testing; listed as available when this JuntosHR release goes live.",
+     "src": "jhr-review"
+    },
+    "mc_workspace": {
+     "s": "planned",
+     "note": "Built and in testing; listed as available when this JuntosHR release goes live.",
+     "src": "jhr-review"
+    },
+    "mc_isolation": {
+     "s": "planned",
+     "note": "Built and in testing; listed as available when this JuntosHR release goes live.",
+     "src": "jhr-review"
+    },
+    "mc_client_perms": {
+     "s": "planned",
+     "note": "Built and in testing; listed as available when this JuntosHR release goes live.",
+     "src": "jhr-review"
+    },
+    "mc_tasks": {
+     "s": "planned",
+     "note": "Built and in testing; listed as available when this JuntosHR release goes live.",
+     "src": "jhr-review"
+    },
+    "mc_reporting": {
+     "s": "planned",
+     "note": "Built and in testing; listed as available when this JuntosHR release goes live.",
+     "src": "jhr-review"
+    },
+    "mc_billing": {
+     "s": "planned",
+     "note": "Built and in testing; listed as available when this JuntosHR release goes live.",
+     "src": "jhr-review"
+    },
+    "mc_client_paid": {
+     "s": "planned",
+     "note": "Built and in testing; listed as available when this JuntosHR release goes live.",
+     "src": "jhr-review"
+    },
+    "mc_consultant_paid": {
+     "s": "planned",
+     "note": "Built and in testing; listed as available when this JuntosHR release goes live.",
+     "src": "jhr-review"
+    },
+    "mc_partner_pricing": {
+     "s": "planned",
+     "note": "Built and in testing; listed as available when this JuntosHR release goes live.",
+     "src": "jhr-review"
+    },
+    "mc_billing_transfer": {
+     "s": "planned",
+     "note": "Built and in testing; listed as available when this JuntosHR release goes live.",
+     "src": "jhr-review"
+    },
+    "mc_offboarding": {
+     "s": "planned",
+     "note": "Built and in testing; listed as available when this JuntosHR release goes live.",
+     "src": "jhr-review"
+    },
+    "mc_assignments": {
+     "s": "planned",
+     "note": "Built and in testing; listed as available when this JuntosHR release goes live.",
+     "src": "jhr-review"
     }
    },
    "pendingCaps": [
@@ -1557,6 +1922,76 @@
       }
      },
      "description": "Hiring, onboarding, employee records, locations, scheduling, time clock, paid time off, holidays, team messages and payroll preparation for owner-managed businesses, with an employee team app in English and Spanish. It calculates pay but never moves money, deposits taxes or files forms."
+    },
+    {
+     "release": "juntoshr-2026-12-multicompany",
+     "caps": {
+      "mc_login": {
+       "s": "inc",
+       "note": "My Companies and a company switcher: one login, each company separate.",
+       "src": "jhr-review"
+      },
+      "mc_workspace": {
+       "s": "inc",
+       "note": "HR Consultant Workspace across the companies you’re allowed in.",
+       "src": "jhr-review"
+      },
+      "mc_isolation": {
+       "s": "inc",
+       "note": "Each company is its own secure space, enforced by the database (not just the screen).",
+       "src": "jhr-review"
+      },
+      "mc_client_perms": {
+       "s": "inc",
+       "note": "Roles per company (owner, admin, HR admin, HR consultant, manager, billing admin, auditor) and areas the client picks.",
+       "src": "jhr-review"
+      },
+      "mc_tasks": {
+       "s": "inc",
+       "note": "Documents to sign, time-off requests and tax & pay deadlines across companies, each tagged with its company.",
+       "src": "jhr-review"
+      },
+      "mc_reporting": {
+       "s": "inc",
+       "note": "Totals for employees, locations and subscriptions across your companies.",
+       "src": "jhr-review"
+      },
+      "mc_billing": {
+       "s": "inc",
+       "note": "Billing summary for the companies you pay for. It’s a summary — Stan bills each subscription separately.",
+       "src": "jhr-review"
+      },
+      "mc_client_paid": {
+       "s": "inc",
+       "note": "The company buys and owns its subscription.",
+       "src": "jhr-review"
+      },
+      "mc_consultant_paid": {
+       "s": "inc",
+       "note": "A consulting firm can pay for clients’ subscriptions.",
+       "src": "jhr-review"
+      },
+      "mc_partner_pricing": {
+       "s": "planned",
+       "note": "Proposed: 5–15% off monthly base subscriptions for approved firms with 3–20 paid clients; negotiated above 20.",
+       "src": "jhr-review"
+      },
+      "mc_billing_transfer": {
+       "s": "inc",
+       "note": "Either side asks, the other approves; no data moves.",
+       "src": "jhr-review"
+      },
+      "mc_offboarding": {
+       "s": "inc",
+       "note": "The client ends a firm’s access instantly and keeps all records, history and the audit log.",
+       "src": "jhr-review"
+      },
+      "mc_assignments": {
+       "s": "inc",
+       "note": "Firm admins assign specific consultants to specific clients.",
+       "src": "jhr-review"
+      }
+     }
     }
    ]
   },
@@ -1804,6 +2239,60 @@
      "s": "inc",
      "note": "Web and mobile check-in.",
      "src": "zoho-pricing"
+    },
+    "mc_login": {
+     "s": "inc",
+     "note": "Multiple organizations with one email and password; each has its own URL.",
+     "src": "zoho-multiorg"
+    },
+    "mc_workspace": {
+     "s": "nv",
+     "src": "zoho-multiorg"
+    },
+    "mc_isolation": {
+     "s": "inc",
+     "note": "Separate organizations have separate policies and no employee visibility across them.",
+     "src": "zoho-multiorg"
+    },
+    "mc_client_perms": {
+     "s": "nv",
+     "src": "zoho-multiorg"
+    },
+    "mc_tasks": {
+     "s": "nv",
+     "src": "zoho-multiorg"
+    },
+    "mc_reporting": {
+     "s": "nv",
+     "src": "zoho-multiorg"
+    },
+    "mc_billing": {
+     "s": "nv",
+     "src": "zoho-multiorg"
+    },
+    "mc_client_paid": {
+     "s": "nv",
+     "src": "zoho-multiorg"
+    },
+    "mc_consultant_paid": {
+     "s": "nv",
+     "src": "zoho-multiorg"
+    },
+    "mc_partner_pricing": {
+     "s": "nv",
+     "src": "zoho-multiorg"
+    },
+    "mc_billing_transfer": {
+     "s": "nv",
+     "src": "zoho-multiorg"
+    },
+    "mc_offboarding": {
+     "s": "nv",
+     "src": "zoho-multiorg"
+    },
+    "mc_assignments": {
+     "s": "nv",
+     "src": "zoho-multiorg"
     }
    }
   },
@@ -2003,6 +2492,61 @@
     "mobile": {
      "s": "nv",
      "src": "deel-hris"
+    },
+    "mc_login": {
+     "s": "inc",
+     "note": "Certified partners create client organizations from Deel’s Partner Portal.",
+     "src": "deel-partner-acct"
+    },
+    "mc_workspace": {
+     "s": "inc",
+     "note": "Partner Portal for certified partners.",
+     "src": "deel-partner-acct"
+    },
+    "mc_isolation": {
+     "s": "nv",
+     "src": "deel-partner"
+    },
+    "mc_client_perms": {
+     "s": "nv",
+     "src": "deel-partner"
+    },
+    "mc_tasks": {
+     "s": "nv",
+     "src": "deel-partner"
+    },
+    "mc_reporting": {
+     "s": "nv",
+     "src": "deel-partner"
+    },
+    "mc_billing": {
+     "s": "nv",
+     "src": "deel-partner"
+    },
+    "mc_client_paid": {
+     "s": "nv",
+     "src": "deel-partner"
+    },
+    "mc_consultant_paid": {
+     "s": "nv",
+     "src": "deel-partner"
+    },
+    "mc_partner_pricing": {
+     "s": "inc",
+     "note": "Free partner program with revenue-sharing incentives (not a published client discount).",
+     "src": "deel-partner"
+    },
+    "mc_billing_transfer": {
+     "s": "nv",
+     "src": "deel-partner"
+    },
+    "mc_offboarding": {
+     "s": "nv",
+     "src": "deel-partner"
+    },
+    "mc_assignments": {
+     "s": "nv",
+     "src": "deel-partner"
     }
    }
   }
@@ -2687,5 +3231,5 @@
  ],
  "pricingFile": "/pricing/juntoshr.json",
  "liveReleases": [],
- "releaseNote": "Add \"juntoshr-2026-11-workplace\" to liveReleases after the JuntosHR app update is deployed and its database scripts have run."
+ "releaseNote": "Add a release id to liveReleases once that JuntosHR update is deployed and its database script has run: \"juntoshr-2026-11-workplace\" (13 + 14) and \"juntoshr-2026-12-multicompany\" (15)."
 }

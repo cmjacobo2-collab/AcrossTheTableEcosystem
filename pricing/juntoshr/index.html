@@ -33,6 +33,14 @@
 .pr-calc label{display:flex;flex-direction:column;gap:.3rem;font-weight:600}
 .pr-calc input{width:8rem;padding:.5rem;border-radius:8px;border:1px solid rgba(8,58,102,.35);background:transparent;color:inherit;font:inherit}
 .pr-out{font-size:1.1rem;margin:.5rem 0 2rem}
+[data-juntos-calc] fieldset.jc-co{border:1px solid rgba(8,58,102,.2);border-radius:12px;padding:12px 14px;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:10px;align-items:end;background:#fff}
+[data-juntos-calc] legend{font-weight:700;color:#083A66;padding:0 6px}
+[data-juntos-calc] label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.92rem}
+[data-juntos-calc] input,[data-juntos-calc] select{padding:.5rem;border-radius:8px;border:1px solid rgba(8,58,102,.35);font:inherit;min-width:7rem}
+.jc-modes{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.jc-modes label{flex-direction:row!important;align-items:center;gap:6px!important;border:1px solid rgba(8,58,102,.25);border-radius:999px;padding:6px 12px}
+.jc-line{flex-basis:100%;margin:4px 0 0}.jc-rm{background:none;border:1px solid rgba(8,58,102,.3);border-radius:8px;padding:.45rem .8rem;cursor:pointer;font:inherit}
+.jc-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}.jc-sum div{background:#f3f6fa;border-radius:10px;padding:10px 12px}.jc-sum span{display:block;font-size:.85rem;opacity:.8}.jc-sum b{font-size:1.25rem;color:#083A66}
+.jc-note{font-size:.92rem;opacity:.9}.jc-add{margin:4px 0 6px}
 details{border-bottom:1px solid rgba(8,58,102,.15);padding:.7rem 0}
 summary{cursor:pointer;font-weight:600}
 </style>
@@ -121,6 +129,12 @@ summary{cursor:pointer;font-weight:600}
     <p class="pr-meta">We count active W-2 employees only: full-time, part-time, seasonal and people on approved leave. People who left, archived records, job candidates and 1099 contractors don’t count.</p>
   </section>
 
+  <section aria-labelledby="h-many">
+    <h2 id="h-many">One company, several companies, or HR clients</h2>
+    <p>Own more than one business, or manage HR for clients? Each company gets its own subscription and its own secure records, all under one login. Work out the total here.</p>
+    <div data-juntos-calc="/pricing/juntoshr.json"><p>Loading the calculator…</p></div>
+  </section>
+
   <section aria-labelledby="h-svc">
     <h2 id="h-svc">Optional help</h2>
     <p>You can set up JuntosHR yourself for free. If you’d like a hand, these are available:</p>
@@ -139,6 +153,8 @@ summary{cursor:pointer;font-weight:600}
     <details><summary>Can I move down a plan?</summary><p>Yes, when your active employee count and locations fit the smaller plan. Archive people who have left first.</p></details>
     <details><summary>Is yearly billing cheaper?</summary><p>Yes. A year costs the same as ten months — two months free.</p></details>
     <details><summary>What about more than 250 employees?</summary><p>Enterprise is priced by quote. Email <a href="mailto:info@acrossthetable.biz">info@acrossthetable.biz</a>.</p></details>
+    <details><summary>I own two businesses. Do I pay for 60 employees?</summary><p>No. Each separate company is sized on its own. A 10-person company on Starter and a 50-person company on Professional cost $29.99 + $79.99 a month — not one Growth plan. Several locations of the same company stay inside one subscription.</p></details>
+    <details><summary>I’m an HR consultant. Do I need my own subscription?</summary><p>Not to manage clients. Each client company has its own subscription — paid by the client or by your firm. You only need one for your own employees. Approved consulting firms that pay for several clients may get a partner discount (proposed).</p></details>
     <details><summary>Does JuntosHR run payroll?</summary><p>It prepares payroll — it calculates paychecks and withholding. You (or your provider) pay people, deposit taxes and file tax forms.</p></details>
   </section>
 </main>
@@ -286,5 +302,6 @@ window.SOCIAL_LINKS = {
   });
 })();
 </script>
+<script src="/pricing/juntoshr-pricing.js" defer></script>
 </body>
 </html>
