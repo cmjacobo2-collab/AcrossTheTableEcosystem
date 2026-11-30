@@ -4,7 +4,7 @@
       "name": "CreditHoy",
       "kind": "App subscription",
       "status": "Available for purchase",
-      "blurb": "Business credit development made easier — build and monitor credit step by step.",
+      "blurb": "Business credit development made easier — build credit step by step and track your progress.",
       "feats": [
         "Six-step credit roadmap",
         "EIN and compliance guidance",
@@ -536,7 +536,7 @@
       "feats": [
         "Personal link and QR",
         "Referral tracking",
-        "Earnings wallet",
+        "Rewards owed and paid",
         "Printable flyers and welcome sheets"
       ],
       "trial": 14,
