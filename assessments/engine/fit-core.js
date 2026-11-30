@@ -60,7 +60,9 @@
       var p = b.perUnit[u] * billed;
       if (billed) {
         var def = byId(unitDefs)[u] || { many: u, one: u };
-        parts.push({ label: billed + ' ' + (billed === 1 ? def.one : def.many) + ' × $' + b.perUnit[u] + ((b.min || {})[u] && have < b.min[u] ? ' (minimum ' + b.min[u] + ')' : ''), amount: round2(p) });
+        // a money-sized unit (such as referred sales) is priced as a percentage of it
+        if (def.money) parts.push({ label: round2(b.perUnit[u] * 100) + '% of $' + billed.toLocaleString('en-US') + ' ' + def.many, amount: round2(p) });
+        else parts.push({ label: billed + ' ' + (billed === 1 ? def.one : def.many) + ' × $' + b.perUnit[u] + ((b.min || {})[u] && have < b.min[u] ? ' (minimum ' + b.min[u] + ')' : ''), amount: round2(p) });
       }
       amt += p;
     });

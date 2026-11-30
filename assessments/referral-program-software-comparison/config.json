@@ -1,0 +1,258 @@
+{
+  "id": "referral-program-software-comparison",
+  "version": 1,
+  "lastReviewed": "2026-11-29",
+  "reviewEveryDays": 90,
+  "defaultYears": 3,
+  "reportTitle": "Referral Program Software Assessment Report",
+  "ownership": {
+    "product": "refer-and-earn",
+    "name": "Refer & Earn",
+    "report": "Refer & Earn is developed and sold by Across the Table, the organization publishing this assessment, so we have a financial interest in it. Its ownership does not change its score or the recommendation logic; every product is judged with the same rules. Refer & Earn was evaluated by reviewing the application directly; ReferralCandy, Referral Factory and Referral Rock from their public pricing pages."
+  },
+  "page": {
+    "slug": "referral-program-software-comparison",
+    "app": "refer-and-earn",
+    "appName": "Refer & Earn",
+    "category": "Referral programs",
+    "cardButton": "Compare referral software",
+    "libraryTitle": "Referral Program Software Assessment",
+    "libraryBlurb": "For local businesses, online stores and B2B companies. Compares Refer & Earn, ReferralCandy, Referral Factory and Referral Rock on tracking, rewards, integrations and total cost — including success fees.",
+    "metaTitle": "Referral Program Software Compared for Small Businesses | Across the Table",
+    "metaDescription": "Is Refer & Earn the right fit? Compare Refer & Earn, ReferralCandy, Referral Factory and Referral Rock on referral tracking, rewards, integrations and total cost — with an honest recommendation.",
+    "h1": "Is Refer & Earn the right fit? Compare referral program software",
+    "dek": "Referral software is built for very different businesses: a salon with neighbors sending clients, an online store with thousands of customers, or a B2B company feeding a CRM. Find the one built for yours — and what it really costs, including fees on your sales.",
+    "learnHeading": "Who sends you clients, and how do you thank them?",
+    "learn": [
+      "A referral program has three parts: an easy way for people to send you clients (a link, a code, a flyer), a way to see who sent whom and whether they bought, and a reward that reaches the person who sent them.",
+      "Online stores usually want everything automatic — codes created at checkout, cash sent by PayPal. Local service businesses often work in person: a neighbor hands out a flyer, the client books, shows up and pays, and the owner thanks the referrer with cash or a gift card. Pick the tool that matches how your clients actually arrive."
+    ],
+    "cards": [
+      ["Watch for success fees", "Some tools charge a percentage of every referred sale on top of the monthly price. At higher sales, a pricier plan with a lower fee can cost less."],
+      ["Automatic payouts are a choice", "Automatic cash payouts save time but need payment details and fees. Paying rewards yourself keeps it simple for a small program."],
+      ["Count the right moment", "Reward when the client pays, not when they sign up. That keeps the program fair and affordable."]
+    ],
+    "methodExtra": "Refer & Earn charges monthly, yearly or once; the others charge monthly and ReferralCandy adds a success fee on referred sales. Every product is compared on total cost over the years you pick, using the monthly sales from referred clients you enter. ReferralCandy charges its fee only on a new customer's first three orders, so for repeat buyers the estimate may run high. Referral Factory and Referral Rock advertise yearly discounts without publishing yearly prices, so only their monthly prices are used."
+  },
+  "units": [
+    { "id": "programs", "label": "Businesses running a program", "one": "business", "many": "businesses", "default": 1, "min": 1, "max": 50, "sliderMax": 10 },
+    { "id": "revenue", "label": "Monthly sales from new referred clients ($)", "one": "dollar", "many": "in referred sales", "money": true, "default": 1000, "min": 0, "max": 10000000, "sliderMax": 50000 }
+  ],
+  "capsNote": "Essential means you will not buy without it. Preferred means nice to have. Anything you leave as Not needed is ignored.",
+  "steps": [
+    { "id": "about", "title": "Your business", "intro": "A few quick facts. Nothing is sent to us.", "fields": [
+      { "id": "kind", "type": "select", "label": "How do clients usually buy from you?", "options": [["", "Choose one"], ["local", "In person or by appointment"], ["store", "Online store"], ["b2b", "Business-to-business sales"], ["mix", "A mix"]] },
+      { "id": "referrers", "type": "select", "label": "Who will send you referrals?", "options": [["", "Choose one"], ["customers", "Happy customers"], ["partners", "Nearby businesses and partners"], ["both", "Both"]] },
+      { "id": "revenue", "type": "unit", "help": "Your best guess. Some tools charge a percentage of these sales." },
+      { "id": "monthlyBudget", "type": "money", "label": "Monthly budget for the software (optional)", "help": "Leave blank to compare on price alone." }
+    ]},
+    { "id": "problems", "title": "What gets in the way", "fields": [
+      { "id": "problems", "type": "problems", "label": "Pick anything that sounds familiar", "help": "We suggest matching features in the next step. You decide what is essential." }
+    ]},
+    { "id": "needs", "title": "What you need", "intro": "Mark each feature Essential, Preferred or Not needed.", "fields": [ { "id": "caps", "type": "capabilities" } ] },
+    { "id": "priorities", "title": "What matters most", "fields": [
+      { "id": "priorities", "type": "priorities", "label": "Your top priorities", "max": 3 }
+    ]}
+  ],
+  "problems": [
+    { "id": "p_word", "label": "People say they'll refer us, then forget", "caps": ["ref_links", "flyers", "invite_emails"] },
+    { "id": "p_who", "label": "I don't know who sent which client", "caps": ["ref_links", "client_signup", "stages"] },
+    { "id": "p_owed", "label": "I lose track of who I owe a reward", "caps": ["reward_tracking", "referrer_portal"] },
+    { "id": "p_pay", "label": "Paying rewards by hand takes too long", "caps": ["auto_payout", "coupons"] },
+    { "id": "p_cheat", "label": "I worry about people gaming the rewards", "caps": ["fraud"] },
+    { "id": "p_tools", "label": "It has to connect to my store or CRM", "caps": ["ecommerce_integ", "crm_integ", "zapier"] }
+  ],
+  "priorities": [
+    { "id": "affordability", "label": "Lowest total cost", "boost": { "cost": 15 } },
+    { "id": "easy", "label": "Easy for referrers", "boost": { "program": 10 } },
+    { "id": "tracking", "label": "Knowing who sent whom", "boost": { "tracking": 10 } },
+    { "id": "automation", "label": "Automatic rewards", "boost": { "rewards": 10 } },
+    { "id": "integrations", "label": "Connecting my other tools", "boost": { "integrations": 10 } }
+  ],
+  "categories": [
+    { "id": "cost", "label": "Total cost", "weight": 25, "type": "cost" },
+    { "id": "program", "label": "Getting referrals in", "weight": 20 },
+    { "id": "tracking", "label": "Tracking and records", "weight": 20 },
+    { "id": "rewards", "label": "Rewards and payouts", "weight": 15 },
+    { "id": "integrations", "label": "Integrations", "weight": 15 },
+    { "id": "usability", "label": "Ease of use and support", "weight": 5, "type": "notEvaluated", "why": "Not rated — needs hands-on testing. Every product here offers a free trial." }
+  ],
+  "capabilities": [
+    { "id": "ref_links", "cat": "program", "label": "Personal referral link and QR code", "help": "Each referrer gets their own link and code to share." },
+    { "id": "flyers", "cat": "program", "label": "Printable flyer and welcome sheet", "help": "Paper materials a referrer can hand out in person." },
+    { "id": "referrer_portal", "cat": "program", "label": "Private page for each referrer", "help": "Referrers see their link, their referrals and the rewards they've earned." },
+    { "id": "client_signup", "cat": "program", "label": "Sign-up page for referred clients", "help": "A referred client leaves their details without buying online first." },
+    { "id": "invite_emails", "cat": "program", "label": "Emails to referrers", "help": "Invitations and updates when their referral books or pays." },
+    { "id": "no_store", "cat": "program", "label": "Works without an online store", "help": "Built for in-person and appointment-based businesses." },
+    { "id": "stages", "cat": "tracking", "label": "Referral stages (booked, showed up, paid)", "help": "Follow each referred client from sign-up to first payment." },
+    { "id": "reward_tracking", "cat": "tracking", "label": "Rewards owed and paid", "help": "See what you owe each referrer and what you have paid." },
+    { "id": "csv_import", "cat": "tracking", "label": "Import referrals from a spreadsheet", "help": "Bring in referrals tracked somewhere else." },
+    { "id": "csv_export", "cat": "tracking", "label": "Export reports to a spreadsheet", "help": "Download your data as a CSV file." },
+    { "id": "leaderboard", "cat": "tracking", "label": "Leaderboard", "help": "Show top referrers to encourage friendly competition." },
+    { "id": "auto_payout", "cat": "rewards", "label": "Automatic cash or gift card payouts", "help": "The software sends the reward for you." },
+    { "id": "coupons", "cat": "rewards", "label": "Automatic discount codes", "help": "Codes created for you at checkout." },
+    { "id": "fraud", "cat": "rewards", "label": "Protection against duplicate or fake referrals", "help": "Stops the same client earning a reward twice." },
+    { "id": "ecommerce_integ", "cat": "integrations", "label": "Online store integration", "help": "Shopify, WooCommerce, BigCommerce and similar." },
+    { "id": "crm_integ", "cat": "integrations", "label": "CRM integration", "help": "HubSpot, Salesforce and similar." },
+    { "id": "zapier", "cat": "integrations", "label": "Zapier or open API", "help": "Connect other tools yourself." }
+  ],
+  "statuses": {
+    "inc": { "label": "Included", "short": "Included", "help": "Available in the plan picked for you." },
+    "tier": { "label": "Higher tier", "short": "Higher tier", "help": "Available, but only on a more expensive plan." },
+    "addon": { "label": "Add-on", "short": "Add-on", "help": "Needs an extra paid item." },
+    "int": { "label": "Integration", "short": "Integration", "help": "Needs a separate app or service connected to it." },
+    "na": { "label": "Not available", "short": "Not available", "help": "Official information (or, for Refer & Earn, a direct review of the app) confirms it is not offered." },
+    "nv": { "label": "Not verified", "short": "Not verified", "help": "We could not find enough public evidence either way. It may exist — ask the provider." },
+    "planned": { "label": "Planned", "short": "Planned", "help": "Announced or being built. Never counted as available." }
+  },
+  "sources": {
+    "re-app": { "title": "Refer & Earn — direct review of the application", "url": "https://acrossthetable.biz/refer-and-earn/", "type": "Direct application review", "reviewed": "2026-11-29" },
+    "rc-pricing": { "title": "ReferralCandy — Pricing", "url": "https://www.referralcandy.com/pricing", "type": "Official pricing page", "reviewed": "2026-11-29" },
+    "rf-pricing": { "title": "Referral Factory — Pricing", "url": "https://referral-factory.com/pricing", "type": "Official pricing page", "reviewed": "2026-11-29" },
+    "rr-pricing": { "title": "Referral Rock — Pricing", "url": "https://referralrock.com/pricing/", "type": "Official pricing page", "reviewed": "2026-11-29" }
+  },
+  "products": [
+    {
+      "id": "refer-and-earn", "name": "Refer & Earn", "vendor": "Across the Table", "website": "https://acrossthetable.biz/refer-and-earn/",
+      "description": "A referral program for local businesses. Add the people and nearby businesses who send you clients; each gets a link, QR code, printable flyer, welcome sheet and a private page. Follow every referred client from sign-up to booked, showed up and paid, and see the rewards you owe.",
+      "target": "Appointment-based and local service businesses whose referrals come from customers and neighboring businesses.",
+      "ownership": "Developed and sold by Across the Table, the publisher of this assessment.",
+      "testing": "Reviewed directly in the application's code and screens.",
+      "profile": { "pricingStructure": "14-day free trial, then monthly, yearly or a one-time price. No fee on your sales.", "support": "Email support from Across the Table; in-app guide.", "bestFor": "A local business that thanks referrers in person or by Venmo, Cash App, Zelle, PayPal, cash or gift card." },
+      "limitations": ["You pay rewards yourself; the app shows each referrer's payout method and links but does not send money.", "No online store or CRM integration.", "No spreadsheet export of reports; you can download all your data from the privacy center.", "No leaderboard."],
+      "planned": [],
+      "plans": [
+        { "id": "subscription", "name": "Monthly or yearly", "trialDays": 14, "monthly": { "perUnit": { "programs": 14.99 } }, "annual": { "perUnit": { "programs": 179.99 } }, "src": "re-app",
+          "hub": [ { "app": "refer-and-earn", "plan": "monthly", "as": "monthly", "perUnit": "programs" }, { "app": "refer-and-earn", "plan": "annual", "as": "annual", "perUnit": "programs" } ] },
+        { "id": "onetime", "name": "One-time", "trialDays": 14, "upfront": { "perUnit": { "programs": 699.99 } }, "src": "re-app",
+          "hub": { "app": "refer-and-earn", "plan": "onetime", "as": "upfront", "perUnit": "programs" } }
+      ],
+      "caps": {
+        "ref_links": { "s": "inc", "src": "re-app" },
+        "flyers": { "s": "inc", "src": "re-app", "note": "A printable flyer and welcome sheet for each referrer." },
+        "referrer_portal": { "s": "inc", "src": "re-app", "note": "Shows their link, QR, referrals, rewards owed and paid." },
+        "client_signup": { "s": "inc", "src": "re-app" },
+        "invite_emails": { "s": "inc", "src": "re-app", "note": "Invitation email, and updates as each referral moves along. Referrers can turn updates off." },
+        "no_store": { "s": "inc", "src": "re-app" },
+        "stages": { "s": "inc", "src": "re-app", "note": "Signed up → Booked → Showed up / No-show → Paid, or Cancelled." },
+        "reward_tracking": { "s": "inc", "src": "re-app", "note": "One reward per new client who pays; owed and paid totals." },
+        "csv_import": { "s": "inc", "src": "re-app" },
+        "csv_export": { "s": "na", "src": "re-app", "note": "Your full data can be downloaded from the privacy center, but there is no spreadsheet report export." },
+        "leaderboard": { "s": "na", "src": "re-app" },
+        "auto_payout": { "s": "na", "src": "re-app", "note": "You pay rewards yourself; the app shows each referrer's Venmo, Cash App, Zelle, PayPal, cash or gift card choice." },
+        "coupons": { "s": "na", "src": "re-app" },
+        "fraud": { "s": "inc", "src": "re-app", "note": "A client already referred before (same email or phone) does not earn a second reward." },
+        "ecommerce_integ": { "s": "na", "src": "re-app" },
+        "crm_integ": { "s": "na", "src": "re-app" },
+        "zapier": { "s": "na", "src": "re-app" }
+      }
+    },
+    {
+      "id": "referralcandy", "name": "ReferralCandy", "vendor": "ReferralCandy", "website": "https://www.referralcandy.com/",
+      "description": "Referral and affiliate software for online stores, with automatic discount codes, cash and gift card payouts, fraud protection and email campaigns. Every plan has the same features; higher plans have a lower success fee.",
+      "target": "Online stores on Shopify, WooCommerce, BigCommerce, Squarespace or Magento.",
+      "ownership": "No ownership, affiliate or referral relationship with Across the Table.",
+      "testing": "Evaluated from ReferralCandy's public pricing page.",
+      "profile": { "pricingStructure": "Monthly fee plus a success fee on referred new customers' first three orders (10.5% to 0.25%).", "support": "Help center; onboarding and account manager on Enterprise.", "bestFor": "An online store that wants rewards sent automatically." },
+      "limitations": ["Success fee on referred sales, on top of the monthly fee.", "The pricing page does not say whether it works for businesses without an online store.", "Payout providers (PayPal, Venmo, bank) charge their own fees."],
+      "planned": [],
+      "plans": [
+        { "id": "basic", "name": "Basic", "trialDays": 7, "monthly": { "perUnit": { "programs": 39, "revenue": 0.105 } }, "src": "rc-pricing" },
+        { "id": "grow", "name": "Grow", "trialDays": 7, "monthly": { "perUnit": { "programs": 79, "revenue": 0.035 } }, "src": "rc-pricing" },
+        { "id": "scale", "name": "Scale", "trialDays": 7, "monthly": { "perUnit": { "programs": 249, "revenue": 0.015 } }, "src": "rc-pricing" }
+      ],
+      "caps": {
+        "ref_links": { "s": "inc", "src": "rc-pricing" },
+        "flyers": { "s": "nv", "src": "rc-pricing" },
+        "referrer_portal": { "s": "inc", "src": "rc-pricing", "note": "Advocate portal for sharing, rewards and payout settings." },
+        "client_signup": { "s": "nv", "src": "rc-pricing" },
+        "invite_emails": { "s": "inc", "src": "rc-pricing", "note": "Welcome, reminder, reward, payout, progress and win-back emails." },
+        "no_store": { "s": "nv", "src": "rc-pricing", "confirm": "ReferralCandy connects to online stores, or to custom stores by email, JavaScript or API. Ask whether it fits a business with no online checkout." },
+        "stages": { "s": "nv", "src": "rc-pricing" },
+        "reward_tracking": { "s": "inc", "src": "rc-pricing" },
+        "csv_import": { "s": "nv", "src": "rc-pricing" },
+        "csv_export": { "s": "inc", "src": "rc-pricing" },
+        "leaderboard": { "s": "nv", "src": "rc-pricing" },
+        "auto_payout": { "s": "inc", "src": "rc-pricing", "note": "PayPal, Tremendous gift cards, Visa prepaid, store credit." },
+        "coupons": { "s": "inc", "src": "rc-pricing" },
+        "fraud": { "s": "inc", "src": "rc-pricing", "note": "Automatic blocking, suspicious-activity flags and a weekly fraud report." },
+        "ecommerce_integ": { "s": "inc", "src": "rc-pricing" },
+        "crm_integ": { "s": "nv", "src": "rc-pricing", "note": "Email-marketing integrations (Klaviyo, Mailchimp, Omnisend) are listed; CRMs are not." },
+        "zapier": { "s": "inc", "src": "rc-pricing" }
+      }
+    },
+    {
+      "id": "referral-factory", "name": "Referral Factory", "vendor": "Referral Factory", "website": "https://referral-factory.com/",
+      "description": "A no-code referral program builder with native CRM integrations and unlimited campaigns, sold by user capacity.",
+      "target": "B2B and subscription companies that run referrals through a CRM.",
+      "ownership": "No ownership, affiliate or referral relationship with Across the Table.",
+      "testing": "Evaluated from Referral Factory's public pricing page.",
+      "profile": { "pricingStructure": "Monthly by user capacity; yearly billing advertised as 20% off.", "support": "Self-serve on Basic; guided onboarding on Pro.", "bestFor": "A company that wants referrals flowing into HubSpot, Salesforce or Pipedrive." },
+      "limitations": ["Many individual features are not described on the pricing page.", "15-day trial requires a card and converts to paid automatically."],
+      "planned": [],
+      "plans": [
+        { "id": "basic", "name": "Basic", "trialDays": 15, "monthly": { "perUnit": { "programs": 200 } }, "src": "rf-pricing" },
+        { "id": "pro", "name": "Pro", "trialDays": 15, "monthly": { "perUnit": { "programs": 400 } }, "src": "rf-pricing" }
+      ],
+      "caps": {
+        "ref_links": { "s": "inc", "src": "rf-pricing" },
+        "flyers": { "s": "nv", "src": "rf-pricing" },
+        "referrer_portal": { "s": "nv", "src": "rf-pricing" },
+        "client_signup": { "s": "nv", "src": "rf-pricing" },
+        "invite_emails": { "s": "nv", "src": "rf-pricing" },
+        "no_store": { "s": "nv", "src": "rf-pricing" },
+        "stages": { "s": "nv", "src": "rf-pricing", "note": "Automated conversion tracking is mentioned; stages are not described." },
+        "reward_tracking": { "s": "nv", "src": "rf-pricing" },
+        "csv_import": { "s": "nv", "src": "rf-pricing" },
+        "csv_export": { "s": "nv", "src": "rf-pricing" },
+        "leaderboard": { "s": "nv", "src": "rf-pricing" },
+        "auto_payout": { "s": "nv", "src": "rf-pricing", "note": "Cash and gift card rewards and a PayPal payout option are listed; which plan includes automatic payouts is unclear." },
+        "coupons": { "s": "nv", "src": "rf-pricing" },
+        "fraud": { "s": "nv", "src": "rf-pricing" },
+        "ecommerce_integ": { "s": "nv", "src": "rf-pricing", "note": "Stripe is listed; store platforms are not." },
+        "crm_integ": { "s": "inc", "src": "rf-pricing", "note": "HubSpot, Salesforce, Zoho, Pipedrive and Intercom on every plan." },
+        "zapier": { "s": "nv", "src": "rf-pricing" }
+      }
+    },
+    {
+      "id": "referral-rock", "name": "Referral Rock", "vendor": "Referral Rock", "website": "https://referralrock.com/",
+      "description": "Referral program software with a hosted member portal, links, codes and QR sharing, full referral lifecycle tracking and automated emails.",
+      "target": "Growing companies with many customers or partners who refer.",
+      "ownership": "No ownership, affiliate or referral relationship with Across the Table.",
+      "testing": "Evaluated from Referral Rock's public pricing page.",
+      "profile": { "pricingStructure": "One published plan, monthly, no setup fee; yearly billing advertised as 10% off.", "support": "Onboarding and support; 30-day free trial.", "bestFor": "A program with many members that needs a portal, lifecycle tracking and automated emails." },
+      "limitations": ["Only the Operator plan is published; larger plans are quoted.", "Includes 10,000 members; more cost $125 a month per 10,000."],
+      "planned": [],
+      "plans": [ { "id": "operator", "name": "Operator", "trialDays": 30, "monthly": { "perUnit": { "programs": 250 } }, "src": "rr-pricing" } ],
+      "caps": {
+        "ref_links": { "s": "inc", "src": "rr-pricing", "note": "Links, codes and QR sharing." },
+        "flyers": { "s": "nv", "src": "rr-pricing" },
+        "referrer_portal": { "s": "inc", "src": "rr-pricing", "note": "Hosted member portal." },
+        "client_signup": { "s": "nv", "src": "rr-pricing" },
+        "invite_emails": { "s": "inc", "src": "rr-pricing", "note": "Automated invites, reminders and notifications." },
+        "no_store": { "s": "nv", "src": "rr-pricing" },
+        "stages": { "s": "inc", "src": "rr-pricing", "note": "Tracks the full referral lifecycle." },
+        "reward_tracking": { "s": "nv", "src": "rr-pricing" },
+        "csv_import": { "s": "nv", "src": "rr-pricing" },
+        "csv_export": { "s": "inc", "src": "rr-pricing", "confirm": "Data exports are mentioned; confirm the format." },
+        "leaderboard": { "s": "nv", "src": "rr-pricing" },
+        "auto_payout": { "s": "nv", "src": "rr-pricing", "note": "PayPal, Wise and gift cards are listed as reward options; automatic sending is not described." },
+        "coupons": { "s": "nv", "src": "rr-pricing" },
+        "fraud": { "s": "nv", "src": "rr-pricing" },
+        "ecommerce_integ": { "s": "inc", "src": "rr-pricing", "confirm": "E-commerce platforms are listed among integrations; confirm yours is supported." },
+        "crm_integ": { "s": "nv", "src": "rr-pricing" },
+        "zapier": { "s": "nv", "src": "rr-pricing" }
+      }
+    }
+  ],
+  "notices": [
+    { "id": "fees", "when": { "unit": "revenue", "min": 5000 }, "text": "At this level of referred sales, success fees add up. Compare the plans in the cost calculator: a higher monthly plan with a lower fee can cost less overall." },
+    { "id": "local", "when": { "answer": "kind", "in": ["local"], "notCap": "no_store" }, "text": "You sell in person or by appointment. If clients don't check out online, mark \"Works without an online store\" as Essential — many referral tools are built around an online checkout." }
+  ],
+  "examples": [
+    { "id": "A", "label": "Salon with neighbors sending clients", "answers": { "kind": "local", "referrers": "both", "units": { "programs": 1, "revenue": 1500 }, "caps": { "ref_links": "E", "flyers": "E", "referrer_portal": "E", "stages": "E", "reward_tracking": "E", "no_store": "E" }, "priorities": ["affordability", "easy"] } },
+    { "id": "B", "label": "Shopify store wanting automatic rewards", "answers": { "kind": "store", "referrers": "customers", "units": { "programs": 1, "revenue": 4000 }, "caps": { "ecommerce_integ": "E", "auto_payout": "E", "coupons": "E", "fraud": "P" }, "priorities": ["automation"] } },
+    { "id": "C", "label": "B2B company on HubSpot", "answers": { "kind": "b2b", "referrers": "partners", "units": { "programs": 1, "revenue": 20000 }, "caps": { "crm_integ": "E", "ref_links": "E" }, "priorities": ["integrations"] } },
+    { "id": "D", "label": "Growing program needing a portal and exports", "answers": { "kind": "mix", "referrers": "customers", "units": { "programs": 1, "revenue": 10000 }, "caps": { "referrer_portal": "E", "stages": "E", "invite_emails": "E", "csv_export": "E", "ecommerce_integ": "E" }, "priorities": ["tracking"] } }
+  ]
+}

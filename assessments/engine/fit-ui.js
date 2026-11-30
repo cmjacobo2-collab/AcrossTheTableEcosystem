@@ -368,7 +368,7 @@
   }
 
   /* ---------- summary and report ---------- */
-  function unitsText() { return (cfg.units || []).map(function (u) { var v = A.units[u.id]; return v + ' ' + (v === 1 ? u.one : u.many); }).join(', '); }
+  function unitsText() { return (cfg.units || []).map(function (u) { var v = A.units[u.id]; return u.money ? money(v) + ' ' + u.many : v + ' ' + (v === 1 ? u.one : u.many); }).join(', '); }
   function renderSummary() {
     var el = slot('summary'); if (!el) return;
     el.innerHTML = '<dl class="as-kv as-sumkv"><div><dt>Your size</dt><dd>' + esc(unitsText()) + '</dd></div>' +

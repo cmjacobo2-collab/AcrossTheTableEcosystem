@@ -101,6 +101,7 @@ _assessments/test/fit.test.js      checks every fit assessment automatically
 |---|---|
 | assessments/digital-business-card-comparison/ | Business Connect |
 | assessments/business-credit-building-comparison/ | CreditHoy |
+| assessments/referral-program-software-comparison/ | Refer & Earn |
 
 How it differs from the HR engine:
 
