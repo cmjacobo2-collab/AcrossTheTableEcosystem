@@ -3,10 +3,10 @@
   "name": "JuntosHR",
   "currency": "USD",
   "version": "2027-1",
-  "status": "proposed",
-  "statusNote": "Proposed pricing awaiting founder approval. While status is \"proposed\", the website, the HR Software Assessment and the JuntosHR app keep using today's live price. Change status to \"active\" (and fill in the Stan links) to switch everything at once.",
-  "effectiveDate": null,
-  "approvedBy": null,
+  "status": "active",
+  "statusNote": "Approved and active. Checkout buttons appear for each plan as soon as its Stan link is filled in below.",
+  "effectiveDate": "2026-11-29",
+  "approvedBy": "Connie Ramirez, founder (approved November 29, 2026)",
   "trial": {
     "days": 14,
     "paymentMethodRequired": true,
@@ -23,7 +23,7 @@
       "includedLocations": 1,
       "monthly": 29.99,
       "annual": 299.9,
-      "status": "proposed",
+      "status": "active",
       "trialEligible": true,
       "profile": "Entrepreneurs hiring their first employees and small businesses setting up workforce processes.",
       "stanMonthlyUrl": "",
@@ -39,7 +39,7 @@
       "includedLocations": 2,
       "monthly": 49.99,
       "annual": 499.9,
-      "status": "proposed",
+      "status": "active",
       "trialEligible": true,
       "profile": "Established small businesses that need structured employee administration and workforce visibility.",
       "stanMonthlyUrl": "",
@@ -55,7 +55,7 @@
       "includedLocations": 3,
       "monthly": 79.99,
       "annual": 799.9,
-      "status": "proposed",
+      "status": "active",
       "trialEligible": true,
       "profile": "Growing businesses managing larger teams and several locations.",
       "stanMonthlyUrl": "",
@@ -71,7 +71,7 @@
       "includedLocations": 5,
       "monthly": 129.99,
       "annual": 1299.9,
-      "status": "proposed",
+      "status": "active",
       "trialEligible": true,
       "profile": "Businesses preparing to scale their workforce and expand operations.",
       "stanMonthlyUrl": "",
@@ -87,7 +87,7 @@
       "includedLocations": 10,
       "monthly": 249.99,
       "annual": 2499.9,
-      "status": "proposed",
+      "status": "active",
       "trialEligible": true,
       "profile": "Larger businesses managing multiple locations, departments and workforce requirements.",
       "stanMonthlyUrl": "",
@@ -104,7 +104,7 @@
       "monthly": null,
       "annual": null,
       "quote": true,
-      "status": "proposed",
+      "status": "active",
       "trialEligible": false,
       "profile": "More than 250 employees or specialized requirements. Priced by quote.",
       "quoteUrl": "mailto:info@acrossthetable.biz?subject=JuntosHR%20Enterprise%20quote"
@@ -113,9 +113,11 @@
   "additionalLocation": {
     "monthly": 14.99,
     "annual": 149.9,
-    "status": "proposed",
+    "status": "active",
     "stanMonthlyUrl": "",
-    "stanAnnualUrl": ""
+    "stanAnnualUrl": "",
+    "stanProductMonthly": "JuntosHR Extra Location (Monthly)",
+    "stanProductAnnual": "JuntosHR Extra Location (Annual)"
   },
   "services": [
     {
@@ -130,14 +132,14 @@
       "name": "Guided implementation",
       "price": "$149 one-time",
       "kind": "one-time",
-      "status": "proposed"
+      "status": "active"
     },
     {
       "id": "migration",
       "name": "Employee data migration",
       "price": "Starting at $199",
       "kind": "one-time",
-      "status": "proposed",
+      "status": "active",
       "quote": true
     },
     {
@@ -145,21 +147,21 @@
       "name": "Personalized administrator training",
       "price": "$99 per session",
       "kind": "one-time",
-      "status": "proposed"
+      "status": "active"
     },
     {
       "id": "location",
       "name": "Additional business location",
       "price": "$14.99/month",
       "kind": "recurring add-on",
-      "status": "proposed"
+      "status": "active"
     },
     {
       "id": "workflow",
       "name": "Custom workflow configuration",
       "price": "Starting at $249",
       "kind": "one-time",
-      "status": "proposed",
+      "status": "active",
       "quote": true
     },
     {
@@ -167,14 +169,14 @@
       "name": "HR business systems consulting",
       "price": "$125/hour",
       "kind": "consulting",
-      "status": "proposed"
+      "status": "active"
     },
     {
       "id": "integration",
       "name": "Custom integrations",
       "price": "Custom quote",
       "kind": "consulting",
-      "status": "proposed",
+      "status": "active",
       "quote": true
     }
   ],
@@ -183,67 +185,19 @@
       "id": "monthly-2026",
       "name": "JuntosHR Subscription (Monthly)",
       "monthly": 24.99,
-      "status": "live",
-      "note": "Current Stan checkout. Existing subscribers keep this price until an approved transition policy."
-    },
-    {
-      "id": "annual-2026",
-      "name": "Annual",
-      "annual": 239.99,
-      "status": "listed-no-checkout"
-    },
-    {
-      "id": "lifetime-2026",
-      "name": "One-time (lifetime)",
-      "price": 1249.95,
-      "status": "listed-no-checkout",
-      "note": "Proposed: stop selling to new customers; honor any existing purchases."
+      "status": "retiring",
+      "note": "Existing subscribers keep this price for one company. Not offered to new customers once the new plans are on Stan."
     }
   ],
   "companyRule": "Each separate company has its own subscription, sized on its own active employees and locations. Separate companies are never added together. More locations of the same company go inside that company’s subscription.",
   "partnerProgram": {
-    "status": "proposed",
-    "appliesTo": "Monthly base subscriptions only, for companies an approved consulting firm pays for on a consolidated basis.",
-    "excludes": [
-      "Free trials",
-      "Cancelled, suspended or unpaid subscriptions",
-      "Duplicate companies",
-      "Companies billed on their own",
-      "Annual subscriptions",
-      "Additional locations",
-      "Implementation, migration, training, custom integrations and consulting services",
-      "Taxes",
-      "Enterprise quotes"
-    ],
-    "stacking": "Not combined with the annual discount or other promotions unless Across the Table approves it.",
-    "tiers": [
-      {
-        "minCompanies": 1,
-        "maxCompanies": 2,
-        "discountPercent": 0
-      },
-      {
-        "minCompanies": 3,
-        "maxCompanies": 5,
-        "discountPercent": 5
-      },
-      {
-        "minCompanies": 6,
-        "maxCompanies": 10,
-        "discountPercent": 10
-      },
-      {
-        "minCompanies": 11,
-        "maxCompanies": 20,
-        "discountPercent": 15
-      },
-      {
-        "minCompanies": 21,
-        "maxCompanies": null,
-        "discountPercent": null,
-        "negotiated": true
-      }
-    ]
+    "status": "none",
+    "note": "No partner discounts. Consultants and firms managing many client companies call for a quote.",
+    "contact": {
+      "phone": "480-582-4716",
+      "email": "info@acrossthetable.biz"
+    },
+    "tiers": []
   },
   "roundingPolicy": "All amounts are worked in whole cents. A partner discount is worked out per company (monthly base × percentage, rounded half up to the cent) and the invoice discount is the sum of those, so company lines always add up to the total.",
   "examples": [
@@ -302,9 +256,18 @@
       "consultantPays": true,
       "expect": {
         "baseCents": 23997,
-        "discountCents": 1200,
-        "totalCents": 22797
+        "discountCents": 0,
+        "totalCents": 23997
       }
     }
-  ]
+  ],
+  "lifetime": {
+    "name": "Lifetime",
+    "price": 1249.95,
+    "coverage": "One company, for as long as JuntosHR is offered. No renewals. Not shared across companies.",
+    "status": "active",
+    "stanProduct": "JuntosHR Lifetime (One-time)",
+    "stanUrl": ""
+  },
+  "billingNote": "Each company is its own Stan subscription. There are no combined invoices."
 }

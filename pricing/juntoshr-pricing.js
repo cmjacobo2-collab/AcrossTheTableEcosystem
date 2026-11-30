@@ -103,14 +103,12 @@
           '<div><span>Monthly cost</span><b>' + money(p.monthlyCents) + '</b></div>' +
           '<div><span>Yearly cost</span><b>' + money(p.annualCents) + '</b></div>' +
           '<div><span>Extra locations</span><b>' + money(p.locationCents) + '</b></div>' +
-          (st.mode === 'consultant' ? '<div><span>Partner discount' + (p.pct ? ' (' + p.pct + '%)' : '') + '</span><b>' + (p.negotiated ? 'Negotiated' : '−' + money(p.discountCents)) + '</b></div>' : '') +
+          (st.mode === 'consultant' && p.discountCents ? '<div><span>Partner discount (' + p.pct + '%)</span><b>−' + money(p.discountCents) + '</b></div>' : '') +
           '<div><span>Per company / month</span><b>' + (p.perCompanyCents == null ? '—' : money(p.perCompanyCents)) + '</b></div>' +
           '<div><span>Per employee / month</span><b>' + (p.perEmployeeCents == null ? '—' : money(p.perEmployeeCents)) + '</b></div>' +
         '</div>' +
         (p.quotes ? '<p class="jc-note"><b>' + p.quotes + ' compan' + (p.quotes > 1 ? 'ies need' : 'y needs') + ' an Enterprise quote</b> and ' + (p.quotes > 1 ? 'are' : 'is') + ' not included above. Email info@acrossthetable.biz.</p>' : '') +
-        (st.mode === 'consultant' ? '<p class="jc-note">Partner discounts are ' + (cfg.partnerProgram.status === 'active' ? '' : '<b>proposed</b> and ') + 'for approved consulting firms: ' +
-          cfg.partnerProgram.tiers.map(function (t) { return t.negotiated ? t.minCompanies + '+ companies negotiated' : t.minCompanies + '–' + t.maxCompanies + ': ' + t.discountPercent + '%'; }).join(' · ') +
-          '. They count only monthly base subscriptions your firm pays for — not yearly plans, extra locations, services, taxes or Enterprise quotes. Your firm doesn’t need its own subscription to manage clients (only for its own employees).</p>' : '') +
+        (st.mode === 'consultant' ? '<p class="jc-note">Managing HR for many client companies? <b>Call ' + esc((cfg.partnerProgram && cfg.partnerProgram.contact && cfg.partnerProgram.contact.phone) || '480-582-4716') + '</b> or email ' + esc((cfg.partnerProgram && cfg.partnerProgram.contact && cfg.partnerProgram.contact.email) || 'info@acrossthetable.biz') + ' for a quote. Each client company is its own subscription; your firm doesn’t need one to manage clients (only for its own employees).</p>' : '') +
         '<p class="jc-note">' + (proposed ? 'These are <b>proposed</b> prices for planning and are not on sale yet. ' : '') + 'Prices before tax. Stan shows the exact amount at checkout.</p>';
       el.querySelectorAll('input[data-k], select[data-k]').forEach(function (inp) {
         inp.addEventListener(inp.tagName === 'SELECT' ? 'change' : 'input', function () {
