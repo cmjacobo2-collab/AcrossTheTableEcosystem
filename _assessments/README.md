@@ -103,6 +103,7 @@ _assessments/test/fit.test.js      checks every fit assessment automatically
 | assessments/business-credit-building-comparison/ | CreditHoy |
 | assessments/referral-program-software-comparison/ | Refer & Earn |
 | assessments/restaurant-qr-menu-comparison/ | TableTap |
+| assessments/startup-planning-tools-comparison/ | StartWise |
 
 How it differs from the HR engine:
 

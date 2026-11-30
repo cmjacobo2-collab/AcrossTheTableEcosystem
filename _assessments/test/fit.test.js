@@ -17,7 +17,8 @@ const EXPECT = {
   'digital-business-card-comparison': { A: 'business-connect', B: 'blinq', C: 'hihello', D: 'blinq' },
   'business-credit-building-comparison': { A: 'credithoy', B: 'nav', C: 'creditstrong', D: 'dnb' },
   'referral-program-software-comparison': { A: 'refer-and-earn', B: 'referralcandy', C: 'referral-factory', D: 'referral-rock' },
-  'restaurant-qr-menu-comparison': { A: 'tabletap', B: 'menutiger', C: 'popmenu' }
+  'restaurant-qr-menu-comparison': { A: 'tabletap', B: 'menutiger', C: 'popmenu' },
+  'startup-planning-tools-comparison': { A: 'startwise', B: 'upmetrics', C: 'liveplan', D: 'score' }
 };
 
 test('at least one fit assessment exists', () => { assert.ok(configs.length >= 1); });
@@ -25,7 +26,8 @@ test('at least one fit assessment exists', () => { assert.ok(configs.length >= 1
 test('the fit engine never names a product (neutrality)', () => {
   const src = fs.readFileSync(path.join(ROOT, 'engine/fit-core.js'), 'utf8').toLowerCase();
   for (const { cfg } of configs) for (const p of cfg.products) {
-    assert.ok(!src.includes(p.id.toLowerCase()), 'fit-core.js mentions ' + p.id);
+    // ids that are also ordinary code words (the engine has a score() function) are checked by name only
+    if (!['score'].includes(p.id)) assert.ok(!src.includes(p.id.toLowerCase()), 'fit-core.js mentions ' + p.id);
     assert.ok(!src.includes(p.name.toLowerCase()), 'fit-core.js mentions ' + p.name);
   }
   // the only mention of ownership is the data check that the disclosure exists
