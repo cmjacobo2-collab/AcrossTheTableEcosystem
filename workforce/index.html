@@ -52,9 +52,20 @@
 .wf-next{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .wf-next>div{border:1px solid rgba(8,58,102,.2);border-radius:12px;padding:.9rem 1rem;background:#fff}
 .wf-next h3{margin:0 0 .3rem;font-size:1.05rem}
+.wf-email{background:#F5F5F2;border-radius:12px;padding:1rem 1.1rem}
+.wf-email .wf-form{margin:.6rem 0}
+.wf-email input[type=email],.wf-email input[type=tel]{font:inherit}
+.wf-tick{display:flex;gap:8px;align-items:flex-start;margin:.5rem 0;font-size:.95rem;line-height:1.45}
+.wf-tick input{margin-top:.25rem;width:18px;height:18px;flex:none}
+.wf-tick small{opacity:.8}
+.wf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.wf-email-sum{margin:0 0 .3rem}
+.wf-email-msg{margin:.3rem 0;font-weight:600}
+.wf-email-msg.ok{color:#0f6b4a}.wf-email-msg.bad{color:#a8323e}
+.wf-talk{margin:.8rem 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 details{border-bottom:1px solid rgba(8,58,102,.15);padding:.7rem 0}
 summary{cursor:pointer;font-weight:600}
-@media print{.topbar,footer,.site-footer,.wf-jump,.wf-actions,[data-print-all],.btn{display:none!important}
+@media print{.topbar,footer,.site-footer,.wf-jump,.wf-actions,#email-results,[data-print-all],.btn{display:none!important}
   body.wf-print-one .wf-sec:not(.wf-printing),body.wf-print-one .as-hero,body.wf-print-one .wf-note{display:none!important}
   .wf-sec{break-inside:avoid-page}.wf-out{background:none;border:1px solid #ccc}}
 </style>
@@ -103,13 +114,13 @@ summary{cursor:pointer;font-weight:600}
   <header class="as-hero">
     <p class="ka-kicker">Free forever · JuntosHR Learn</p>
     <h1>Workforce Learning Center</h1>
-    <p class="ka-dek">Find out whether you’re ready to hire, what an employee really costs, and how many people you need — before you spend a dollar. No sign-up, no credit card, no time limit. Your numbers stay on your device.</p>
+    <p class="ka-dek">Find out whether you’re ready to hire, what an employee really costs, and how many people you need — before you spend a dollar. No sign-up, no credit card, no time limit. Your numbers stay on your device unless you choose to email them to yourself.</p>
   </header>
 
   <nav class="wf-jump" aria-label="On this page">
     <a href="#readiness">Readiness</a><a href="#cost">Employee cost</a><a href="#firstyear">First-year investment</a><a href="#burden">Burden rate</a>
     <a href="#afford">Affordability</a><a href="#staffing">Staffing</a><a href="#turnover">Turnover cost</a><a href="#retention">Retention ROI</a>
-    <a href="#software">HR software</a><a href="#resources">Checklists &amp; templates</a><a href="#terms">Terms explained</a><a href="#next">What next</a>
+    <a href="#software">HR software</a><a href="#resources">Checklists &amp; templates</a><a href="#terms">Terms explained</a><a href="#email-results">Email my results</a><a href="#next">What next</a>
   </nav>
 
   <p class="wf-note"><b>Straight talk:</b> Across the Table makes JuntosHR. These free tools may tell you you’re not ready to hire yet, or that you don’t need HR software at all — and that’s a good answer. Results are estimates to help you think, not financial, legal or tax advice. <button type="button" class="wf-link" data-print-all>Print your free Mini-Workbook</button></p>
@@ -226,6 +237,29 @@ summary{cursor:pointer;font-weight:600}
       <dt>ROI (return on investment)</dt><dd>(What you gain − what you spend) ÷ what you spend, as a percent.</dd>
       <dt>Labor billing rate</dt><dd>What to charge per hour for someone’s work to cover their cost and keep your target margin. It’s not your full selling price.</dd>
     </dl>
+  </section>
+
+  <section id="email-results" class="wf-sec" aria-labelledby="h-email">
+    <h2 id="h-email">Email me my results</h2>
+    <p>Want to keep your numbers? We’ll email you every result you’ve worked out on this page. Optional — the tools work the same either way.</p>
+    <div class="wf-email" id="wf-email">
+      <p class="wf-email-sum" aria-live="polite"></p>
+      <form novalidate>
+        <div class="wf-form">
+          <label>Your email<span class="wf-in"><input name="email" type="email" inputmode="email" autocomplete="email" required maxlength="200"></span></label>
+          <label>First name <small>optional</small><span class="wf-in"><input name="name" autocomplete="given-name" maxlength="120"></span></label>
+          <label>Business name <small>optional</small><span class="wf-in"><input name="business" autocomplete="organization" maxlength="160"></span></label>
+        </div>
+        <label class="wf-hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="wf-tick"><input type="checkbox" name="newsletter"> Also send me <b>The Scaling Edge</b>, Connie’s free Monday newsletter. <small>(Run by Substack — your email will include a button to finish joining.)</small></label>
+        <label class="wf-tick"><input type="checkbox" name="call"> I’d like Connie to contact me about my results.</label>
+        <div class="wf-form" data-phone hidden><label>Phone <small>optional — or she’ll email you</small><span class="wf-in"><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30"></span></label></div>
+        <p><button type="submit" class="btn btn-primary">Email me my results</button></p>
+        <p class="wf-email-msg" role="status" aria-live="polite"></p>
+        <p class="wf-small">We’ll send your results once, plus anything you ticked above — nothing else. Your request is kept in our records so Connie can follow up if you asked; email <a href="mailto:info@acrossthetable.biz">info@acrossthetable.biz</a> to have it deleted. See our <a href="/legal/privacy.html">privacy policy</a>.</p>
+      </form>
+      <p class="wf-talk"><b>Rather just talk?</b> <a class="btn btn-secondary" href="mailto:info@acrossthetable.biz?subject=My%20workforce%20results">Email Connie</a> <a class="btn btn-secondary" href="tel:+14805824716">Call 480-582-4716</a></p>
+    </div>
   </section>
 
   <section id="next" class="wf-sec" aria-labelledby="h-next">
