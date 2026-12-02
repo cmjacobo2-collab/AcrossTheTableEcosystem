@@ -114,7 +114,7 @@
       "name": "JuntosHR",
       "kind": "App subscription",
       "status": "Available",
-      "blurb": "Hiring, onboarding, scheduling, and payroll prep for teams without an HR department.",
+      "blurb": "HR Management + Workforce Intelligence. Hiring, onboarding, scheduling, time tracking and payroll prep for teams without an HR department.",
       "feats": [
         "Hiring and applicant tracking",
         "Onboarding checklists",
@@ -126,37 +126,34 @@
         {
           "key": "trial",
           "label": "Free trial",
-          "sub": "14 days free, then $24.99/month",
+          "sub": "14 days free, then JuntosHR Basic from $24.99/month",
           "price": "$0.00",
-          "per": "then $24.99/mo",
+          "per": "then from $24.99/mo",
           "amount": 0
         },
         {
           "key": "monthly",
-          "label": "Monthly",
-          "sub": "Billed every month, cancel anytime",
+          "label": "Basic — Monthly",
+          "sub": "From $24.99 for up to 10 employees. Priced by employee count; cancel anytime",
           "price": "$24.99",
           "per": "per month",
-          "amount": 24.99,
-          "was": 49.99
+          "amount": 24.99
         },
         {
           "key": "annual",
-          "label": "Annual",
-          "sub": "Billed yearly — save 19%",
-          "price": "$239.99",
+          "label": "Basic — Annual",
+          "sub": "Billed yearly — two months free",
+          "price": "$249.90",
           "per": "per year",
-          "amount": 239.99,
-          "was": 599.99
+          "amount": 249.9
         },
         {
           "key": "onetime",
           "label": "One-time purchase",
-          "sub": "Pay once, keep lifetime access",
+          "sub": "Pay once. Covers one company",
           "price": "$1,249.95",
           "per": "one time",
-          "amount": 1249.95,
-          "was": 1599.99
+          "amount": 1249.95
         }
       ],
       "links": {

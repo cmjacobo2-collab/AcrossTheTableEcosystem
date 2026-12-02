@@ -2,11 +2,11 @@
   "product": "juntoshr",
   "name": "JuntosHR",
   "currency": "USD",
-  "version": "2027-1",
+  "version": "2027-2",
   "status": "active",
-  "statusNote": "Approved and active. Checkout buttons appear for each plan as soon as its Stan link is filled in below.",
-  "effectiveDate": "2026-11-29",
-  "approvedBy": "Connie Ramirez, founder (approved November 29, 2026)",
+  "statusNote": "2027-2 adds JuntosHR Basic and JuntosHR Pro and sets Basic Starter to $24.99. Goes live when this change is merged. Checkout buttons appear for each plan once its Stan link is filled in below. Pro stays \"planned\" (shown, never sold) until its tools exist.",
+  "effectiveDate": "on merge (founder approval)",
+  "approvedBy": "Connie Ramirez, founder: Basic/Pro structure and $24.99 Starter (December 1, 2026). 2027-1 approved November 29, 2026.",
   "trial": {
     "days": 14,
     "paymentMethodRequired": true,
@@ -21,15 +21,25 @@
       "minEmployees": 1,
       "maxEmployees": 10,
       "includedLocations": 1,
-      "monthly": 29.99,
-      "annual": 299.9,
+      "monthly": 24.99,
+      "annual": 249.9,
       "status": "active",
       "trialEligible": true,
       "profile": "Entrepreneurs hiring their first employees and small businesses setting up workforce processes.",
       "stanMonthlyUrl": "",
       "stanAnnualUrl": "",
-      "stanProductMonthly": "JuntosHR Starter (Monthly)",
-      "stanProductAnnual": "JuntosHR Starter (Annual)"
+      "stanProductMonthly": "JuntosHR Basic Starter (Monthly)",
+      "stanProductAnnual": "JuntosHR Basic Starter (Annual)",
+      "pro": {
+        "monthly": 129.99,
+        "annual": 1299.9,
+        "upgradeDifferenceMonthly": 105.0,
+        "upgradeDifferenceAnnual": 1050.0,
+        "stanMonthlyUrl": "",
+        "stanAnnualUrl": "",
+        "stanProductMonthly": "JuntosHR Pro Starter (Monthly)",
+        "stanProductAnnual": "JuntosHR Pro Starter (Annual)"
+      }
     },
     {
       "id": "essential",
@@ -44,8 +54,18 @@
       "profile": "Established small businesses that need structured employee administration and workforce visibility.",
       "stanMonthlyUrl": "",
       "stanAnnualUrl": "",
-      "stanProductMonthly": "JuntosHR Essential (Monthly)",
-      "stanProductAnnual": "JuntosHR Essential (Annual)"
+      "stanProductMonthly": "JuntosHR Basic Essential (Monthly)",
+      "stanProductAnnual": "JuntosHR Basic Essential (Annual)",
+      "pro": {
+        "monthly": 199.99,
+        "annual": 1999.9,
+        "upgradeDifferenceMonthly": 150.0,
+        "upgradeDifferenceAnnual": 1500.0,
+        "stanMonthlyUrl": "",
+        "stanAnnualUrl": "",
+        "stanProductMonthly": "JuntosHR Pro Essential (Monthly)",
+        "stanProductAnnual": "JuntosHR Pro Essential (Annual)"
+      }
     },
     {
       "id": "professional",
@@ -60,8 +80,18 @@
       "profile": "Growing businesses managing larger teams and several locations.",
       "stanMonthlyUrl": "",
       "stanAnnualUrl": "",
-      "stanProductMonthly": "JuntosHR Professional (Monthly)",
-      "stanProductAnnual": "JuntosHR Professional (Annual)"
+      "stanProductMonthly": "JuntosHR Basic Professional (Monthly)",
+      "stanProductAnnual": "JuntosHR Basic Professional (Annual)",
+      "pro": {
+        "monthly": 299.99,
+        "annual": 2999.9,
+        "upgradeDifferenceMonthly": 220.0,
+        "upgradeDifferenceAnnual": 2200.0,
+        "stanMonthlyUrl": "",
+        "stanAnnualUrl": "",
+        "stanProductMonthly": "JuntosHR Pro Professional (Monthly)",
+        "stanProductAnnual": "JuntosHR Pro Professional (Annual)"
+      }
     },
     {
       "id": "growth",
@@ -76,8 +106,18 @@
       "profile": "Businesses preparing to scale their workforce and expand operations.",
       "stanMonthlyUrl": "",
       "stanAnnualUrl": "",
-      "stanProductMonthly": "JuntosHR Growth (Monthly)",
-      "stanProductAnnual": "JuntosHR Growth (Annual)"
+      "stanProductMonthly": "JuntosHR Basic Growth (Monthly)",
+      "stanProductAnnual": "JuntosHR Basic Growth (Annual)",
+      "pro": {
+        "monthly": 499.99,
+        "annual": 4999.9,
+        "upgradeDifferenceMonthly": 370.0,
+        "upgradeDifferenceAnnual": 3700.0,
+        "stanMonthlyUrl": "",
+        "stanAnnualUrl": "",
+        "stanProductMonthly": "JuntosHR Pro Growth (Monthly)",
+        "stanProductAnnual": "JuntosHR Pro Growth (Annual)"
+      }
     },
     {
       "id": "business",
@@ -92,8 +132,18 @@
       "profile": "Larger businesses managing multiple locations, departments and workforce requirements.",
       "stanMonthlyUrl": "",
       "stanAnnualUrl": "",
-      "stanProductMonthly": "JuntosHR Business (Monthly)",
-      "stanProductAnnual": "JuntosHR Business (Annual)"
+      "stanProductMonthly": "JuntosHR Basic Business (Monthly)",
+      "stanProductAnnual": "JuntosHR Basic Business (Annual)",
+      "pro": {
+        "monthly": 899.99,
+        "annual": 8999.9,
+        "upgradeDifferenceMonthly": 650.0,
+        "upgradeDifferenceAnnual": 6500.0,
+        "stanMonthlyUrl": "",
+        "stanAnnualUrl": "",
+        "stanProductMonthly": "JuntosHR Pro Business (Monthly)",
+        "stanProductAnnual": "JuntosHR Pro Business (Annual)"
+      }
     },
     {
       "id": "enterprise",
@@ -107,7 +157,12 @@
       "status": "active",
       "trialEligible": false,
       "profile": "More than 250 employees or specialized requirements. Priced by quote.",
-      "quoteUrl": "mailto:info@acrossthetable.biz?subject=JuntosHR%20Enterprise%20quote"
+      "quoteUrl": "mailto:info@acrossthetable.biz?subject=JuntosHR%20Enterprise%20quote",
+      "pro": {
+        "monthly": null,
+        "annual": null,
+        "quote": true
+      }
     }
   ],
   "additionalLocation": {
@@ -216,8 +271,8 @@
       "frequency": "monthly",
       "consultantPays": false,
       "expect": {
-        "monthlyCents": 10998,
-        "annualCents": 109980,
+        "monthlyCents": 10498,
+        "annualCents": 104980,
         "discountCents": 0
       }
     },
@@ -255,9 +310,25 @@
       "frequency": "monthly",
       "consultantPays": true,
       "expect": {
-        "baseCents": 23997,
+        "baseCents": 23497,
         "discountCents": 0,
-        "totalCents": 23997
+        "totalCents": 23497
+      }
+    },
+    {
+      "id": "pro-twenty-five",
+      "product": "pro",
+      "companies": [
+        {
+          "employees": 25,
+          "locations": 1
+        }
+      ],
+      "frequency": "monthly",
+      "expect": {
+        "proMonthlyCents": 19999,
+        "basicMonthlyCents": 4999,
+        "upgradeDifferenceCents": 15000
       }
     }
   ],
@@ -269,5 +340,39 @@
     "stanProduct": "JuntosHR Lifetime (One-time)",
     "stanUrl": ""
   },
-  "billingNote": "Each company is its own Stan subscription. There are no combined invoices."
+  "billingNote": "Each company is its own Stan subscription. There are no combined invoices.",
+  "products": {
+    "basic": {
+      "name": "JuntosHR Basic",
+      "tagline": "Manage",
+      "status": "active",
+      "summary": "Hire, onboard and manage employees through professional HR management tools."
+    },
+    "pro": {
+      "name": "JuntosHR Pro",
+      "tagline": "Strategize & Scale",
+      "status": "planned",
+      "includesBasic": true,
+      "summary": "Financially evaluate, develop, manage and strategically scale a workforce through advanced financial intelligence, interactive workbooks and AI-assisted business consulting.",
+      "note": "Pro includes everything in Basic. A company pays for Basic or Pro, never both. Switch status to \"active\" only once the Pro tools are live."
+    },
+    "free": {
+      "name": "JuntosHR Free",
+      "tagline": "Learn",
+      "status": "active",
+      "summary": "Free workforce assessments, calculators, mini-workbook and articles. No sign-up needed to see results."
+    }
+  },
+  "positioning": {
+    "category": "HR Management + Workforce Intelligence",
+    "tagline": "Don't just hire employees. Build a workforce that builds your business.",
+    "consultantPartner": "Manage and strategically support multiple client companies through one authorized workspace (no partner discounts)."
+  },
+  "stanNaming": "Stan product names must be exactly \"JuntosHR Basic <Tier> (Monthly|Annual)\" or \"JuntosHR Pro <Tier> (Monthly|Annual)\". Older \"JuntosHR <Tier> (...)\" names still count as Basic.",
+  "aiUsage": {
+    "appliesTo": "pro",
+    "monthlyAllowance": null,
+    "status": "to be set after measuring real provider cost",
+    "overageCharging": "never automatic; extra usage only with the customer’s approval"
+  }
 }

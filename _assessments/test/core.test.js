@@ -328,9 +328,42 @@ test('No partner discounts, however many companies a consultant pays for', () =>
 });
 test('Enterprise is a quote, never zero', () => {
   const p = JP.portfolio(pricing, [{ employees: 300 }, { employees: 5 }]);
-  assert.equal(p.quotes, 1); assert.equal(p.lines[0].netCents, null); assert.equal(p.totalCents, 2999);
+  assert.equal(p.quotes, 1); assert.equal(p.lines[0].netCents, null); assert.equal(p.totalCents, 2499);
   assert.equal(JP.partnerRate(pricing, 21), 0);
 });
 test('Hiring your first employee: 0 employees fits Starter', () => {
   assert.equal(JP.tierFor(pricing, 0).id, 'starter');
+});
+
+/* ---------- JuntosHR Basic and Pro (pricing 2027-2) ---------- */
+test('Basic $24.99–$249.99 and Pro $129.99–$899.99 by employee count; annual is 10x monthly', () => {
+  const basic = [24.99, 49.99, 79.99, 129.99, 249.99], pro = [129.99, 199.99, 299.99, 499.99, 899.99], diff = [105, 150, 220, 370, 650];
+  const paid = pricing.tiers.filter((t) => t.monthly != null);
+  paid.forEach((t, i) => {
+    assert.equal(t.monthly, basic[i], t.id); assert.equal(t.pro.monthly, pro[i], t.id);
+    assert.ok(Math.abs(t.pro.annual - t.pro.monthly * 10) < 0.001, t.id + ' pro annual');
+    assert.equal(Math.round((t.pro.monthly - t.monthly) * 100), diff[i] * 100, t.id + ' upgrade difference');
+    assert.equal(Math.round(t.pro.upgradeDifferenceMonthly * 100), diff[i] * 100);
+  });
+  const ent = pricing.tiers.find((t) => t.id === 'enterprise');
+  assert.equal(ent.pro.quote, true, '251+ is a quote for Pro too');
+});
+test('Pro is shown but not on sale until its tools exist; no partner discounts', () => {
+  assert.equal(pricing.products.pro.status, 'planned');
+  assert.equal(pricing.products.pro.includesBasic, true);
+  assert.equal(pricing.partnerProgram.status, 'none');
+});
+test('Stan names say Basic or Pro and are unique', () => {
+  const names = [];
+  pricing.tiers.filter((t) => t.monthly != null).forEach((t) => {
+    names.push(t.stanProductMonthly, t.stanProductAnnual, t.pro.stanProductMonthly, t.pro.stanProductAnnual);
+    assert.match(t.stanProductMonthly, /^JuntosHR Basic \w+ \(Monthly\)$/);
+    assert.match(t.pro.stanProductAnnual, /^JuntosHR Pro \w+ \(Annual\)$/);
+  });
+  assert.equal(new Set(names).size, 20);
+});
+test('The assessment still prices JuntosHR at Basic (Pro is not counted while planned)', () => {
+  const act = C.applyPricing(cfg, pricing);
+  const j = act.products.find((p) => p.id === 'juntoshr');
+  assert.equal(j.plans[0].monthly.base, 24.99);
 });
