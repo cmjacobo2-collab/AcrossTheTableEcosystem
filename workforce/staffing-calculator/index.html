@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Staffing Calculator: how many employees do I need? | Across the Table</title>
+<link rel="canonical" href="https://acrossthetable.biz/workforce/staffing-calculator/">
+<meta name="description" content="Free staffing calculator for small businesses: turn your weekly workload into the number of full-time employees (FTE) you need. No sign-up.">
+<meta name="theme-color" content="#07111F">
+<link rel="icon" href="/assets/footer-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Schibsted+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/knowledge-articles/articles.css">
+<link rel="stylesheet" href="/assessments/assessments.css">
+<style>
+.ka-paper h2,.ka-paper h3{color:#083A66}
+.wf-crumbs{font-size:.85rem;margin:0 0 .6rem;color:#5A5A50}.wf-crumbs a{color:#137B8A}
+.wf-jump{display:flex;flex-wrap:wrap;gap:6px;margin:1rem 0 1.4rem}
+.wf-jump a{border:1px solid rgba(8,58,102,.25);border-radius:999px;padding:.3rem .75rem;font-size:.9rem;text-decoration:none;color:#083A66;background:#fff}
+.wf-note{background:#FDF3DE;border-left:4px solid #E0A03A;padding:.8rem 1rem;border-radius:8px}
+.wf-sec{border-top:1px solid rgba(8,58,102,.15);padding-top:1.2rem;margin-top:1.6rem;scroll-margin-top:80px}
+.wf-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 16px;margin:1rem 0}
+.wf-form label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:.95rem}
+.wf-form label[hidden]{display:none}
+.wf-form small{font-weight:400;opacity:.8;font-size:.82rem;line-height:1.35}
+.wf-in{display:flex;align-items:center;border:1px solid rgba(8,58,102,.35);border-radius:8px;background:#fff;overflow:hidden}
+.wf-in i{font-style:normal;padding:0 .55rem;opacity:.7}
+.wf-in input{border:0;padding:.55rem .5rem;font:inherit;width:100%;min-width:0;background:transparent;color:inherit}
+.wf-form select{padding:.55rem;border-radius:8px;border:1px solid rgba(8,58,102,.35);font:inherit;background:#fff}
+.wf-miss .wf-in{border-color:#a8323e;box-shadow:0 0 0 2px rgba(168,50,62,.15)}
+.wf-out{background:#F5F5F2;border-radius:12px;padding:1rem 1.1rem;margin:.5rem 0 1rem}
+.wf-out:empty{display:none}
+.wf-res{width:100%;border-collapse:collapse;margin:0 0 .6rem}
+.wf-res th,.wf-res td{text-align:left;padding:.4rem .2rem;border-bottom:1px solid rgba(8,58,102,.1);font-weight:400}
+.wf-res td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wf-res tr.wf-key th,.wf-res tr.wf-key td{font-weight:700;color:#083A66}
+.wf-small{font-size:.86rem;opacity:.85}
+.wf-warn{color:#7c3d06;margin:0}
+.wf-link{background:none;border:0;padding:0;color:#137B8A;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline}
+.wf-actions{margin:.4rem 0 0}
+.wf-ready fieldset{border:0;border-bottom:1px solid rgba(8,58,102,.1);margin:0;padding:.7rem 0}
+.wf-ready legend{font-weight:600;padding:0;margin-bottom:.4rem}
+.wf-ready legend span{color:#E0A03A}
+.wf-ready label{display:inline-flex;align-items:center;gap:6px;margin:0 14px 4px 0;font-size:.95rem}
+.wf-level{font-size:1.15rem;margin:.2rem 0}
+.wf-ready .wf-level b{color:#083A66}
+.wf-gaps li{margin:.3rem 0}
+.wf-check li{margin:.4rem 0}
+.wf-template{white-space:pre-wrap;background:#fff;border:1px dashed rgba(8,58,102,.35);border-radius:10px;padding:1rem;font-size:.95rem;line-height:1.55}
+.wf-terms dt{font-weight:700;color:#083A66;margin-top:.6rem}
+.wf-terms dd{margin:0 0 .2rem 0}
+.wf-next{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.wf-next>div{border:1px solid rgba(8,58,102,.2);border-radius:12px;padding:.9rem 1rem;background:#fff}
+.wf-next h3{margin:0 0 .3rem;font-size:1.05rem}
+.wf-email{background:#F5F5F2;border-radius:12px;padding:1rem 1.1rem}
+.wf-email .wf-form{margin:.6rem 0}
+.wf-email input[type=email],.wf-email input[type=tel]{font:inherit}
+.wf-tick{display:flex;gap:8px;align-items:flex-start;margin:.5rem 0;font-size:.95rem;line-height:1.45}
+.wf-tick input{margin-top:.25rem;width:18px;height:18px;flex:none}
+.wf-tick small{opacity:.8}
+.wf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.wf-email-sum{margin:0 0 .3rem}
+.wf-email-msg{margin:.3rem 0;font-weight:600}
+.wf-email-msg.ok{color:#0f6b4a}.wf-email-msg.bad{color:#a8323e}
+.wf-talk{margin:.8rem 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+details{border-bottom:1px solid rgba(8,58,102,.15);padding:.7rem 0}
+summary{cursor:pointer;font-weight:600}
+@media print{.topbar,footer,.site-footer,.wf-jump,.wf-actions,#email-results,[data-print-all],.btn{display:none!important}
+  body.wf-print-one .wf-sec:not(.wf-printing),body.wf-print-one .as-hero,body.wf-print-one .wf-note{display:none!important}
+  .wf-sec{break-inside:avoid-page}.wf-out{background:none;border:1px solid #ccc}}
+</style>
+<!-- wf-seo: written by _workforce/build_pages.py -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Across the Table">
+<meta property="og:url" content="https://acrossthetable.biz/workforce/staffing-calculator/">
+<meta property="og:title" content="Free Staffing Calculator: how many employees do I need? | Across the Table">
+<meta property="og:description" content="Free staffing calculator for small businesses: turn your weekly workload into the number of full-time employees (FTE) you need. No sign-up.">
+<meta property="og:image" content="https://acrossthetable.biz/assets/og/staffing-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Staffing Requirements Calculator — free from Across the Table">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Staffing Calculator: how many employees do I need? | Across the Table">
+<meta name="twitter:description" content="Free staffing calculator for small businesses: turn your weekly workload into the number of full-time employees (FTE) you need. No sign-up.">
+<meta name="twitter:image" content="https://acrossthetable.biz/assets/og/staffing-calculator.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://acrossthetable.biz/workforce/staffing-calculator/", "url": "https://acrossthetable.biz/workforce/staffing-calculator/", "name": "Free Staffing Calculator: how many employees do I need? | Across the Table", "description": "Free staffing calculator for small businesses: turn your weekly workload into the number of full-time employees (FTE) you need. No sign-up.", "isPartOf": {"@id": "https://acrossthetable.biz/#website"}, "about": {"@id": "https://acrossthetable.biz/workforce/staffing-calculator/#tool"}, "primaryImageOfPage": "https://acrossthetable.biz/assets/og/staffing-calculator.png", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Across the Table", "item": "https://acrossthetable.biz/"}, {"@type": "ListItem", "position": 2, "name": "Workforce Learning Center", "item": "https://acrossthetable.biz/workforce/"}, {"@type": "ListItem", "position": 3, "name": "How many employees do I need?", "item": "https://acrossthetable.biz/workforce/staffing-calculator/"}]}}, {"@type": "WebApplication", "@id": "https://acrossthetable.biz/workforce/staffing-calculator/#tool", "name": "Staffing Requirements Calculator", "description": "Free staffing calculator for small businesses: turn your weekly workload into the number of full-time employees (FTE) you need. No sign-up.", "url": "https://acrossthetable.biz/workforce/staffing-calculator/", "image": "https://acrossthetable.biz/assets/og/staffing-calculator.png", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (runs in your web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://acrossthetable.biz/#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an FTE?", "acceptedAnswer": {"@type": "Answer", "text": "A full-time equivalent: one full-time person’s worth of hours. Two half-time people equal 1 FTE."}}, {"@type": "Question", "name": "How do I calculate how many staff I need?", "acceptedAnswer": {"@type": "Answer", "text": "Required FTE = hours of work needed per week ÷ productive hours per full-time person. For example, 600 hours of work ÷ 32 productive hours = 18.75 FTE."}}, {"@type": "Question", "name": "Should I hire full-time or part-time?", "acceptedAnswer": {"@type": "Answer", "text": "Part-timers often cover evenings, weekends and busy seasons better than another full-time hire. Plan coverage for your open hours and absences, then check the cost with the Employee Cost Calculator."}}]}, {"@type": "Organization", "@id": "https://acrossthetable.biz/#org", "name": "Across the Table", "legalName": "Bold and Beautiful Beauties", "url": "https://acrossthetable.biz/", "logo": "https://acrossthetable.biz/media/across-the-table-logo.png"}]}</script>
+<!-- /wf-seo -->
+</head>
+<body data-page="workforce">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- site-header: filled in from the main site's menu each time the site is published -->
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="13" y="21.5" width="22" height="5" rx="2.5" fill="#E0A03A"></rect>
+        <circle cx="10.5" cy="24" r="4.2" fill="#2BA8FF"></circle>
+        <circle cx="37.5" cy="24" r="4.2" fill="#2BA8FF"></circle>
+      </svg>
+      <span>
+        <span class="brand-name">Across the Table</span>
+        <span class="brand-sub">Build. Grow. Thrive.</span>
+      </span>
+    </a>
+
+    <button class="navtoggle" id="navtoggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+    </button>
+
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/#system">Apps</a>
+      <a href="/#builds">Custom builds</a>
+      <a href="/#learning">Learn</a>
+      <a href="/assessments/" title="Compare business software">Compare</a>
+      <a href="/newsletter/">Newsletter</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+      <a href="/#hub" class="nav-hub">My Hub</a>
+      <a href="/#contact" class="btn btn-primary">Talk to Connie</a>
+    </nav>
+  </div>
+</header>
+<!-- /site-header -->
+
+<main id="main" class="ka as wf">
+<div class="ka-paper">
+  <nav class="wf-crumbs" aria-label="Breadcrumb"><a href="/">Across the Table</a> › <a href="/workforce/">Workforce Learning Center</a> › How many employees do I need?</nav>
+  <header class="as-hero">
+    <p class="ka-kicker">Free · No sign-up · JuntosHR Learn</p>
+    <h1>How many employees do I need?</h1>
+    <p class="ka-dek">A free staffing calculator that turns your weekly hours of work into the number of people you need — using productive hours, not a 40-hour week.</p>
+  </header>
+  <p>Staffing starts with hours, not headcount. Add up the hours of work each week, then divide by the productive hours one full-time person really gives you.</p>
+  <p>A 40-hour week is not 40 productive hours. After breaks, meetings, travel, cleanup and time off, most full-time people give somewhere around 30–34 hours of real work. Use your own number when you know it.</p>
+
+  <p class="wf-note"><b>Straight talk:</b> Across the Table makes JuntosHR. Results are estimates to help you think, not financial, legal or tax advice.</p>
+
+  <section id="staffing" class="wf-sec" style="border-top:0;margin-top:0;padding-top:0" aria-labelledby="h-staff"><h2 id="h-staff">Staffing Requirements Calculator</h2>
+    <p>How many people the work actually needs. Use <em>productive</em> hours: a 40-hour week usually has only about 30–34 hours of real work after breaks, meetings, travel and time off.</p><div data-calc="staffing"></div></section>
+
+  <section id="faq" class="wf-sec" aria-labelledby="h-faq">
+    <h2 id="h-faq">Common questions</h2>
+    <details><summary>What is an FTE?</summary><p>A full-time equivalent: one full-time person’s worth of hours. Two half-time people equal 1 FTE.</p></details>
+    <details><summary>How do I calculate how many staff I need?</summary><p>Required FTE = hours of work needed per week ÷ productive hours per full-time person. For example, 600 hours of work ÷ 32 productive hours = 18.75 FTE.</p></details>
+    <details><summary>Should I hire full-time or part-time?</summary><p>Part-timers often cover evenings, weekends and busy seasons better than another full-time hire. Plan coverage for your open hours and absences, then check the cost with the <a href="/workforce/employee-cost-calculator/">Employee Cost Calculator</a>.</p></details>
+  </section>
+
+  <section id="email-results" class="wf-sec" aria-labelledby="h-email">
+    <h2 id="h-email">Email me my results</h2>
+    <p>Want to keep your numbers? We’ll email you every result you’ve worked out on this page. Optional — the tools work the same either way.</p>
+    <div class="wf-email" id="wf-email">
+      <p class="wf-email-sum" aria-live="polite"></p>
+      <form novalidate>
+        <div class="wf-form">
+          <label>Your email<span class="wf-in"><input name="email" type="email" inputmode="email" autocomplete="email" required maxlength="200"></span></label>
+          <label>First name <small>optional</small><span class="wf-in"><input name="name" autocomplete="given-name" maxlength="120"></span></label>
+          <label>Business name <small>optional</small><span class="wf-in"><input name="business" autocomplete="organization" maxlength="160"></span></label>
+        </div>
+        <label class="wf-hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="wf-tick"><input type="checkbox" name="newsletter"> Also send me <b>The Scaling Edge</b>, Connie’s free Monday newsletter. <small>(Run by Substack — your email will include a button to finish joining.)</small></label>
+        <label class="wf-tick"><input type="checkbox" name="call"> I’d like Connie to contact me about my results.</label>
+        <div class="wf-form" data-phone hidden><label>Phone <small>optional — or she’ll email you</small><span class="wf-in"><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30"></span></label></div>
+        <p><button type="submit" class="btn btn-primary">Email me my results</button></p>
+        <p class="wf-email-msg" role="status" aria-live="polite"></p>
+        <p class="wf-small">We’ll send your results once, plus anything you ticked above — nothing else. Your request is kept in our records so Connie can follow up if you asked; email <a href="mailto:info@acrossthetable.biz">info@acrossthetable.biz</a> to have it deleted. See our <a href="/legal/privacy.html">privacy policy</a>.</p>
+      </form>
+      <p class="wf-talk"><b>Rather just talk?</b> <a class="btn btn-secondary" href="mailto:info@acrossthetable.biz?subject=My%20workforce%20results">Email Connie</a> <a class="btn btn-secondary" href="tel:+14805824716">Call 480-582-4716</a></p>
+    </div>
+  </section>
+  <section id="more" class="wf-sec" aria-labelledby="h-more">
+    <h2 id="h-more">More free hiring tools</h2>
+    <p>The full <a href="/workforce/">Workforce Learning Center</a> has 8 free tools — readiness, cost, first-year investment, burden rate, affordability, staffing, turnover and retention — plus checklists and a job description template.</p>
+    <ul><li><a href="/workforce/employee-cost-calculator/">Employee Cost Calculator</a></li><li><a href="/workforce/hiring-affordability-calculator/">Hiring Affordability Assessment</a></li><li><a href="/workforce/turnover-cost-calculator/">Employee Turnover Cost Estimator</a></li><li><a href="/workforce/#readiness">Workforce Readiness Assessment</a></li><li><a href="/workforce/#retention">Retention ROI Calculator</a></li></ul>
+    <p><a class="btn btn-primary" href="/workforce/">See all free tools</a> <a class="btn btn-secondary" href="/pricing/juntoshr/">JuntosHR plans</a></p>
+  </section>
+</div>
+</main>
+
+<!-- site-footer: filled in from the main site's footer each time the site is published -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div class="foot-logo">
+        <img src="/assets/footer-logo.png" alt="Across the Table Business Consulting" width="170">
+        <div class="foot-tag">Build. Grow. Thrive.</div>
+        <nav class="foot-social" data-foot-social aria-label="Follow Across the Table"></nav>
+        <div class="bbb-wrap"><a class="bbb-seal" href="https://www.bbb.org/us/az/phoenix/profile/business-consultants/across-the-table-1126-1000182897/#sealclick" target="_blank" rel="nofollow noopener"><img class="bbb-img" width="150" height="58" style="border: 0;" alt="BBB Accredited Business — Across The Table BBB Business Review" /></a></div>
+      </div>
+
+      <div class="foot-links">
+        <div class="foot-col">
+          <h4>Ecosystem</h4>
+          <ul>
+            <li><a href="/#system">All applications</a></li>
+            <li><a href="/entrepreneur-blueprint/">Entrepreneur Blueprint</a></li>
+            <li><a href="/#system">By business stage</a></li>
+            <li><a href="/#builds">Custom builds</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Learn</h4>
+          <ul>
+            <li><a href="/#learn">AI Learning</a></li>
+            <li><a href="/#mindset">Workbooks</a></li>
+            <li><a href="https://www.youtube.com/@AcrossTheTableConnie" target="_blank" rel="noopener">YouTube</a></li>
+            <li><a href="/newsletter/">The Scaling Edge newsletter</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="/#work">Consulting</a></li>
+            <li><a href="/media/">Media &amp; Press</a></li>
+            <li><a href="/#support">Report an issue</a></li>
+            <li><a href="mailto:info@acrossthetable.biz">info@acrossthetable.biz</a></li>
+            <li><a href="tel:+14805824716">480-582-4716</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="/legal/terms.html">Terms of use</a></li>
+            <li><a href="/legal/privacy.html">Privacy policy</a></li>
+            <li><a href="/legal/index.html">App terms &amp; policies</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <p>© <span id="yr">2026</span> Bold and Beautiful Beauties d/b/a Across the Table · <a href="/legal/terms.html">Terms</a> · <a href="/legal/privacy.html">Privacy</a></p>
+      <p>101 N First Ave, Suite 2325-1495, Phoenix, AZ 85003 · acrossthetable.biz</p>
+    </div>
+  </div>
+</footer>
+<script>
+/* Footer social links. Paste a full link to turn an icon on; leave "" to hide it. */
+window.SOCIAL_LINKS = {
+  youtube:   "https://www.youtube.com/@AcrossTheTableConnie",
+  instagram: "https://www.instagram.com/acrossthetableconnie",
+  facebook:  "https://www.facebook.com/AcrossthetableConnie",
+  tiktok:    "https://www.tiktok.com/@across.the.table0",
+  linkedin:  "https://www.linkedin.com/in/connie-jacobo-ramirez",
+  x:         ""
+};
+(function(){
+  var ICONS = {
+    youtube:['YouTube','<rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.5l5 2.5-5 2.5z"/>'],
+    instagram:['Instagram','<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>'],
+    facebook:['Facebook','<path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H7v3.5h2V21h3.5v-8.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/>'],
+    tiktok:['TikTok','<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/>'],
+    linkedin:['LinkedIn','<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-3.5a2 2 0 0 1 4 0V17M12 10.5V17"/>'],
+    x:['X','<path d="M4 4l16 16M20 4L4 20"/>']
+  };
+  var box = document.querySelector('[data-foot-social]');
+  if(!box) return;
+  var links = window.SOCIAL_LINKS || {}, html = '';
+  Object.keys(ICONS).forEach(function(k){
+    var url = (links[k]||'').trim();
+    if(!/^https:\/\//.test(url)) return;
+    html += '<a href="'+url.replace(/"/g,'&quot;')+'" target="_blank" rel="noopener" aria-label="'+ICONS[k][0]+'" title="'+ICONS[k][0]+'">'
+          + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[k][1]+'</svg></a>';
+  });
+  box.innerHTML = html;
+  box.hidden = !html;
+})();
+</script>
+<!-- /site-footer -->
+
+<script src="/assets/workforce-calc.js"></script>
+<script src="/assets/workforce-center.js"></script>
+</body>
+</html>
