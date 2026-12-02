@@ -125,10 +125,10 @@
       "plans": [
         {
           "key": "trial",
-          "label": "Free trial",
-          "sub": "14 days free, then JuntosHR Basic from $24.99/month",
+          "label": "Free Pro trial",
+          "sub": "14-day Pro trial · no credit card · then choose Basic (from $24.99/mo) or Pro",
           "price": "$0.00",
-          "per": "then from $24.99/mo",
+          "per": "for 14 days",
           "amount": 0
         },
         {

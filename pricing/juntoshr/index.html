@@ -89,13 +89,19 @@ summary{cursor:pointer;font-weight:600}
   <header class="as-hero">
     <p class="ka-kicker">JuntosHR</p>
     <h1>Pricing that grows with your team</h1>
-    <p class="ka-dek">Every plan has every JuntosHR feature. You pick a plan by how many active employees you have, and each plan includes a set number of locations.</p>
+    <p class="ka-dek">Learn for free, forever. Pay only when you need software to run your team — priced by how many active employees each company has.</p>
   </header>
 
   <div id="pr-banner" class="pr-banner" role="status" hidden>Preview — these prices are proposed and not on sale yet.</div>
 
+  <section aria-labelledby="h-offers">
+    <h2 id="h-offers">Free, Basic or Pro</h2>
+    <div id="pr-offers" class="pr-grid"><p>Loading…</p></div>
+    <p class="pr-meta">Try everything in Basic and Pro free for <b>14 days — no credit card</b>, and nothing is charged unless you choose a plan. When the trial ends, pick Basic or Pro, or keep using the free tools.</p>
+  </section>
+
   <section aria-labelledby="h-plans">
-    <h2 id="h-plans">Plans</h2>
+    <h2 id="h-plans">Basic and Pro plans by team size</h2>
     <div class="pr-toggle" role="group" aria-label="Billing period">
       <button type="button" data-period="monthly" aria-pressed="true">Monthly</button>
       <button type="button" data-period="annual" aria-pressed="false">Yearly — 2 months free</button>
@@ -106,7 +112,7 @@ summary{cursor:pointer;font-weight:600}
     </div>
     <p id="pr-product-note" class="pr-meta"></p>
     <div id="pr-grid" class="pr-grid"><p>Loading prices…</p></div>
-    <p class="pr-meta">Every plan starts with a <b><span id="pr-trial">14</span>-day free trial</b>. Cancel any time before it ends and you won’t be charged.</p>
+    <p class="pr-meta">Start with a <b><span id="pr-trial">14</span>-day free Pro trial</b> — no credit card, and no plan starts unless you choose one. Yearly plans give you two months free; that’s a billing discount, not an extra trial.</p>
   </section>
 
   <section aria-labelledby="h-life" id="lifetime-sec" hidden>
@@ -163,6 +169,17 @@ summary{cursor:pointer;font-weight:600}
     <div data-juntos-calc="/pricing/juntoshr.json"><p>Loading the calculator…</p></div>
   </section>
 
+  <section aria-labelledby="h-wb">
+    <h2 id="h-wb">Workbooks (no subscription needed)</h2>
+    <p>Prefer to learn the framework on paper first? A workbook doesn’t include the JuntosHR app or Pro. An eligible complete-workbook purchase can be credited (up to $149.99) toward a yearly Pro plan.</p>
+    <table class="pr-table" id="pr-wb"><thead><tr><th scope="col">Workbook</th><th scope="col">Price</th><th scope="col"></th></tr></thead><tbody></tbody></table>
+  </section>
+
+  <section aria-labelledby="h-partner">
+    <h2 id="h-partner">Consultant Partner — Advise</h2>
+    <p id="pr-partner">HR consultants manage several authorized client companies from one workspace. Each client company keeps its own Basic or Pro subscription, sized on its own employees. No partner discounts — managing many client companies? Call <a href="tel:+14805824716">480-582-4716</a> or email <a href="mailto:info@acrossthetable.biz">info@acrossthetable.biz</a> for a quote.</p>
+  </section>
+
   <section aria-labelledby="h-svc">
     <h2 id="h-svc">Optional help</h2>
     <p>You can set up JuntosHR yourself for free. If you’d like a hand, these are available:</p>
@@ -179,7 +196,10 @@ summary{cursor:pointer;font-weight:600}
     <details><summary>Who counts as an employee?</summary><p>Active W-2 employees: full-time, part-time, seasonal and people on approved leave. Contractors, job candidates and people who have left don’t count.</p></details>
     <details><summary>What happens if my team grows past my plan?</summary><p>You’ll see a notice at 80%, 90% and 100% of your plan. At 100% you can still view, edit and pay everyone you already have; you just can’t add more active employees until you move up a plan. We never delete records and never move you to a bigger plan or charge you without your OK.</p></details>
     <details><summary>Can I move down a plan?</summary><p>Yes, when your active employee count and locations fit the smaller plan. Archive people who have left first.</p></details>
-    <details><summary>Is yearly billing cheaper?</summary><p>Yes. A year costs the same as ten months — two months free.</p></details>
+    <details><summary>Is yearly billing cheaper?</summary><p>Yes. A year costs the same as ten months — two months free. That’s a discount on billing, not an extra free trial.</p></details>
+    <details><summary>What’s free, and for how long?</summary><p>The <a href="/workforce/">Workforce Learning Center</a> is free forever: readiness and affordability assessments, cost, staffing, turnover and retention calculators, checklists, a job description template and the HR software comparison. No sign-up, no credit card, full results.</p></details>
+    <details><summary>Do I need Basic before I can buy Pro?</summary><p>No. Pro includes everything in Basic, so you buy one or the other — never both.</p></details>
+    <details><summary>What happens when my trial ends?</summary><p>Nothing is charged. Choose Basic or Pro to keep running your team in JuntosHR, or go back to the free tools. Your records are kept under our data retention policy so you can pick up where you left off.</p></details>
     <details><summary>What about more than 250 employees?</summary><p>Enterprise is priced by quote. Email <a href="mailto:info@acrossthetable.biz">info@acrossthetable.biz</a>.</p></details>
     <details><summary>I own two businesses. Do I pay for 60 employees?</summary><p>No. Each separate company is sized on its own. A 10-person company on Basic Starter and a 50-person company on Basic Professional cost $24.99 + $79.99 a month — not one Growth plan. Several locations of the same company stay inside one subscription.</p></details>
     <details><summary>I’m an HR consultant. Do I need my own subscription?</summary><p>Not to manage clients. Each client company has its own subscription — paid by the client or by your firm. You only need one for your own employees. Managing many client companies? Call 480-582-4716 or email info@acrossthetable.biz for a quote.</p></details>
@@ -351,6 +371,20 @@ window.SOCIAL_LINKS = {
       document.getElementById('pr-life-cover').textContent = d.lifetime.coverage;
       document.getElementById('pr-life-cta').innerHTML = d.lifetime.stanUrl ? '<a class="btn" href="' + d.lifetime.stanUrl + '">Buy lifetime</a>' : '<span class="btn" aria-disabled="true">Coming soon</span>';
     }
+    var off = document.getElementById('pr-offers');
+    if (off && d.products) {
+      var F = d.products.free || {}, B = d.products.basic || {}, R = d.products.pro || {};
+      var li = function (a, n) { return '<ul class="pr-meta">' + (a || []).slice(0, n).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; };
+      off.innerHTML =
+        '<article class="pr-card"><h3>Free — Learn</h3><div class="pr-price">$0 <small>forever</small></div><p class="pr-meta">' + (F.summary || '') + '</p>' + li(F.includes, 6) + '<a class="btn" href="' + (F.url || '/workforce/') + '">Use the free tools</a></article>' +
+        '<article class="pr-card"><h3>Basic — Manage</h3><div class="pr-price"><small>Starting at</small> ' + money(B.startingMonthly || P.tiers[0].monthly) + ' <small>/ month</small></div><p class="pr-meta">' + (B.summary || '') + '</p>' + li(B.includes, 9) + '<a class="btn" href="#h-plans">See Basic plans</a></article>' +
+        '<article class="pr-card"><h3>Pro — Strategize &amp; Scale</h3><div class="pr-price"><small>Starting at</small> ' + money(R.startingMonthly || P.tiers[0].pro.monthly) + ' <small>/ month</small></div><p class="pr-meta">' + (R.summary || '') + '</p>' + li(R.includes, 8) +
+          (proOn() ? '<a class="btn" href="#h-plans">See Pro plans</a>' : '<span class="btn" aria-disabled="true">Coming soon</span>') + '</article>';
+    }
+    var wb = document.querySelector('#pr-wb tbody');
+    if (wb && d.standaloneWorkbooks) wb.innerHTML = d.standaloneWorkbooks.products.map(function (w) {
+      return '<tr><td>' + w.name + '</td><td>' + (w.price == null ? w.billing : (w.price === 0 ? 'Free' : money(w.price) + ' one-time')) + '</td><td>' + (w.status === 'active' && w.url ? '<a href="' + w.url + '">Open</a>' : 'Coming soon') + '</td></tr>';
+    }).join('');
     document.querySelector('#pr-svc tbody').innerHTML = d.services.map(function (s) { return '<tr><td>' + s.name + '</td><td>' + s.price + '</td></tr>'; }).join('');
     if (proOn()) { var star = document.getElementById('pr-pro-star'); if (star) star.hidden = true; }
     render();

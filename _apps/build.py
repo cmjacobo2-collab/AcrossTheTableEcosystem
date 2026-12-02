@@ -233,6 +233,8 @@ for _d, _sub, _files in os.walk(os.path.join(ROOT, 'assessments')):
 
 if os.path.exists(os.path.join(ROOT, 'pricing', 'juntoshr', 'index.html')):
     share_chrome('pricing/juntoshr/index.html')   # draft, noindex, not in sitemap
+if os.path.exists(os.path.join(ROOT, 'workforce', 'index.html')):
+    share_chrome('workforce/index.html')          # free Workforce Learning Center
 
 # ------------------------------------------------- knowledge article furniture
 # Every article page gets the same three things, kept in step with the files on
@@ -495,6 +497,9 @@ if os.path.isdir(as_dir):
     for dname in sorted(os.listdir(as_dir)):
         if os.path.exists(os.path.join(as_dir, dname, 'index.html')) and dname != 'engine':
             urls.append(('%s/assessments/%s/' % (SITE, dname), '0.8', 'assessments/%s/index.html' % dname))
+
+if os.path.exists(os.path.join(ROOT, 'workforce', 'index.html')):
+    urls.append((SITE + '/workforce/', '0.8', 'workforce/index.html'))
 
 legal = [(SITE + '/legal/', '0.3', 'legal/index.html'),
          (SITE + '/legal/terms.html', '0.3', 'legal/terms.html'),

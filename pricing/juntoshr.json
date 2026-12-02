@@ -2,15 +2,20 @@
   "product": "juntoshr",
   "name": "JuntosHR",
   "currency": "USD",
-  "version": "2027-2",
+  "version": "2027-3",
   "status": "active",
-  "statusNote": "2027-2 adds JuntosHR Basic and JuntosHR Pro and sets Basic Starter to $24.99. Goes live when this change is merged. Checkout buttons appear for each plan once its Stan link is filled in below. Pro stays \"planned\" (shown, never sold) until its tools exist.",
+  "statusNote": "2027-3: Free / Basic / Pro clarified (founder, Dec 1, 2026). Free is permanent; the trial is a 14-day Pro trial with no credit card. Basic Starter stays $24.99 (founder decision, Dec 1, 2026). Pro stays \"planned\" until its tools exist.",
   "effectiveDate": "on merge (founder approval)",
   "approvedBy": "Connie Ramirez, founder: Basic/Pro structure and $24.99 Starter (December 1, 2026). 2027-1 approved November 29, 2026.",
   "trial": {
     "days": 14,
-    "paymentMethodRequired": true,
-    "autoRenews": true
+    "level": "pro",
+    "includes": "Basic and Pro features",
+    "paymentMethodRequired": false,
+    "autoRenews": false,
+    "onePerCompany": true,
+    "afterTrial": "Choose Basic or Pro, or keep using the free Workforce Learning Center. Records are kept under the data retention policy.",
+    "note": "The two months free on annual plans is a billing discount, not an extra trial."
   },
   "annualRule": "Annual price = monthly price x 10 (two months free, about 16.67% off)",
   "countingRule": "Active W-2 employees: full-time, part-time, seasonal and people on approved leave. Not counted: people who left, archived records, job candidates and 1099 contractors.",
@@ -346,7 +351,19 @@
       "name": "JuntosHR Basic",
       "tagline": "Manage",
       "status": "active",
-      "summary": "Hire, onboard and manage employees through professional HR management tools."
+      "summary": "Hire, onboard and manage employees through professional HR management tools.",
+      "startingMonthly": 24.99,
+      "includes": [
+        "Employee records and management",
+        "Recruitment and applicant tracking",
+        "Onboarding with e-signatures",
+        "Scheduling and timekeeping",
+        "PTO and holiday administration",
+        "Payroll preparation",
+        "Employee self-service team app",
+        "Basic HR reporting",
+        "Everything in Free"
+      ]
     },
     "pro": {
       "name": "JuntosHR Pro",
@@ -354,13 +371,50 @@
       "status": "planned",
       "includesBasic": true,
       "summary": "Financially evaluate, develop, manage and strategically scale a workforce through advanced financial intelligence, interactive workbooks and AI-assisted business consulting.",
-      "note": "Pro includes everything in Basic. A company pays for Basic or Pro, never both. Switch status to \"active\" only once the Pro tools are live."
+      "note": "Pro includes everything in Basic. A company pays for Basic or Pro, never both. Switch status to \"active\" only once the Pro tools are live.",
+      "startingMonthly": 129.99,
+      "includes": [
+        "Everything in Basic",
+        "Complete 20-module Workforce Investment & Hiring Strategy Framework",
+        "Advanced employee cost and hiring affordability analysis",
+        "Saved and side-by-side hiring scenarios",
+        "Compensation planning and benefits strategy",
+        "Workforce budgeting and forecasting",
+        "Retention strategy, turnover cost and training ROI",
+        "Productivity and profitability analysis",
+        "Knowledge transfer and succession planning",
+        "AI-assisted job descriptions and AI Workforce Consultant",
+        "CEO Workforce Dashboard and executive reports",
+        "PDF and Excel report exports",
+        "Historical and actual-versus-projected analysis"
+      ]
     },
     "free": {
       "name": "JuntosHR Free",
       "tagline": "Learn",
       "status": "active",
-      "summary": "Free workforce assessments, calculators, mini-workbook and articles. No sign-up needed to see results."
+      "price": 0,
+      "priceLabel": "$0 forever",
+      "url": "/workforce/",
+      "summary": "Free education, assessments, calculators and introductory resources. No payment, no credit card, no sign-up, no expiration.",
+      "includes": [
+        "Workforce Readiness Assessment",
+        "Basic Hiring Affordability Assessment",
+        "Staffing Requirements Calculator",
+        "HR Software Comparison Assessment",
+        "Business HR Requirements (inside the HR Software Comparison)",
+        "Employee Cost Calculator",
+        "First-Year Employee Investment Calculator",
+        "Employment Burden Calculator",
+        "Employee Turnover Cost Estimator",
+        "Retention ROI Calculator",
+        "Workforce Readiness Mini-Workbook (print)",
+        "First Employee Hiring Checklist",
+        "Basic Onboarding Checklist",
+        "Standard Job Description Template",
+        "Workforce money terms explained",
+        "Knowledge articles and The Scaling Edge"
+      ]
     }
   },
   "positioning": {
@@ -374,5 +428,48 @@
     "monthlyAllowance": null,
     "status": "to be set after measuring real provider cost",
     "overageCharging": "never automatic; extra usage only with the customer’s approval"
+  },
+  "standaloneWorkbooks": {
+    "status": "planned",
+    "note": "Standalone workbooks do not include the JuntosHR app or Pro. An eligible complete-workbook purchase may be credited (up to $149.99) toward an annual Pro subscription.",
+    "products": [
+      {
+        "name": "Workforce Readiness Mini-Workbook",
+        "price": 0,
+        "billing": "Permanently free",
+        "status": "active",
+        "url": "/workforce/"
+      },
+      {
+        "name": "Complete Workforce Investment & Hiring Strategy Workbook",
+        "price": 149.99,
+        "billing": "One-time",
+        "status": "planned"
+      },
+      {
+        "name": "Complete Workbook + Editable Financial Worksheets",
+        "price": 249.99,
+        "billing": "One-time",
+        "status": "planned"
+      },
+      {
+        "name": "Workbook + Guided Implementation Consultation",
+        "price": 499.99,
+        "billing": "One-time",
+        "status": "planned"
+      },
+      {
+        "name": "Complete Interactive Workbook within JuntosHR Pro",
+        "price": null,
+        "billing": "Included with Pro",
+        "status": "planned"
+      }
+    ]
+  },
+  "consultantPartner": {
+    "name": "JuntosHR Consultant Partner — Advise",
+    "status": "active",
+    "summary": "Manage and support multiple authorized client companies from one workspace. Each client company has its own Basic or Pro subscription, sized on its own employees.",
+    "pricing": "No partner discounts. Managing many client companies? Call 480-582-4716 or email info@acrossthetable.biz for a quote."
   }
 }
