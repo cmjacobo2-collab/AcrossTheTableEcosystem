@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Workforce Learning Center: hiring calculators &amp; assessments | Across the Table</title>
+<link rel="canonical" href="https://acrossthetable.biz/workforce/">
+<meta name="description" content="Free hiring calculators and assessments for small business owners: employee cost, first-year investment, burden rate, hiring affordability, staffing, turnover cost and retention ROI. No sign-up.">
+<meta name="theme-color" content="#07111F">
+<link rel="icon" href="/assets/footer-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Schibsted+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/knowledge-articles/articles.css">
+<link rel="stylesheet" href="/assessments/assessments.css">
+<style>
+.ka-paper h2,.ka-paper h3{color:#083A66}
+.wf-jump{display:flex;flex-wrap:wrap;gap:6px;margin:1rem 0 1.4rem}
+.wf-jump a{border:1px solid rgba(8,58,102,.25);border-radius:999px;padding:.3rem .75rem;font-size:.9rem;text-decoration:none;color:#083A66;background:#fff}
+.wf-note{background:#FDF3DE;border-left:4px solid #E0A03A;padding:.8rem 1rem;border-radius:8px}
+.wf-sec{border-top:1px solid rgba(8,58,102,.15);padding-top:1.2rem;margin-top:1.6rem;scroll-margin-top:80px}
+.wf-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 16px;margin:1rem 0}
+.wf-form label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:.95rem}
+.wf-form label[hidden]{display:none}
+.wf-form small{font-weight:400;opacity:.8;font-size:.82rem;line-height:1.35}
+.wf-in{display:flex;align-items:center;border:1px solid rgba(8,58,102,.35);border-radius:8px;background:#fff;overflow:hidden}
+.wf-in i{font-style:normal;padding:0 .55rem;opacity:.7}
+.wf-in input{border:0;padding:.55rem .5rem;font:inherit;width:100%;min-width:0;background:transparent;color:inherit}
+.wf-form select{padding:.55rem;border-radius:8px;border:1px solid rgba(8,58,102,.35);font:inherit;background:#fff}
+.wf-miss .wf-in{border-color:#a8323e;box-shadow:0 0 0 2px rgba(168,50,62,.15)}
+.wf-out{background:#F5F5F2;border-radius:12px;padding:1rem 1.1rem;margin:.5rem 0 1rem}
+.wf-out:empty{display:none}
+.wf-res{width:100%;border-collapse:collapse;margin:0 0 .6rem}
+.wf-res th,.wf-res td{text-align:left;padding:.4rem .2rem;border-bottom:1px solid rgba(8,58,102,.1);font-weight:400}
+.wf-res td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wf-res tr.wf-key th,.wf-res tr.wf-key td{font-weight:700;color:#083A66}
+.wf-small{font-size:.86rem;opacity:.85}
+.wf-warn{color:#7c3d06;margin:0}
+.wf-link{background:none;border:0;padding:0;color:#137B8A;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline}
+.wf-actions{margin:.4rem 0 0}
+.wf-ready fieldset{border:0;border-bottom:1px solid rgba(8,58,102,.1);margin:0;padding:.7rem 0}
+.wf-ready legend{font-weight:600;padding:0;margin-bottom:.4rem}
+.wf-ready legend span{color:#E0A03A}
+.wf-ready label{display:inline-flex;align-items:center;gap:6px;margin:0 14px 4px 0;font-size:.95rem}
+.wf-level{font-size:1.15rem;margin:.2rem 0}
+.wf-ready .wf-level b{color:#083A66}
+.wf-gaps li{margin:.3rem 0}
+.wf-check li{margin:.4rem 0}
+.wf-template{white-space:pre-wrap;background:#fff;border:1px dashed rgba(8,58,102,.35);border-radius:10px;padding:1rem;font-size:.95rem;line-height:1.55}
+.wf-terms dt{font-weight:700;color:#083A66;margin-top:.6rem}
+.wf-terms dd{margin:0 0 .2rem 0}
+.wf-next{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.wf-next>div{border:1px solid rgba(8,58,102,.2);border-radius:12px;padding:.9rem 1rem;background:#fff}
+.wf-next h3{margin:0 0 .3rem;font-size:1.05rem}
+details{border-bottom:1px solid rgba(8,58,102,.15);padding:.7rem 0}
+summary{cursor:pointer;font-weight:600}
+@media print{.topbar,footer,.site-footer,.wf-jump,.wf-actions,[data-print-all],.btn{display:none!important}
+  body.wf-print-one .wf-sec:not(.wf-printing),body.wf-print-one .as-hero,body.wf-print-one .wf-note{display:none!important}
+  .wf-sec{break-inside:avoid-page}.wf-out{background:none;border:1px solid #ccc}}
+</style>
+</head>
+<body data-page="workforce">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- site-header: filled in from the main site's menu each time the site is published -->
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="13" y="21.5" width="22" height="5" rx="2.5" fill="#E0A03A"></rect>
+        <circle cx="10.5" cy="24" r="4.2" fill="#2BA8FF"></circle>
+        <circle cx="37.5" cy="24" r="4.2" fill="#2BA8FF"></circle>
+      </svg>
+      <span>
+        <span class="brand-name">Across the Table</span>
+        <span class="brand-sub">Build. Grow. Thrive.</span>
+      </span>
+    </a>
+
+    <button class="navtoggle" id="navtoggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+    </button>
+
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/#system">Apps</a>
+      <a href="/#builds">Custom builds</a>
+      <a href="/#learning">Learn</a>
+      <a href="/assessments/" title="Compare business software">Compare</a>
+      <a href="/newsletter/">Newsletter</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+      <a href="/#hub" class="nav-hub">My Hub</a>
+      <a href="/#contact" class="btn btn-primary">Talk to Connie</a>
+    </nav>
+  </div>
+</header>
+<!-- /site-header -->
+
+<main id="main" class="ka as wf">
+<div class="ka-paper">
+  <header class="as-hero">
+    <p class="ka-kicker">Free forever · JuntosHR Learn</p>
+    <h1>Workforce Learning Center</h1>
+    <p class="ka-dek">Find out whether you’re ready to hire, what an employee really costs, and how many people you need — before you spend a dollar. No sign-up, no credit card, no time limit. Your numbers stay on your device.</p>
+  </header>
+
+  <nav class="wf-jump" aria-label="On this page">
+    <a href="#readiness">Readiness</a><a href="#cost">Employee cost</a><a href="#firstyear">First-year investment</a><a href="#burden">Burden rate</a>
+    <a href="#afford">Affordability</a><a href="#staffing">Staffing</a><a href="#turnover">Turnover cost</a><a href="#retention">Retention ROI</a>
+    <a href="#software">HR software</a><a href="#resources">Checklists &amp; templates</a><a href="#terms">Terms explained</a><a href="#next">What next</a>
+  </nav>
+
+  <p class="wf-note"><b>Straight talk:</b> Across the Table makes JuntosHR. These free tools may tell you you’re not ready to hire yet, or that you don’t need HR software at all — and that’s a good answer. Results are estimates to help you think, not financial, legal or tax advice. <button type="button" class="wf-link" data-print-all>Print your free Mini-Workbook</button></p>
+
+  <section id="readiness" class="wf-sec" aria-labelledby="h-ready">
+    <h2 id="h-ready">Workforce Readiness Assessment</h2>
+    <p>Ten quick questions. Answer honestly — the goal is to find the gaps before they cost you.</p>
+    <form id="wf-ready" class="wf-ready"></form>
+    <div class="wf-out" id="wf-ready-out" aria-live="polite"></div>
+  </section>
+
+  <section id="cost" class="wf-sec" aria-labelledby="h-cost"><h2 id="h-cost">Employee Cost Calculator</h2>
+    <p>What one employee really costs you each year — pay plus the costs on top of pay.</p><div data-calc="cost"></div></section>
+
+  <section id="firstyear" class="wf-sec" aria-labelledby="h-fy"><h2 id="h-fy">First-Year Employee Investment Calculator</h2>
+    <p>The first year costs more than the salary: finding, training and equipping someone are one-time costs. This also shows what you’d need to charge per hour for their work.</p><div data-calc="firstyear"></div></section>
+
+  <section id="burden" class="wf-sec" aria-labelledby="h-burden"><h2 id="h-burden">Employment Burden Calculator</h2>
+    <p>Your “burden rate” is how much you pay on top of base pay, as a percentage. Many small businesses land somewhere around 15%–35%, but yours depends on your state, insurance and benefits.</p><div data-calc="burden"></div></section>
+
+  <section id="afford" class="wf-sec" aria-labelledby="h-aff"><h2 id="h-aff">Hiring Affordability Assessment</h2>
+    <p>Can the business carry a new person until they pay for themselves? This looks at your margin, your cash and the ramp-up time — not just revenue.</p><div data-calc="afford"></div></section>
+
+  <section id="staffing" class="wf-sec" aria-labelledby="h-staff"><h2 id="h-staff">Staffing Requirements Calculator</h2>
+    <p>How many people the work actually needs. Use <em>productive</em> hours: a 40-hour week usually has only about 30–34 hours of real work after breaks, meetings, travel and time off.</p><div data-calc="staffing"></div></section>
+
+  <section id="turnover" class="wf-sec" aria-labelledby="h-turn"><h2 id="h-turn">Employee Turnover Cost Estimator</h2>
+    <p>Every person who leaves costs money to replace. Most of it doesn’t show up as one bill, so it’s easy to miss.</p><div data-calc="turnover"></div></section>
+
+  <section id="retention" class="wf-sec" aria-labelledby="h-ret"><h2 id="h-ret">Retention ROI Calculator</h2>
+    <p>Is spending money to keep people (better pay, training, schedules) worth it? Compare what you’d spend with the turnover you’d avoid.</p><div data-calc="retention"></div></section>
+
+  <section id="software" class="wf-sec" aria-labelledby="h-sw">
+    <h2 id="h-sw">HR software &amp; your requirements</h2>
+    <p>Figure out what you actually need from HR software, compare prices and features side by side, and see a total cost of ownership — including when another product is the better fit for you.</p>
+    <p><a class="btn" href="/assessments/hr-software-comparison/">Open the free HR Software Comparison Assessment</a></p>
+  </section>
+
+  <section id="resources" class="wf-sec" aria-labelledby="h-res">
+    <h2 id="h-res">Free checklists &amp; template</h2>
+    <details open><summary>First Employee Hiring Checklist</summary>
+      <ul class="wf-check">
+        <li>Get a federal Employer Identification Number (EIN). <a href="https://www.irs.gov/businesses/small-businesses-self-employed/apply-for-an-employer-identification-number-ein-online">IRS: apply for an EIN</a></li>
+        <li>Register with your state for income-tax withholding (if your state has one) and unemployment insurance. <a href="https://www.irs.gov/businesses/small-businesses-self-employed/state-links-1">IRS: links to every state</a></li>
+        <li>Get workers’ compensation insurance if your state requires it — most do.</li>
+        <li>Decide: employee (W-2) or independent contractor (1099)? <a href="https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee">IRS: employee or contractor?</a></li>
+        <li>Know the minimum wage and overtime rules for your state and city. <a href="https://www.dol.gov/agencies/whd/minimum-wage/state">DOL: state minimum wages</a> · <a href="https://www.dol.gov/agencies/whd/overtime">DOL: overtime</a></li>
+        <li>Write a job description and set the pay range before you post.</li>
+        <li>Use fair, job-related interview questions. <a href="https://www.eeoc.gov/prohibited-employment-policiespractices">EEOC: prohibited practices</a></li>
+        <li>Send a written offer letter with pay, schedule and start date.</li>
+        <li>New hire completes Form I-9 (by their third day of work) and Form W-4, plus your state’s withholding form. <a href="https://www.uscis.gov/i-9">USCIS: Form I-9</a> · <a href="https://www.irs.gov/forms-pubs/about-form-w-4">IRS: Form W-4</a></li>
+        <li>Report the new hire to your state. <a href="https://www.acf.hhs.gov/css/contact-information/state-new-hire-reporting-websites">State new-hire reporting websites</a></li>
+        <li>Hang the required workplace posters. <a href="https://www.dol.gov/agencies/whd/posters">DOL: posters</a></li>
+        <li>Set up payroll and learn your payroll-tax deposit schedule. <a href="https://www.irs.gov/businesses/small-businesses-self-employed/hiring-employees">IRS: hiring employees</a> · <a href="https://www.irs.gov/publications/p15">IRS Publication 15</a></li>
+        <li>Keep a personnel file and payroll records for each employee.</li>
+        <li>Check workplace safety basics. <a href="https://www.osha.gov/smallbusiness">OSHA: small business</a></li>
+      </ul>
+      <p class="wf-small">Rules differ by state and city, and change. Confirm each item with the official source or a qualified professional.</p>
+    </details>
+    <details><summary>Basic Employee Onboarding Checklist</summary>
+      <ul class="wf-check">
+        <li><b>Before day one:</b> offer letter signed · start date, time and where to go sent · equipment, uniform and logins ready · workspace set up.</li>
+        <li><b>Day one:</b> Form I-9 and W-4 · tour and introductions · how to clock in, take breaks and call out sick · safety basics · first simple task.</li>
+        <li><b>First week:</b> written steps for their main tasks · who to ask for help · a check-in at the end of the week.</li>
+        <li><b>First 30 days:</b> agree on what “doing well” looks like · weekly check-ins · fix confusion early.</li>
+        <li><b>Days 30–90:</b> more independence · a short review at 60 and 90 days · what they’ll learn next.</li>
+      </ul>
+    </details>
+    <details><summary>Standard Job Description Template</summary>
+      <div class="wf-template" id="wf-jd">
+<b>Job title:</b> [Plain, common title — e.g. “Customer Service Coordinator”]
+<b>Schedule:</b> [Full-time / Part-time / Seasonal] · [Days and hours]
+<b>Worker type:</b> [Employee (W-2) / Independent contractor (1099)]
+<b>Pay:</b> [Range — some states require it in every job post]
+<b>Reports to:</b> [Name or role]
+<b>Location:</b> [Address or area]
+
+<b>About us:</b> [2–3 sentences about the business and what it’s like to work here]
+
+<b>About the role:</b> [What problem this person solves for the business]
+
+<b>What you’ll do:</b>
+- [Main task]
+- [Main task]
+- [Main task]
+
+<b>What we’re looking for:</b> (only what’s truly needed)
+- [Skill or experience]
+- [License or certification, if the work requires it]
+
+<b>Nice to have:</b>
+- [Helpful but not required]
+
+<b>How to apply:</b> [Email, phone or link]
+
+[Business name] is an equal opportunity employer.</div>
+      <p><button type="button" class="wf-link" data-copy="#wf-jd">Copy the template</button></p>
+      <p class="wf-small">Tip: list only real requirements. Avoid words that hint at age, gender or background (“young”, “energetic”, “salesman”, “native English speaker”).</p>
+    </details>
+  </section>
+
+  <section id="terms" class="wf-sec" aria-labelledby="h-terms">
+    <h2 id="h-terms">Workforce money terms, explained</h2>
+    <dl class="wf-terms">
+      <dt>Burden rate</dt><dd>What you pay on top of base pay (employer taxes, insurance, benefits), as a percent of pay.</dd>
+      <dt>Fully loaded cost</dt><dd>Everything an employee costs you in a year — pay plus burden plus other recurring costs.</dd>
+      <dt>Productive hours</dt><dd>Hours actually spent doing the work, after breaks, meetings, travel, training and paid time off.</dd>
+      <dt>FTE (full-time equivalent)</dt><dd>One full-time worker’s worth of hours. Two half-time people = 1 FTE.</dd>
+      <dt>Gross margin</dt><dd>What you keep from each sale after the direct cost of delivering it, as a percent of the sale.</dd>
+      <dt>Break-even revenue</dt><dd>How much extra you must sell each month to cover the new person’s cost.</dd>
+      <dt>Ramp-up period</dt><dd>The months before a new hire is fully productive. You pay them in full while they learn.</dd>
+      <dt>Cash runway</dt><dd>How many months your cash lasts if you’re spending more than you bring in.</dd>
+      <dt>Turnover rate</dt><dd>People who left during a period ÷ your average headcount, as a percent.</dd>
+      <dt>ROI (return on investment)</dt><dd>(What you gain − what you spend) ÷ what you spend, as a percent.</dd>
+      <dt>Labor billing rate</dt><dd>What to charge per hour for someone’s work to cover their cost and keep your target margin. It’s not your full selling price.</dd>
+    </dl>
+  </section>
+
+  <section id="next" class="wf-sec" aria-labelledby="h-next">
+    <h2 id="h-next">What next?</h2>
+    <p>Pick what fits where your business really is — there’s no wrong answer.</p>
+    <div class="wf-next">
+      <div><h3>Not ready yet</h3><p>Keep using these free tools. Build the cash reserve, write down your processes, and come back when the numbers work. That’s smart, not slow.</p></div>
+      <div><h3>Ready to hire and manage a team</h3><p><b>JuntosHR Basic</b> — hiring, onboarding, scheduling, time, PTO and payroll preparation. From $24.99 a month.</p><p><a href="/pricing/juntoshr/">See JuntosHR pricing</a></p></div>
+      <div><h3>Want to plan it properly</h3><p><b>JuntosHR Pro</b> (coming soon) adds the full 20-module workforce framework, saved scenarios, forecasting and AI-assisted job descriptions. Try everything free for 14 days — no credit card.</p></div>
+      <div><h3>Comparing tools</h3><p>Use the <a href="/assessments/hr-software-comparison/">HR Software Comparison</a>. If another product fits you better, go with it.</p></div>
+      <div><h3>Need advice</h3><p>For legal, tax or accounting questions about your situation, talk with a qualified professional — or <a href="/#contact">ask Connie</a> about one-on-one consulting.</p></div>
+    </div>
+  </section>
+</div>
+</main>
+
+<!-- site-footer: filled in from the main site's footer each time the site is published -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div class="foot-logo">
+        <img src="/assets/footer-logo.png" alt="Across the Table Business Consulting" width="170">
+        <div class="foot-tag">Build. Grow. Thrive.</div>
+        <nav class="foot-social" data-foot-social aria-label="Follow Across the Table"></nav>
+        <div class="bbb-wrap"><a class="bbb-seal" href="https://www.bbb.org/us/az/phoenix/profile/business-consultants/across-the-table-1126-1000182897/#sealclick" target="_blank" rel="nofollow noopener"><img class="bbb-img" width="150" height="58" style="border: 0;" alt="BBB Accredited Business — Across The Table BBB Business Review" /></a></div>
+      </div>
+
+      <div class="foot-links">
+        <div class="foot-col">
+          <h4>Ecosystem</h4>
+          <ul>
+            <li><a href="/#system">All applications</a></li>
+            <li><a href="/entrepreneur-blueprint/">Entrepreneur Blueprint</a></li>
+            <li><a href="/#system">By business stage</a></li>
+            <li><a href="/#builds">Custom builds</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Learn</h4>
+          <ul>
+            <li><a href="/#learn">AI Learning</a></li>
+            <li><a href="/#mindset">Workbooks</a></li>
+            <li><a href="https://www.youtube.com/@AcrossTheTableConnie" target="_blank" rel="noopener">YouTube</a></li>
+            <li><a href="/newsletter/">The Scaling Edge newsletter</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="/#work">Consulting</a></li>
+            <li><a href="/media/">Media &amp; Press</a></li>
+            <li><a href="/#support">Report an issue</a></li>
+            <li><a href="mailto:info@acrossthetable.biz">info@acrossthetable.biz</a></li>
+            <li><a href="tel:+14805824716">480-582-4716</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="/legal/terms.html">Terms of use</a></li>
+            <li><a href="/legal/privacy.html">Privacy policy</a></li>
+            <li><a href="/legal/index.html">App terms &amp; policies</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <p>© <span id="yr">2026</span> Bold and Beautiful Beauties d/b/a Across the Table · <a href="/legal/terms.html">Terms</a> · <a href="/legal/privacy.html">Privacy</a></p>
+      <p>101 N First Ave, Suite 2325-1495, Phoenix, AZ 85003 · acrossthetable.biz</p>
+    </div>
+  </div>
+</footer>
+<script>
+/* Footer social links. Paste a full link to turn an icon on; leave "" to hide it. */
+window.SOCIAL_LINKS = {
+  youtube:   "https://www.youtube.com/@AcrossTheTableConnie",
+  instagram: "https://www.instagram.com/acrossthetableconnie",
+  facebook:  "https://www.facebook.com/AcrossthetableConnie",
+  tiktok:    "https://www.tiktok.com/@across.the.table0",
+  linkedin:  "https://www.linkedin.com/in/connie-jacobo-ramirez",
+  x:         ""
+};
+(function(){
+  var ICONS = {
+    youtube:['YouTube','<rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.5l5 2.5-5 2.5z"/>'],
+    instagram:['Instagram','<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>'],
+    facebook:['Facebook','<path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H7v3.5h2V21h3.5v-8.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/>'],
+    tiktok:['TikTok','<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/>'],
+    linkedin:['LinkedIn','<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-3.5a2 2 0 0 1 4 0V17M12 10.5V17"/>'],
+    x:['X','<path d="M4 4l16 16M20 4L4 20"/>']
+  };
+  var box = document.querySelector('[data-foot-social]');
+  if(!box) return;
+  var links = window.SOCIAL_LINKS || {}, html = '';
+  Object.keys(ICONS).forEach(function(k){
+    var url = (links[k]||'').trim();
+    if(!/^https:\/\//.test(url)) return;
+    html += '<a href="'+url.replace(/"/g,'&quot;')+'" target="_blank" rel="noopener" aria-label="'+ICONS[k][0]+'" title="'+ICONS[k][0]+'">'
+          + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[k][1]+'</svg></a>';
+  });
+  box.innerHTML = html;
+  box.hidden = !html;
+})();
+</script>
+<!-- /site-footer -->
+
+<script src="/assets/workforce-calc.js"></script>
+<script src="/assets/workforce-center.js"></script>
+</body>
+</html>
