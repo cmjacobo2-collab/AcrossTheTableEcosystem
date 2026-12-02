@@ -100,6 +100,11 @@ summary{cursor:pointer;font-weight:600}
       <button type="button" data-period="monthly" aria-pressed="true">Monthly</button>
       <button type="button" data-period="annual" aria-pressed="false">Yearly — 2 months free</button>
     </div>
+    <div class="pr-toggle" role="group" aria-label="Product">
+      <button type="button" data-product="basic" aria-pressed="true">JuntosHR Basic — Manage</button>
+      <button type="button" data-product="pro" aria-pressed="false">JuntosHR Pro — Strategize &amp; Scale</button>
+    </div>
+    <p id="pr-product-note" class="pr-meta"></p>
     <div id="pr-grid" class="pr-grid"><p>Loading prices…</p></div>
     <p class="pr-meta">Every plan starts with a <b><span id="pr-trial">14</span>-day free trial</b>. Cancel any time before it ends and you won’t be charged.</p>
   </section>
@@ -111,7 +116,7 @@ summary{cursor:pointer;font-weight:600}
   </section>
 
   <section aria-labelledby="h-incl">
-    <h2 id="h-incl">What every plan includes</h2>
+    <h2 id="h-incl">Included in Basic and Pro</h2>
     <ul>
       <li>Hiring: job posts, applicants and interview scheduling</li>
       <li>Onboarding, employee records and documents with e-signatures</li>
@@ -121,6 +126,22 @@ summary{cursor:pointer;font-weight:600}
       <li>Payroll preparation: paychecks and withholding calculated for you</li>
       <li>Zapier and Make webhooks, a calendar export and a payroll journal for QuickBooks Online or Xero</li>
     </ul>
+    <h3>Basic or Pro?</h3>
+    <p>Pro includes everything in Basic. You pay for one plan, never both.</p>
+    <table class="pr-table"><caption class="pr-meta" style="text-align:left">What each level includes</caption>
+      <thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Basic</th><th scope="col">Pro</th></tr></thead>
+      <tbody>
+        <tr><td>Free workforce assessments and basic financial calculators</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Employee management, recruiting and applicant tracking, onboarding</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Scheduling, timekeeping, PTO and holidays</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Payroll preparation, employee self-service, basic HR reports</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>20-module Workforce Investment &amp; Hiring Strategy Framework</td><td>No</td><td>No</td><td>Yes*</td></tr>
+        <tr><td>Hiring affordability, employee investment modeling, hiring scenarios</td><td>No</td><td>No</td><td>Yes*</td></tr>
+        <tr><td>Compensation and benefits strategy, workforce budgeting and forecasting</td><td>No</td><td>No</td><td>Yes*</td></tr>
+        <tr><td>Retention strategy, turnover cost, training ROI, succession planning</td><td>No</td><td>No</td><td>Yes*</td></tr>
+        <tr><td>AI Workforce Consultant, CEO Workforce Dashboard, executive PDF and Excel reports</td><td>No</td><td>No</td><td>Yes*</td></tr>
+      </tbody></table>
+    <p class="pr-meta" id="pr-pro-star">* Pro is being built. These tools are not available yet, and Pro can’t be bought until they are.</p>
     <p><b>Payroll preparation is not full-service payroll.</b> JuntosHR calculates pay and withholding. It doesn’t move money, deposit taxes or file tax forms — you or your payroll provider do that.</p>
   </section>
 
@@ -160,7 +181,7 @@ summary{cursor:pointer;font-weight:600}
     <details><summary>Can I move down a plan?</summary><p>Yes, when your active employee count and locations fit the smaller plan. Archive people who have left first.</p></details>
     <details><summary>Is yearly billing cheaper?</summary><p>Yes. A year costs the same as ten months — two months free.</p></details>
     <details><summary>What about more than 250 employees?</summary><p>Enterprise is priced by quote. Email <a href="mailto:info@acrossthetable.biz">info@acrossthetable.biz</a>.</p></details>
-    <details><summary>I own two businesses. Do I pay for 60 employees?</summary><p>No. Each separate company is sized on its own. A 10-person company on Starter and a 50-person company on Professional cost $29.99 + $79.99 a month — not one Growth plan. Several locations of the same company stay inside one subscription.</p></details>
+    <details><summary>I own two businesses. Do I pay for 60 employees?</summary><p>No. Each separate company is sized on its own. A 10-person company on Basic Starter and a 50-person company on Basic Professional cost $24.99 + $79.99 a month — not one Growth plan. Several locations of the same company stay inside one subscription.</p></details>
     <details><summary>I’m an HR consultant. Do I need my own subscription?</summary><p>Not to manage clients. Each client company has its own subscription — paid by the client or by your firm. You only need one for your own employees. Managing many client companies? Call 480-582-4716 or email info@acrossthetable.biz for a quote.</p></details>
     <details><summary>Does the lifetime plan cover all my companies?</summary><p>No. A lifetime purchase covers one company. Each additional company needs its own plan.</p></details>
     <details><summary>Will I get one bill for all my companies?</summary><p>No. Each company is its own subscription and is billed separately.</p></details>
@@ -262,22 +283,34 @@ window.SOCIAL_LINKS = {
 <script>
 (function () {
   var money = function (n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
-  var P, period = 'monthly';
+  var P, period = 'monthly', product = 'basic';
+  var proOn = function () { return P && P.products && P.products.pro && P.products.pro.status === 'active'; };
   function card(t) {
     var range = t.maxEmployees ? t.minEmployees + '–' + t.maxEmployees + ' employees' : t.minEmployees + '+ employees';
     var locs = t.includedLocations ? t.includedLocations + ' location' + (t.includedLocations > 1 ? 's' : '') + ' included' : 'Locations by quote';
     var price, cta;
     if (t.quote) { price = '<div class="pr-price">Custom quote</div>'; cta = '<a class="btn" href="' + t.quoteUrl + '">Ask for a quote</a>'; }
     else {
-      var amt = period === 'annual' ? t.annual : t.monthly;
-      price = '<div class="pr-price">' + money(amt) + ' <small>/ ' + (period === 'annual' ? 'year' : 'month') + '</small></div>';
-      var url = period === 'annual' ? t.stanAnnualUrl : t.stanMonthlyUrl;
-      cta = (P.status === 'active' && url) ? '<a class="btn" href="' + url + '">Start ' + P.trial.days + '-day free trial</a>'
-                                            : '<span class="btn" aria-disabled="true">' + (P.status === 'active' ? 'Coming soon' : 'Not on sale yet') + '</span>';
+      var src = product === 'pro' ? (t.pro || {}) : t;
+      var amt = period === 'annual' ? src.annual : src.monthly;
+      var per = period === 'annual' ? 'year' : 'month';
+      price = '<div class="pr-price">' + money(amt) + ' <small>/ ' + per + '</small></div>';
+      if (product === 'pro') {
+        var diff = amt - (period === 'annual' ? t.annual : t.monthly);
+        price += '<p class="pr-meta">' + money(Math.round(diff * 100) / 100) + ' a ' + per + ' more than Basic</p>';
+      }
+      var url = period === 'annual' ? src.stanAnnualUrl : src.stanMonthlyUrl;
+      var sellable = P.status === 'active' && (product === 'basic' || proOn());
+      cta = (sellable && url) ? '<a class="btn" href="' + url + '">Start ' + P.trial.days + '-day free trial</a>'
+                              : '<span class="btn" aria-disabled="true">' + (P.status === 'active' ? 'Coming soon' : 'Not on sale yet') + '</span>';
     }
-    return '<article class="pr-card"><h3>' + t.name + '</h3>' + price + '<p class="pr-meta"><b>' + range + '</b><br>' + locs + '</p><p class="pr-meta">' + t.profile + '</p>' + cta + '</article>';
+    return '<article class="pr-card"><h3>' + (product === 'pro' ? 'Pro ' : 'Basic ') + t.name + '</h3>' + price + '<p class="pr-meta"><b>' + range + '</b><br>' + locs + '</p><p class="pr-meta">' + t.profile + '</p>' + cta + '</article>';
   }
   function render() {
+    var n = document.getElementById('pr-product-note');
+    if (n && P.products) n.innerHTML = product === 'pro'
+      ? '<b>' + P.products.pro.name + '.</b> ' + P.products.pro.summary + ' Includes everything in Basic.' + (proOn() ? '' : ' <b>Coming soon — not on sale yet.</b>')
+      : '<b>' + P.products.basic.name + '.</b> ' + P.products.basic.summary;
     document.getElementById('pr-grid').innerHTML = P.tiers.map(card).join('');
     calc();
   }
@@ -287,13 +320,21 @@ window.SOCIAL_LINKS = {
     var out = document.getElementById('pc-out');
     if (!t || t.quote) { out.innerHTML = 'For ' + e + ' employees, JuntosHR Enterprise is priced by quote.'; return; }
     var extra = Math.max(0, l - t.includedLocations), L = P.additionalLocation;
-    var m = t.monthly + extra * L.monthly, a = t.annual + extra * L.annual;
-    out.innerHTML = '<b>' + t.name + '</b>' + (extra ? ' + ' + extra + ' extra location' + (extra > 1 ? 's' : '') : '') + ': <b>' + money(m) + '</b> a month, or <b>' + money(a) + '</b> a year.';
+    var src = product === 'pro' && t.pro ? t.pro : t;
+    var m = src.monthly + extra * L.monthly, a = src.annual + extra * L.annual;
+    out.innerHTML = '<b>' + (product === 'pro' ? 'Pro ' : 'Basic ') + t.name + '</b>' + (extra ? ' + ' + extra + ' extra location' + (extra > 1 ? 's' : '') : '') + ': <b>' + money(m) + '</b> a month, or <b>' + money(a) + '</b> a year.';
   }
   document.querySelectorAll('[data-period]').forEach(function (b) {
     b.addEventListener('click', function () {
       period = b.getAttribute('data-period');
       document.querySelectorAll('[data-period]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      if (P) render();
+    });
+  });
+  document.querySelectorAll('[data-product]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      product = b.getAttribute('data-product');
+      document.querySelectorAll('[data-product]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
       if (P) render();
     });
   });
@@ -311,6 +352,7 @@ window.SOCIAL_LINKS = {
       document.getElementById('pr-life-cta').innerHTML = d.lifetime.stanUrl ? '<a class="btn" href="' + d.lifetime.stanUrl + '">Buy lifetime</a>' : '<span class="btn" aria-disabled="true">Coming soon</span>';
     }
     document.querySelector('#pr-svc tbody').innerHTML = d.services.map(function (s) { return '<tr><td>' + s.name + '</td><td>' + s.price + '</td></tr>'; }).join('');
+    if (proOn()) { var star = document.getElementById('pr-pro-star'); if (star) star.hidden = true; }
     render();
   }).catch(function () {
     document.getElementById('pr-grid').innerHTML = '<p>Prices could not load. Please refresh, or email info@acrossthetable.biz.</p>';
