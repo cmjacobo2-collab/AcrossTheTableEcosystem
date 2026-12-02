@@ -25,6 +25,7 @@ SHORT = LEGAL + ' d/b/a Across the Table'                 # headers, footers, co
 EMAIL = 'info@acrossthetable.biz'
 ADDRESS = '101 N First Ave, Suite 2325-1495, Phoenix, AZ 85003'
 EFFECTIVE = 'October 3, 2026'
+SITE_PRIVACY_EFFECTIVE = 'December 2, 2026'   # added: emailing your Workforce Learning Center results
 SITE = 'https://acrossthetable.biz'
 
 # --------------------------------------------------------------------------
@@ -366,9 +367,10 @@ def site_privacy_blocks():
                  ('When you sign in to My Business Hub', 'your email address, so we can send you a sign-in link. Once you are signed in, the Hub shows you the records our apps keep about you: which apps you use, your plans and purchases, delivery of your access, and the help requests you have sent. Each customer sees only their own records. This information is stored with Supabase, our database provider.'),
                  ('Basic technical information', 'the Site is hosted on GitHub Pages, its fonts are provided by Google Fonts, and the My Business Hub sign-in code is delivered by jsDelivr. Like any website, these providers receive your IP address and browser details when you load a page, and may keep them in their logs.')]),
             LEAD('The AI Assessment', 'The AI Assessment runs in your browser. Your answers are not sent to us.'),
+            LEAD('Emailing your Workforce Learning Center results', 'The free calculators at acrossthetable.biz/workforce/ run in your browser, and nothing is sent to us unless you press "Email me my results." When you do, we receive your email address, any name, business name or phone number you choose to add, whether you ticked the newsletter or contact boxes, and the results you worked out. We store this with Supabase, use Resend to email your results to you (once) and a copy to Connie, and keep the request so we can follow up if you asked us to. We do not add you to our newsletter: if you tick that box, your email includes a link to finish joining on Substack, which runs the newsletter under its own privacy policy. Ask us to delete your request at any time.'),
             LEAD('Cookies and browser storage', 'We do not use advertising or analytics cookies. The Site may save a few settings in your own browser\'s local storage so it works smoothly, and keeps you signed in to My Business Hub until you sign out; that information stays on your device.'),
             LEAD('How we use information', 'To answer you, provide what you bought, fix problems you report, keep the Site secure, and meet legal obligations. We do not sell or rent your personal information, and we do not use it for advertising.'),
-            LEAD('Who we share it with', 'Only the providers that help run the Site and our sales — GitHub (hosting), Google Fonts (fonts), jsDelivr (sign-in code), Supabase (My Business Hub database and sign-in), Stan (checkout), Zapier (connecting purchases to your account), and our email and form providers — and authorities when the law requires it.'),
+            LEAD('Who we share it with', 'Only the providers that help run the Site and our sales — GitHub (hosting), Google Fonts (fonts), jsDelivr (sign-in code), Supabase (My Business Hub database and sign-in), Stan (checkout), Zapier (connecting purchases to your account), Resend (sending emails you ask for), and our email and form providers — and authorities when the law requires it.'),
             LEAD('Retention', 'We keep messages and support requests as long as needed to help you and for our records, and purchase records as required for billing, tax, and legal purposes.'),
             LEAD('Your choices', 'Ask for a copy of your information, or for it to be corrected or deleted, by emailing %s. We respond within 30 days. Depending on where you live (for example, California), you may have additional rights, and we will not treat you differently for using them.' % EMAIL),
             LEAD('Children', 'The Site is not directed to children under 13, and we do not knowingly collect their information.'),
@@ -424,7 +426,7 @@ footer div{max-width:1000px;margin:0 auto;padding:20px;font-size:13px;color:var(
 
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@500&family=Schibsted+Grotesk:wght@700;800&display=swap" rel="stylesheet">'
 
-def page(title, desc, crumb, h1, body, depth, tabs=''):
+def page(title, desc, crumb, h1, body, depth, tabs='', eff=None):
     up = '../' * depth
     return '''<!doctype html>
 <html lang="en">
@@ -452,7 +454,7 @@ def page(title, desc, crumb, h1, body, depth, tabs=''):
 <footer><div>%(co)s · %(addr)s · <a href="mailto:%(email)s">%(email)s</a> · <a href="%(up)slegal/index.html">All legal documents</a></div></footer>
 </body>
 </html>
-''' % dict(title=e(title), desc=e(desc), fonts=FONTS, css=CSS, up=up, crumb=crumb, h1=e(h1), eff=EFFECTIVE,
+''' % dict(title=e(title), desc=e(desc), fonts=FONTS, css=CSS, up=up, crumb=crumb, h1=e(h1), eff=eff or EFFECTIVE,
            co=e(SHORT), addr=e(ADDRESS), email=EMAIL, tabs=tabs, body=body)
 
 DOCS = [('terms', 'Terms of Service', terms_blocks), ('privacy', 'Privacy Policy', privacy_blocks),
@@ -494,7 +496,7 @@ def build():
     write('terms.html', page('Website Terms of Use · Across the Table', 'Terms of use for acrossthetable.biz.',
           '<a href="index.html">Legal</a> · Website', 'Website Terms of Use', '<article>%s</article>' % ''.join(site_terms_blocks()), 1, site_tabs('terms')))
     write('privacy.html', page('Website Privacy Policy · Across the Table', 'Privacy policy for acrossthetable.biz.',
-          '<a href="index.html">Legal</a> · Website', 'Website Privacy Policy', '<article>%s</article>' % ''.join(site_privacy_blocks()), 1, site_tabs('privacy')))
+          '<a href="index.html">Legal</a> · Website', 'Website Privacy Policy', '<article>%s</article>' % ''.join(site_privacy_blocks()), 1, site_tabs('privacy'), SITE_PRIVACY_EFFECTIVE))
     # the legal home
     cards = ''.join('<div class="card"><h2>%s</h2><p>%s</p><ul>%s</ul></div>' % (
         e(a['name']), e(a['what'][0].upper() + a['what'][1:]) + '.',

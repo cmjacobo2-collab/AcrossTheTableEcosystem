@@ -167,12 +167,14 @@
       if (r.share) Object.keys(r.share).forEach(function (k) { shared[k] = r.share[k]; });
       out.innerHTML = '<table class="wf-res">' + r.rows.map(function (row) { return '<tr' + (row[2] ? ' class="wf-key"' : '') + '><th scope="row">' + esc(row[0]) + '</th><td>' + esc(row[1]) + '</td></tr>'; }).join('') + '</table>' +
         (r.explain ? '<p>' + esc(r.explain) + '</p>' : '') + '<p class="wf-small"><b>How it’s worked out:</b> ' + esc(r.formula) + '</p>' +
-        '<p class="wf-actions"><button type="button" class="wf-link" data-copy-out>Copy results</button> <button type="button" class="wf-link" data-print-one>Print</button>' +
+        '<p class="wf-actions"><button type="button" class="wf-link" data-copy-out>Copy results</button> <button type="button" class="wf-link" data-print-one>Print</button> <a class="wf-link" href="#email-results" data-email-jump>Email me my results</a>' +
         (fromFields(C).length ? ' <button type="button" class="wf-link" data-use-shared>Use my numbers from other calculators</button>' : '') + '</p>';
       out.dataset.text = $('h2', el.closest('section')).textContent + '\n' + r.rows.map(function (row) { return row[0] + ': ' + row[1]; }).join('\n') + (r.explain ? '\n' + r.explain : '');
     }
-    form.addEventListener('input', update);
-    form.addEventListener('change', update);
+    // only results the visitor actually worked on get emailed, not the example numbers
+    var touch = function () { out.dataset.touched = '1'; update(); };
+    form.addEventListener('input', touch);
+    form.addEventListener('change', touch);
     out.addEventListener('click', function (e) {
       var t = e.target;
       if (t.hasAttribute('data-copy-out')) copy(out.dataset.text, t);
@@ -220,14 +222,78 @@
         '<p class="wf-level wf-' + r.level + '"><b>' + lv[0] + '</b> · ' + r.scorePct + '% ready</p><p>' + lv[1] + '</p>' +
         (r.gaps.length ? '<h3>Your gaps and what to do</h3><ul class="wf-gaps">' + r.gaps.map(function (g) { return '<li><b>' + esc(g.area) + ':</b> ' + esc(g.fix) + '</li>'; }).join('') + '</ul>' : '') +
         '<p class="wf-small">This checks preparation, not whether hiring is legally or financially right for you. It’s not a guarantee.</p>' +
-        '<p class="wf-actions"><button type="button" class="wf-link" data-copy-out>Copy results</button> <button type="button" class="wf-link" data-print-one>Print</button></p>';
-      out.dataset.text = 'Workforce Readiness: ' + lv[0] + ' (' + r.scorePct + '%)\n' + r.gaps.map(function (g) { return '- ' + g.area + ': ' + g.fix; }).join('\n');
+        '<p class="wf-actions"><button type="button" class="wf-link" data-copy-out>Copy results</button> <button type="button" class="wf-link" data-print-one>Print</button> <a class="wf-link" href="#email-results" data-email-jump>Email me my results</a></p>';
+      out.dataset.text = 'Workforce Readiness Assessment\nResult: ' + lv[0] + ' (' + r.scorePct + '% ready)' + (r.gaps.length ? '\n' + r.gaps.map(function (g) { return 'Gap: ' + g.area + ' — ' + g.fix; }).join('\n') : '');
     }
-    form.addEventListener('change', update);
+    form.addEventListener('change', function () { out.dataset.touched = '1'; update(); });
     out.addEventListener('click', function (e) {
       if (e.target.hasAttribute('data-copy-out')) copy(out.dataset.text, e.target);
       if (e.target.hasAttribute('data-print-one')) printSection(form.closest('section'));
     });
+  }
+
+  /* ---------- "Email me my results" ----------
+     Nothing is sent unless the visitor types an email and presses the button.
+     The Hub saves the request (submit_workforce_results) and hands back a
+     one-time token; the workforce-results function then emails the results
+     that were saved — to that address only, once. */
+  var HUB_URL = 'https://myisncufxcpeqyuohroq.supabase.co';
+  var HUB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im15aXNuY3VmeGNwZXF5dW9ocm9xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTEwNzA4NTksImV4cCI6MjEwNjY0Njg1OX0.XrQ4SX3K4Cyxc80s9PECENqJ5R-x7jTxP-2HYPD4bjY';
+  var STARTED = Date.now();
+  function gather() {
+    var list = [];
+    document.querySelectorAll('.wf-out').forEach(function (o) {
+      var t = (o.dataset.text || '').trim();
+      if (!t || o.dataset.touched !== '1') return;
+      var lines = t.split('\n').map(function (l) { return l.trim().slice(0, 400); }).filter(Boolean);
+      list.push({ title: lines.shift().slice(0, 120), lines: lines.slice(0, 40) });
+    });
+    return list.slice(0, 12);
+  }
+  function setupEmail() {
+    var box = $('#wf-email');
+    if (!box) return;
+    var form = $('form', box), msg = $('.wf-email-msg', box), sum = $('.wf-email-sum', box), call = form.elements.call, phone = $('[data-phone]', box);
+    function summary() {
+      var g = gather();
+      sum.innerHTML = g.length
+        ? 'We’ll send ' + (g.length === 1 ? 'this result' : 'these ' + g.length + ' results') + ': <b>' + g.map(function (x) { return esc(x.title); }).join(', ') + '</b>.'
+        : 'Type your own numbers into any calculator above (or answer the readiness questions) — then we can email you those results.';
+      return g;
+    }
+    function say(text, cls) { msg.textContent = text; msg.className = 'wf-email-msg' + (cls ? ' ' + cls : ''); }
+    call.addEventListener('change', function () { phone.hidden = !call.checked; });
+    document.addEventListener('input', function (e) { if (!box.contains(e.target)) summary(); });
+    document.addEventListener('change', function (e) { if (!box.contains(e.target)) summary(); });
+    document.addEventListener('click', function (e) { if (e.target.hasAttribute && e.target.hasAttribute('data-email-jump')) setTimeout(function () { summary(); try { form.elements.email.focus({ preventScroll: true }); } catch (x) {} }, 50); });
+    summary();
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var g = summary(), email = form.elements.email.value.trim();
+      if (!g.length) { say('Type your own numbers into at least one calculator first.', 'bad'); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { say('Please enter a valid email address.', 'bad'); form.elements.email.focus(); return; }
+      var btn = $('button[type=submit]', form); btn.disabled = true; say('Sending…');
+      var H = { 'Content-Type': 'application/json', apikey: HUB_KEY, Authorization: 'Bearer ' + HUB_KEY };
+      fetch(HUB_URL + '/rest/v1/rpc/submit_workforce_results', { method: 'POST', headers: H, body: JSON.stringify({
+        p_email: email, p_results: g, p_name: form.elements.name.value.trim() || null, p_business: form.elements.business.value.trim() || null,
+        p_phone: call.checked ? (form.elements.phone.value.trim() || null) : null,
+        p_newsletter: form.elements.newsletter.checked, p_call: call.checked,
+        p_trap: form.elements.website.value, p_elapsed_ms: Date.now() - STARTED }) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j && j.message || 'Something went wrong.'); return j; }); })
+        .then(function (j) {
+          if (!j || !j.ok || !j.token) throw new Error(j && j.error || 'Something went wrong.');
+          return fetch(HUB_URL + '/functions/v1/workforce-results', { method: 'POST', headers: H, body: JSON.stringify({ token: j.token }) })
+            .then(function (r) { return r.json().catch(function () { return {}; }); })
+            .then(function (k) { return { ref: j.ref, sent: !!(k && k.sent) }; }, function () { return { ref: j.ref, sent: false }; });
+        })
+        .then(function (r) {
+          if (r.sent) say('Sent! Check ' + email + ' in the next few minutes (and your spam folder, just in case).' + (form.elements.newsletter.checked ? ' The email has a button to finish joining The Scaling Edge.' : '') + (call.checked ? ' Connie will be in touch within two business days.' : ''), 'ok');
+          else say('We saved your request (' + r.ref + ') but the email didn’t go out. Connie will send your results by hand — or use Copy results or Print above.', 'bad');
+          btn.disabled = false;
+        })
+        .catch(function (err) { say(String(err && err.message || err).replace(/^Error: /, ''), 'bad'); btn.disabled = false; });
+    });
+    window.WorkforceCenter.gather = gather;
   }
 
   drawReadiness();
@@ -238,4 +304,5 @@
     if (t.hasAttribute('data-copy')) { var src = $(t.getAttribute('data-copy')); if (src) copy(src.innerText, t); }
   });
   window.WorkforceCenter = { CALCS: CALCS, shared: shared };
+  setupEmail();
 })();
