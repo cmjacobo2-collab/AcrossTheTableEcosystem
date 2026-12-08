@@ -4723,6 +4723,7 @@ window.CODES = {"FOUNDER20": {"label": "20% off", "pct": 0.2}, "ATT10": {"label"
       </div>
     </div>
 
+    <style>/* the waiting list hides its form and intro once someone signs up */#ai-waitlist [hidden]{display:none!important;}#ai-waitlist .wait-done{grid-column:1/-1;}</style>
     <div class="wait reveal" id="ai-waitlist">
       <div class="wait-copy">
         <p class="datum">Next cohort</p>
@@ -4775,6 +4776,7 @@ window.CODES = {"FOUNDER20": {"label": "20% off", "pct": 0.2}, "ATT10": {"label"
           </select>
         </div>
 
+        <input type="text" name="company_website" data-wl-trap tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <button class="btn btn-primary" type="button" data-wl-join>Join the waiting list</button>
         <p class="wait-alt">Or email <a href="mailto:info@acrossthetable.biz?subject=AI%20Learning%20waiting%20list">info@acrossthetable.biz</a> directly.</p>
       </div>
@@ -7488,12 +7490,16 @@ window.SOCIAL_LINKS = {
     });
   })();
   /* ---------- AI Learning waiting list ----------
-     Front-end only, like the rest of the platform: it validates and confirms,
-     but nothing is stored until a backend is wired in. The mailto link below
-     the button is the route that actually reaches an inbox today. */
+     Sign-ups are saved in the Across the Table Hub (Supabase: submit_waitlist),
+     Connie gets an email for each new one, and they show in the Hub under the
+     "AI Learning waitlist" tab. If saving fails for any reason, it falls back to
+     the old route: the visitor's email app opens with the message filled in. */
   (function(){
     var box = document.getElementById('ai-waitlist');
     if(!box) return;
+    var WL_URL = 'https://myisncufxcpeqyuohroq.supabase.co';
+    var WL_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im15aXNuY3VmeGNwZXF5dW9ocm9xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTEwNzA4NTksImV4cCI6MjEwNjY0Njg1OX0.XrQ4SX3K4Cyxc80s9PECENqJ5R-x7jTxP-2HYPD4bjY';
+    var started = Date.now();
 
     var form = box.querySelector('.wait-form');
     var copy = box.querySelector('.wait-copy');
@@ -7559,34 +7565,79 @@ window.SOCIAL_LINKS = {
         var body    = lines.join('\n');
         var subject = 'AI Learning waiting list \u2014 ' + (person || 'sign-up');
 
-        var headEl = box.querySelector('[data-wl-head]');
-        var msg    = box.querySelector('[data-wl-msg]');
-        var addrEl = box.querySelector('[data-wl-addr]');
-        var copyBx = box.querySelector('[data-wl-copybox]');
-        var copyNt = box.querySelector('[data-wl-copymsg]');
+        var btn   = e.target.closest('[data-wl-join]');
+        var trap  = box.querySelector('[data-wl-trap]');
+        var fbBox = box.querySelector('.wait-fallback');
+        if(btn.disabled) return;
 
-        if(headEl) headEl.textContent = 'One more step \u2014 press send';
-        if(msg) msg.textContent = 'Your email app should have opened with a message to ' + to +
-          ', already filled in for ' + list + '. Press send and you\u2019re on the list \u2014 ' +
-          'I\u2019ll reply to ' + addr + ' as soon as ' + (both ? 'those cohorts have' : 'that cohort has') + ' dates.';
-        if(addrEl) addrEl.textContent = to;
-        if(copyBx) copyBx.value = body;
-        if(copyNt){ copyNt.textContent = ''; copyNt.className = 'wait-fb-note'; }
+        var byEmail = function(){
+          if(fbBox) fbBox.hidden = false;
+          var headEl = box.querySelector('[data-wl-head]');
+          var msg    = box.querySelector('[data-wl-msg]');
+          var addrEl = box.querySelector('[data-wl-addr]');
+          var copyBx = box.querySelector('[data-wl-copybox]');
+          var copyNt = box.querySelector('[data-wl-copymsg]');
 
-        form.hidden = true; copy.hidden = true; done.hidden = false;
-        done.setAttribute('tabindex','-1'); done.focus({preventScroll:true});
+          if(headEl) headEl.textContent = 'One more step \u2014 press send';
+          if(msg) msg.textContent = 'Your email app should have opened with a message to ' + to +
+            ', already filled in for ' + list + '. Press send and you\u2019re on the list \u2014 ' +
+            'I\u2019ll reply to ' + addr + ' as soon as ' + (both ? 'those cohorts have' : 'that cohort has') + ' dates.';
+          if(addrEl) addrEl.textContent = to;
+          if(copyBx) copyBx.value = body;
+          if(copyNt){ copyNt.textContent = ''; copyNt.className = 'wait-fb-note'; }
 
-        /* open their mail app last, so the page is already correct behind it */
-        try{
-          var a = document.createElement('a');
-          a.href = 'mailto:' + encodeURIComponent(to).replace(/%40/g,'@') +
-                   '?subject=' + encodeURIComponent(subject) +
-                   '&body=' + encodeURIComponent(body);
-          a.style.display = 'none';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-        }catch(err){}
+          form.hidden = true; copy.hidden = true; done.hidden = false;
+          done.setAttribute('tabindex','-1'); done.focus({preventScroll:true});
+
+          /* open their mail app last, so the page is already correct behind it */
+          try{
+            var a = document.createElement('a');
+            a.href = 'mailto:' + encodeURIComponent(to).replace(/%40/g,'@') +
+                     '?subject=' + encodeURIComponent(subject) +
+                     '&body=' + encodeURIComponent(body);
+            a.style.display = 'none';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+          }catch(err){}
+        
+        };
+
+        var saved = function(d){
+          var headEl = box.querySelector('[data-wl-head]');
+          var msg    = box.querySelector('[data-wl-msg]');
+          if(headEl) headEl.textContent = d.again ? 'You\u2019re already on the list' : 'You\u2019re on the list';
+          if(msg) msg.textContent = (d.again
+              ? 'Thanks, ' + person + ' \u2014 I\u2019ve updated your choices. '
+              : 'Thanks, ' + person + '. ') +
+            'I\u2019ll email ' + addr + ' as soon as ' + list + (both ? ' have' : ' has') + ' dates \u2014 seats, times and price, before it goes public.';
+          if(fbBox) fbBox.hidden = true;
+          form.hidden = true; copy.hidden = true; done.hidden = false;
+          done.setAttribute('tabindex','-1'); done.focus({preventScroll:true});
+        };
+
+        var label = btn.textContent;
+        btn.disabled = true; btn.textContent = 'Saving\u2026';
+        fetch(WL_URL + '/rest/v1/rpc/submit_waitlist', {
+          method: 'POST',
+          headers: { 'Content-Type':'application/json', apikey: WL_KEY, Authorization: 'Bearer ' + WL_KEY },
+          body: JSON.stringify({
+            p_name: person, p_email: addr,
+            p_cohorts: chosen().map(function(c){ return c.value; }),
+            p_signing_up_as: who ? who.options[who.selectedIndex].text : null,
+            p_format: fmt ? fmt.options[fmt.selectedIndex].text : null,
+            p_trap: trap ? trap.value : '',
+            p_elapsed_ms: Date.now() - started
+          })
+        }).then(function(r){
+          return r.json().catch(function(){ return {}; }).then(function(d){ return { ok:r.ok, d:d }; });
+        }).then(function(res){
+          btn.disabled = false; btn.textContent = label;
+          if(res.ok && res.d && res.d.ok) saved(res.d); else byEmail();
+        }).catch(function(){
+          btn.disabled = false; btn.textContent = label;
+          byEmail();
+        });
         return;
       }
       if(e.target.closest('[data-wl-copy]')){
@@ -7616,6 +7667,8 @@ window.SOCIAL_LINKS = {
         Array.prototype.forEach.call(box.querySelectorAll('.field'), function(f){ f.classList.remove('bad'); });
         var nt2 = box.querySelector('[data-wl-copymsg]');
         if(nt2){ nt2.textContent = ''; nt2.className = 'wait-fb-note'; }
+        var fb2 = box.querySelector('.wait-fallback'); if(fb2) fb2.hidden = false;
+        started = Date.now();
         done.hidden = true; form.hidden = false; copy.hidden = false;
         name.focus();
       }
@@ -13381,7 +13434,7 @@ window.__initWorkbookMgr = function(hub, H){
   function renderShell(){
     clear(root);
     var tabs = owner
-      ? [['tickets','Ticketing'],['payments','Payments & Stan Store'],['delivery','Orders & delivery'],['analytics','Customer analytics'],['media','Media inquiries'],['assess','AI Assessment'],['workforce','Workforce results']]
+      ? [['tickets','Ticketing'],['payments','Payments & Stan Store'],['delivery','Orders & delivery'],['analytics','Customer analytics'],['media','Media inquiries'],['assess','AI Assessment'],['workforce','Workforce results'],['waitlist','AI Learning waitlist']]
       : [['apps','My apps'],['billing','Billing & purchases'],['help','My help requests']];
     if (!tab || !tabs.some(function(t){ return t[0] === tab; })) tab = tabs[0][0];
     var top = h('div', {class:'lh-top'},
@@ -13417,6 +13470,11 @@ window.__initWorkbookMgr = function(hub, H){
     })
     .then(function(r){ var b = bar.querySelector('[data-tab=workforce]');
       if (b && r.count) b.appendChild(h('span', {class:'count', text:String(r.count)})); }).catch(function(){});
+    if (owner) load('waitlist_new', function(){
+      return sb.from('waitlist_signups').select('id', {count:'exact', head:true}).eq('status','new');
+    })
+    .then(function(r){ var b = bar.querySelector('[data-tab=waitlist]');
+      if (b && r.count) b.appendChild(h('span', {class:'count', text:String(r.count)})); }).catch(function(){});
   }
 
   function load(key, fn){
@@ -13444,7 +13502,7 @@ window.__initWorkbookMgr = function(hub, H){
 
   function drawTab(body){
     loading(body);
-    var f = { tickets:ownerTickets, payments:ownerPayments, delivery:ownerDelivery, analytics:ownerAnalytics, media:ownerMedia, assess:ownerAssess, workforce:ownerWorkforce,
+    var f = { tickets:ownerTickets, payments:ownerPayments, delivery:ownerDelivery, analytics:ownerAnalytics, media:ownerMedia, assess:ownerAssess, workforce:ownerWorkforce, waitlist:ownerWaitlist,
               apps:myApps, billing:myBilling, help:myHelp }[tab];
     try { f(body); } catch(e){ fail(body, e); }
   }
@@ -13758,6 +13816,112 @@ window.__initWorkbookMgr = function(hub, H){
       var t = (e && (e.message || '') + ' ' + (e && e.code || ''));
       if (/workforce_leads|42P01|PGRST20[25]|does not exist|schema cache/i.test(t)){
         clear(body); body.appendChild(empty('The Workforce results table is not set up on this Hub yet.')); return;
+      }
+      fail(body, e);
+    });
+  }
+
+  /* ===== OWNER: AI Learning waiting list (from acrossthetable.biz/#learning) ===== */
+  var wlf = { status:'', cohort:'', q:'' };
+  function waitlistCard(x){
+    var notes = h('textarea', {'aria-label':'Private notes', placeholder:'Private notes (only you see these)'});
+    notes.value = x.notes || '';
+    var sel = h('select', {'aria-label':'Status'}, ASTAT.map(function(o){
+      return h('option', {value:o[0], selected: x.status === o[0], text:o[1]});
+    }));
+    sel.style.width = 'auto';
+    var msg = h('div', {class:'msg'});
+    var mailed = {sent:'You were emailed', failed:'Email to you failed', pending:'Email to you not sent'}[x.email_status] || x.email_status;
+    var cohorts = (x.cohorts || []).join(' + ');
+    return h('div', {class:'lh-card lh-tk'},
+      h('div', {class:'meta'},
+        h('span', {class:'lh-pill ' + (x.status === 'new' ? 'open' : x.status === 'archived' ? 'closed' : 'answered'), text: alabel(x.status)}),
+        h('span', {text: '· ' + mailed}),
+        h('span', {text: '· ' + x.ref}),
+        h('span', {text: '· ' + fmtWhen(x.created_at)})),
+      h('h4', {text: x.name || x.email}),
+      h('div', {class:'who'}, h('a', {href:'mailto:' + x.email, text:x.email})),
+      h('p', {style:'margin:8px 0 2px'}, h('strong', {text:'Interested in: '}), h('span', {text: cohorts || '—'})),
+      (x.signing_up_as || x.format) ? h('p', {style:'margin:2px 0 6px'},
+        h('span', {text: [x.signing_up_as, x.format ? 'Format: ' + x.format : ''].filter(Boolean).join(' · ')})) : null,
+      notes,
+      h('div', {class:'row', style:'margin-top:8px'},
+        sel,
+        h('button', {class:'btn btn-secondary', type:'button', text:'Save', onclick:function(){
+          msg.textContent = 'Saving…';
+          sb.from('waitlist_signups').update({status: sel.value, notes: notes.value}).eq('id', x.id).then(function(r){
+            if (r.error) { msg.textContent = 'Could not save: ' + r.error.message; return; }
+            x.status = sel.value; x.notes = notes.value; msg.textContent = 'Saved.';
+          });
+        }}),
+        h('a', {class:'btn btn-secondary', href:'mailto:' + x.email + '?subject=' + encodeURIComponent('AI Learning: ' + (cohorts || 'waiting list')), text:'Reply'})),
+      msg);
+  }
+  function exportWaitlistCsv(rows){
+    var cols = ['ref','created_at','status','name','email','cohorts','signing_up_as','format','notes'];
+    function q(v){
+      v = v == null ? '' : String(v);
+      if (/^[=+\-@]/.test(v)) v = "'" + v;
+      return '"' + v.replace(/"/g, '""') + '"';
+    }
+    var csv = cols.join(',') + '\r\n' + rows.map(function(r){
+      return cols.map(function(c){ return q(c === 'cohorts' ? (r.cohorts || []).join('; ') : r[c]); }).join(',');
+    }).join('\r\n');
+    var a = h('a', {href: URL.createObjectURL(new Blob([csv], {type:'text/csv'})),
+      download: 'ai-learning-waitlist-' + new Date().toISOString().slice(0,10) + '.csv'});
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  function ownerWaitlist(body){
+    load('waitlist_signups', function(){
+      return sb.from('waitlist_signups').select('id,ref,created_at,updated_at,name,email,cohorts,signing_up_as,format,status,notes,email_status')
+        .order('created_at', {ascending:false}).limit(2000);
+    }).then(function(r){
+      clear(body);
+      var all = r.data || [];
+      var has = function(x, n){ return (x.cohorts || []).some(function(c){ return c.indexOf('Cohort ' + n) === 0; }); };
+      var live = all.filter(function(x){ return x.status !== 'archived'; });
+      body.appendChild(h('div', {class:'lh-stats'},
+        stat('New', String(all.filter(function(x){ return x.status === 'new'; }).length)),
+        stat('On the list', String(live.length)),
+        stat('Cohort 1 — Build the App', String(live.filter(function(x){ return has(x, 1); }).length)),
+        stat('Cohort 2 — Backend & Governance', String(live.filter(function(x){ return has(x, 2); }).length))));
+      var ss = h('select', {'aria-label':'Status', onchange:function(){ wlf.status = ss.value; draw(); }},
+        [h('option', {value:'', selected: wlf.status === '', text:'All statuses'})].concat(
+          ASTAT.map(function(o){ return h('option', {value:o[0], selected: wlf.status === o[0], text:o[1]}); })));
+      var cs = h('select', {'aria-label':'Cohort', onchange:function(){ wlf.cohort = cs.value; draw(); }},
+        [['','Both cohorts'],['1','Cohort 1 — Build the App'],['2','Cohort 2 — Backend, Admin & Governance']].map(function(o){
+          return h('option', {value:o[0], selected: wlf.cohort === o[0], text:o[1]}); }));
+      var q = h('input', {type:'search', 'aria-label':'Search name or email', placeholder:'Search name or email', value: wlf.q,
+        style:'flex:1;min-width:200px;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--border-strong,rgba(43,168,255,.38));border-radius:var(--radius-md,10px);background:var(--bg-entry,#0B1A2B);color:var(--text-heading,#EAF4FF);',
+        oninput:function(){ wlf.q = q.value; draw(); }});
+      var exp = h('button', {class:'btn btn-secondary', type:'button', text:'Export CSV', onclick:function(){ exportWaitlistCsv(rows()); }});
+      var list = h('div', {class:'lh-list'});
+      body.appendChild(h('div', {class:'lh-filters'}, ss, cs, q, exp));
+      body.appendChild(list);
+      function rows(){
+        var t = wlf.q.trim().toLowerCase();
+        return all.filter(function(x){
+          if (wlf.status && x.status !== wlf.status) return false;
+          if (wlf.cohort && !has(x, wlf.cohort)) return false;
+          if (t && [x.name, x.email, x.ref].join(' ').toLowerCase().indexOf(t) < 0) return false;
+          return true;
+        });
+      }
+      function draw(){
+        clear(list);
+        var r = rows();
+        if (!r.length){
+          list.appendChild(empty(all.length ? 'Nothing here with these filters.'
+            : 'No sign-ups yet. When somebody presses "Join the waiting list" on the Learn page, they show up here.'));
+          return;
+        }
+        r.forEach(function(x){ list.appendChild(waitlistCard(x)); });
+      }
+      draw();
+    }).catch(function(e){
+      var t = (e && (e.message || '') + ' ' + (e && e.code || ''));
+      if (/waitlist_signups|42P01|PGRST20[25]|does not exist|schema cache/i.test(t)){
+        clear(body); body.appendChild(empty('The AI Learning waitlist table is not set up on this Hub yet.')); return;
       }
       fail(body, e);
     });
