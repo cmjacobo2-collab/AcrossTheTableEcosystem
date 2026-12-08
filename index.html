@@ -5126,6 +5126,11 @@ window.CODES = {"FOUNDER20": {"label": "20% off", "pct": 0.2}, "ATT10": {"label"
       <p class="ease-lede">If a tool takes a week to learn, it doesn't get used. Here's what using JuntosHR actually feels like.</p>
       <div class="grid2"><div class="ease-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg><div><h3>Simple, fast, compliant</h3><p>The three things a small business actually needs from HR software.</p></div></div><div class="ease-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg><div><h3>Start with one hire</h3><p>You don't need a team to get value on day one.</p></div></div><div class="ease-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg><div><h3>People help themselves</h3><p>The self-service portal removes most of the questions from your desk.</p></div></div><div class="ease-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg><div><h3>Works from your phone</h3><p>Access JuntosHR on the go from phone or tablet.</p></div></div></div></div></div></section>
 <section class="section" id="pricing"><div class="wrap"><div class="pricing"><p class="eyebrow">What you get</p><h2 style="font-size:clamp(23px,3vw,31px);font-weight:800">Included on every plan.</h2><p style="margin-top:12px;color:var(--text-muted);font-size:16px;max-width:560px">Hiring, onboarding, scheduling, and payroll prep for teams without an HR department.</p><div class="incl"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg>Hiring and applicant tracking</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg>Onboarding checklists</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg>Scheduling and time tracking</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"></path></svg>Payroll preparation</div></div><div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap"><button class="btn btn-primary" type="button" data-buy="juntoshr">Get it on Stan Store</button><a class="btn btn-secondary" href="#hub" data-view="hub">Already bought it? Open your Hub</a></div><div class="store-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3.2v17.6a1 1 0 0 0 1.5.87l14-8.8a1 1 0 0 0 0-1.74l-14-8.8A1 1 0 0 0 4 3.2Z"></path><path d="M4.6 3.4 15 12 4.6 20.6"></path></svg><div>You can also get this app on Google Play. Buying through Google means Google handles the billing and the subscription lives in your Play account — everything else works the same, and your Across the Table account still ties your apps together.</div></div></div></div></section>
+<section class="section" style="padding-top:0" id="juntoshr-perks"><div class="wrap"><div class="lpclose">
+      <div><p class="eyebrow">Coming soon &middot; Works with JuntosHR</p><h2>JuntosPerks: perks for your team from local businesses.</h2>
+      <p>Give your employees everyday discounts at nearby restaurants, shops and services. Local businesses join free. Use it on its own or alongside JuntosHR.</p></div>
+      <div class="close-act"><a class="cline" href="/juntosperks/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><span><span class="datum">JuntosPerks</span>Learn more &amp; request early access</span></a>
+      </div></div></div></section>
 <section class="section" style="padding-top:0"><div class="wrap"><div class="lpclose">
       <div><p class="eyebrow">Next step</p><h2>Smart HR. Stronger teams. Better businesses.</h2>
       <p>Questions about whether JuntosHR fits your business? Ask me directly — you'll get me, not a queue.</p></div>
@@ -6881,6 +6886,7 @@ document.addEventListener('DOMContentLoaded', async function() {
         </div>
 
         <div class="tk-acts">
+          <input type="text" name="company_website" data-tk-trap tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <button type="submit" class="btn btn-primary" data-tk-send>Send it to Connie</button>
           <span class="tk-msg" data-tk-msg></span>
         </div>
@@ -10658,6 +10664,9 @@ window.__initWorkbookMgr = function(hub, H){
         form.scrollIntoView({ block:'start', behavior:'smooth' });
       });
 
+      var tkStarted = Date.now();
+      if(again) again.addEventListener('click', function(){ tkStarted = Date.now(); });
+
       form.addEventListener('submit', function(e){
         e.preventDefault();
         var t = {
@@ -10677,10 +10686,27 @@ window.__initWorkbookMgr = function(hub, H){
         var intake = window.TICKET_INTAKE || {};
 
         if(!intake.endpoint){
-          /* Nowhere to post it yet, so it goes by email — but as a button they
-             press, not a redirect that does nothing at all on a machine with
-             no mail app set up. Their words survive either way. */
-          handOff(t, 'There is no send button wired up on this site yet, so this one goes by email instead.');
+          /* Saved to the Across the Table Hub (submit_help_request): it lands in the
+             Hub's Ticketing tab and Connie is emailed. If that fails for any reason it
+             goes by email instead, as a button they press, so their words survive. */
+          var HELP_URL = 'https://myisncufxcpeqyuohroq.supabase.co', HELP_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im15aXNuY3VmeGNwZXF5dW9ocm9xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTEwNzA4NTksImV4cCI6MjEwNjY0Njg1OX0.XrQ4SX3K4Cyxc80s9PECENqJ5R-x7jTxP-2HYPD4bjY';
+          var trapEl = form.querySelector('[data-tk-trap]');
+          var lost = 'That did not get through. You can send it as an email instead \u2014 nothing you typed is lost.';
+          send.disabled = true;
+          if(msg) msg.textContent = 'Sending\u2026';
+          fetch(HELP_URL + '/rest/v1/rpc/submit_help_request', {
+            method: 'POST',
+            headers: { 'Content-Type':'application/json', apikey: HELP_KEY, Authorization: 'Bearer ' + HELP_KEY },
+            body: JSON.stringify({ p_app: t.app, p_kind: t.kind, p_urgency: t.urgency, p_message: t.what,
+              p_name: t.name, p_email: t.email, p_product: appName(t.app),
+              p_trap: trapEl ? trapEl.value : '', p_elapsed_ms: Date.now() - tkStarted })
+          }).then(function(r){
+            return r.json().catch(function(){ return {}; }).then(function(d){ return { ok:r.ok, d:d }; });
+          }).then(function(x){
+            if(x.ok && x.d && x.d.ok){ if(msg) msg.textContent = ''; finish(t); }
+            else handOff(t, lost);
+          }).catch(function(){ handOff(t, lost); })
+          .then(function(){ send.disabled = false; });
           return;
         }
 

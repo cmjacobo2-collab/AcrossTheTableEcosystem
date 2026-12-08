@@ -306,3 +306,15 @@
   window.WorkforceCenter = { CALCS: CALCS, shared: shared };
   setupEmail();
 })();
+
+/* phone menu: opens and closes the site menu on small screens (these pages carry no other menu script) */
+(function () {
+  var t = document.getElementById('navtoggle'), n = document.getElementById('nav');
+  if (!t || !n || t.getAttribute('data-menu-bound')) return;
+  t.setAttribute('data-menu-bound', '1');
+  t.addEventListener('click', function () {
+    var o = n.classList.toggle('is-open');
+    t.setAttribute('aria-expanded', String(o));
+    t.setAttribute('aria-label', o ? 'Close menu' : 'Open menu');
+  });
+})();
