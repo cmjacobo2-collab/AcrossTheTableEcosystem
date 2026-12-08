@@ -13434,7 +13434,7 @@ window.__initWorkbookMgr = function(hub, H){
   function renderShell(){
     clear(root);
     var tabs = owner
-      ? [['tickets','Ticketing'],['payments','Payments & Stan Store'],['delivery','Orders & delivery'],['analytics','Customer analytics'],['media','Media inquiries'],['assess','AI Assessment'],['workforce','Workforce results'],['waitlist','AI Learning waitlist']]
+      ? [['tickets','Ticketing'],['payments','Payments & Stan Store'],['delivery','Orders & delivery'],['analytics','Customer analytics'],['media','Media inquiries'],['assess','AI Assessment'],['workforce','Workforce results'],['waitlist','AI Learning waitlist'],['perks','JuntosPerks']]
       : [['apps','My apps'],['billing','Billing & purchases'],['help','My help requests']];
     if (!tab || !tabs.some(function(t){ return t[0] === tab; })) tab = tabs[0][0];
     var top = h('div', {class:'lh-top'},
@@ -13475,6 +13475,11 @@ window.__initWorkbookMgr = function(hub, H){
     })
     .then(function(r){ var b = bar.querySelector('[data-tab=waitlist]');
       if (b && r.count) b.appendChild(h('span', {class:'count', text:String(r.count)})); }).catch(function(){});
+    if (owner) load('perks_new', function(){
+      return sb.from('juntosperks_requests').select('id', {count:'exact', head:true}).eq('status','new');
+    })
+    .then(function(r){ var b = bar.querySelector('[data-tab=perks]');
+      if (b && r.count) b.appendChild(h('span', {class:'count', text:String(r.count)})); }).catch(function(){});
   }
 
   function load(key, fn){
@@ -13502,7 +13507,7 @@ window.__initWorkbookMgr = function(hub, H){
 
   function drawTab(body){
     loading(body);
-    var f = { tickets:ownerTickets, payments:ownerPayments, delivery:ownerDelivery, analytics:ownerAnalytics, media:ownerMedia, assess:ownerAssess, workforce:ownerWorkforce, waitlist:ownerWaitlist,
+    var f = { tickets:ownerTickets, payments:ownerPayments, delivery:ownerDelivery, analytics:ownerAnalytics, media:ownerMedia, assess:ownerAssess, workforce:ownerWorkforce, waitlist:ownerWaitlist, perks:ownerPerks,
               apps:myApps, billing:myBilling, help:myHelp }[tab];
     try { f(body); } catch(e){ fail(body, e); }
   }
@@ -13922,6 +13927,112 @@ window.__initWorkbookMgr = function(hub, H){
       var t = (e && (e.message || '') + ' ' + (e && e.code || ''));
       if (/waitlist_signups|42P01|PGRST20[25]|does not exist|schema cache/i.test(t)){
         clear(body); body.appendChild(empty('The AI Learning waitlist table is not set up on this Hub yet.')); return;
+      }
+      fail(body, e);
+    });
+  }
+
+  /* ===== OWNER: JuntosPerks early-access requests (from acrossthetable.biz/juntosperks/) ===== */
+  var PROLE = [['employer','Employer'],['merchant','Local business'],['employee','Employee']];
+  function prole(v){ var f = PROLE.filter(function(o){ return o[0] === v; })[0]; return f ? f[1] : v; }
+  var jpf = { status:'', role:'', q:'' };
+  function perksCard(x){
+    var notes = h('textarea', {'aria-label':'Private notes', placeholder:'Private notes (only you see these)'});
+    notes.value = x.notes || '';
+    var sel = h('select', {'aria-label':'Status'}, ASTAT.map(function(o){
+      return h('option', {value:o[0], selected: x.status === o[0], text:o[1]});
+    }));
+    sel.style.width = 'auto';
+    var msg = h('div', {class:'msg'});
+    var mailed = {sent:'You were emailed', failed:'Email to you failed', pending:'Email to you not sent'}[x.email_status] || x.email_status;
+    var extra = [x.city, x.team_size ? 'Team: ' + x.team_size : '', x.business_type].filter(Boolean).join(' · ');
+    return h('div', {class:'lh-card lh-tk'},
+      h('div', {class:'meta'},
+        h('span', {class:'lh-pill ' + (x.status === 'new' ? 'open' : x.status === 'archived' ? 'closed' : 'answered'), text: alabel(x.status)}),
+        h('span', {class:'lh-pill answered', text: prole(x.role)}),
+        h('span', {text: '· ' + mailed}),
+        h('span', {text: '· ' + x.ref}),
+        h('span', {text: '· ' + fmtWhen(x.created_at)})),
+      h('h4', {text: [x.name, x.business].filter(Boolean).join(' · ') || x.email}),
+      h('div', {class:'who'}, h('a', {href:'mailto:' + x.email, text:x.email})),
+      extra ? h('p', {style:'margin:8px 0 2px', text: extra}) : null,
+      x.message ? h('p', {style:'margin:6px 0 4px'}, h('strong', {text:'Their note: '}), h('span', {text: x.message})) : null,
+      notes,
+      h('div', {class:'row', style:'margin-top:8px'},
+        sel,
+        h('button', {class:'btn btn-secondary', type:'button', text:'Save', onclick:function(){
+          msg.textContent = 'Saving…';
+          sb.from('juntosperks_requests').update({status: sel.value, notes: notes.value}).eq('id', x.id).then(function(r){
+            if (r.error) { msg.textContent = 'Could not save: ' + r.error.message; return; }
+            x.status = sel.value; x.notes = notes.value; msg.textContent = 'Saved.';
+          });
+        }}),
+        h('a', {class:'btn btn-secondary', href:'mailto:' + x.email + '?subject=' + encodeURIComponent('JuntosPerks'), text:'Reply'})),
+      msg);
+  }
+  function exportPerksCsv(rows){
+    var cols = ['ref','created_at','status','role','name','email','business','city','team_size','business_type','message','notes'];
+    function q(v){
+      v = v == null ? '' : String(v);
+      if (/^[=+\-@]/.test(v)) v = "'" + v;
+      return '"' + v.replace(/"/g, '""') + '"';
+    }
+    var csv = cols.join(',') + '\r\n' + rows.map(function(r){
+      return cols.map(function(c){ return q(c === 'role' ? prole(r.role) : r[c]); }).join(',');
+    }).join('\r\n');
+    var a = h('a', {href: URL.createObjectURL(new Blob([csv], {type:'text/csv'})),
+      download: 'juntosperks-requests-' + new Date().toISOString().slice(0,10) + '.csv'});
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  function ownerPerks(body){
+    load('juntosperks_requests', function(){
+      return sb.from('juntosperks_requests').select('id,ref,created_at,role,name,email,business,city,team_size,business_type,message,status,notes,email_status')
+        .order('created_at', {ascending:false}).limit(2000);
+    }).then(function(r){
+      clear(body);
+      var all = r.data || [];
+      var live = all.filter(function(x){ return x.status !== 'archived'; });
+      var n = function(role){ return String(live.filter(function(x){ return x.role === role; }).length); };
+      body.appendChild(h('div', {class:'lh-stats'},
+        stat('New', String(all.filter(function(x){ return x.status === 'new'; }).length)),
+        stat('Employers', n('employer')), stat('Local businesses', n('merchant')), stat('Employees', n('employee'))));
+      var ss = h('select', {'aria-label':'Status', onchange:function(){ jpf.status = ss.value; draw(); }},
+        [h('option', {value:'', selected: jpf.status === '', text:'All statuses'})].concat(
+          ASTAT.map(function(o){ return h('option', {value:o[0], selected: jpf.status === o[0], text:o[1]}); })));
+      var rs = h('select', {'aria-label':'Who', onchange:function(){ jpf.role = rs.value; draw(); }},
+        [h('option', {value:'', selected: jpf.role === '', text:'Everyone'})].concat(
+          PROLE.map(function(o){ return h('option', {value:o[0], selected: jpf.role === o[0], text:o[1]}); })));
+      var q = h('input', {type:'search', 'aria-label':'Search name, business, city or email', placeholder:'Search name, business, city or email', value: jpf.q,
+        style:'flex:1;min-width:200px;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--border-strong,rgba(43,168,255,.38));border-radius:var(--radius-md,10px);background:var(--bg-entry,#0B1A2B);color:var(--text-heading,#EAF4FF);',
+        oninput:function(){ jpf.q = q.value; draw(); }});
+      var exp = h('button', {class:'btn btn-secondary', type:'button', text:'Export CSV', onclick:function(){ exportPerksCsv(rows()); }});
+      var list = h('div', {class:'lh-list'});
+      body.appendChild(h('div', {class:'lh-filters'}, ss, rs, q, exp));
+      body.appendChild(list);
+      function rows(){
+        var t = jpf.q.trim().toLowerCase();
+        return all.filter(function(x){
+          if (jpf.status && x.status !== jpf.status) return false;
+          if (jpf.role && x.role !== jpf.role) return false;
+          if (t && [x.name, x.business, x.city, x.email, x.ref].join(' ').toLowerCase().indexOf(t) < 0) return false;
+          return true;
+        });
+      }
+      function draw(){
+        clear(list);
+        var r = rows();
+        if (!r.length){
+          list.appendChild(empty(all.length ? 'Nothing here with these filters.'
+            : 'No requests yet. When somebody presses "Request early access" on acrossthetable.biz/juntosperks/, it shows up here.'));
+          return;
+        }
+        r.forEach(function(x){ list.appendChild(perksCard(x)); });
+      }
+      draw();
+    }).catch(function(e){
+      var t = (e && (e.message || '') + ' ' + (e && e.code || ''));
+      if (/juntosperks_requests|42P01|PGRST20[25]|does not exist|schema cache/i.test(t)){
+        clear(body); body.appendChild(empty('The JuntosPerks table is not set up on this Hub yet.')); return;
       }
       fail(body, e);
     });

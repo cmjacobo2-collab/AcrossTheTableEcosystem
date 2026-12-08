@@ -233,6 +233,8 @@ for _d, _sub, _files in os.walk(os.path.join(ROOT, 'assessments')):
 
 if os.path.exists(os.path.join(ROOT, 'pricing', 'juntoshr', 'index.html')):
     share_chrome('pricing/juntoshr/index.html')   # draft, noindex, not in sitemap
+if os.path.exists(os.path.join(ROOT, 'juntosperks', 'index.html')):
+    share_chrome('juntosperks/index.html')        # JuntosPerks early-access page
 if os.path.exists(os.path.join(ROOT, 'workforce', 'index.html')):
     share_chrome('workforce/index.html')          # free Workforce Learning Center
     for _d in sorted(os.listdir(os.path.join(ROOT, 'workforce'))):   # one page per calculator
@@ -506,6 +508,9 @@ if os.path.exists(os.path.join(ROOT, 'workforce', 'index.html')):
     for _d in sorted(os.listdir(os.path.join(ROOT, 'workforce'))):
         if os.path.exists(os.path.join(ROOT, 'workforce', _d, 'index.html')):
             urls.append((SITE + '/workforce/%s/' % _d, '0.7', 'workforce/%s/index.html' % _d))
+
+if os.path.exists(os.path.join(ROOT, 'juntosperks', 'index.html')):
+    urls.append((SITE + '/juntosperks/', '0.8', 'juntosperks/index.html'))
 
 legal = [(SITE + '/legal/', '0.3', 'legal/index.html'),
          (SITE + '/legal/terms.html', '0.3', 'legal/terms.html'),
